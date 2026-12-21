@@ -23,6 +23,7 @@ ServerEvents.tags('block', (event) => {
         'thaumicenergistics_ce',
         // Weapons & storage (prevent NBT loss / dupes / logistics bypass)
         'tacz',
+        'tacz_turrets',
         'sophisticatedbackpacks',
         'bankstorage',
         'tankstorage',
