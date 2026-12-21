@@ -34,13 +34,13 @@
 	#Set to true to disable natural horde spawns (hordes can only be spawned with commands).
 	hordesCommandOnly = false
 	#Amount of mobs to spawn per wave.
-	spawnAmount = 15
+	spawnAmount = 28
 	#Multiplier by which the spawn amount increases by each time the event naturally spawns. (Set to 1 to disable scaling.)
-	hordeSpawnMultiplier = 1.05
+	hordeSpawnMultiplier = 1.12
 	#Time in ticks the event lasts for
 	hordeSpawnDuration = 6000
 	#Time in ticks between spawns for the horde spawn event.
-	hordeSpawnInterval = 600
+	hordeSpawnInterval = 400
 	#What time of day does the horde event start? eg 18000 is midnight with default day length.
 	hordeStartTime = 18000
 	#Amount of days between horde spawns.
@@ -72,9 +72,9 @@
 	#How many ticks after a hordes scheduled time can it start?
 	hordeStartBuffer = 1200
 	#How many attempts should horde events make to avoid spawning mobs in light areas or outside their spawn type.
-	hordeSpawnChecks = 25
+	hordeSpawnChecks = 50
 	#How far away should hordes attempt to spawn?
-	hordeSpawnDistance = 75.0
+	hordeSpawnDistance = 36.0
 
 [Infection]
 	#Set to false to completely disable mob infection and anything related to it.
