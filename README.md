@@ -48,6 +48,8 @@
   - Добавлены моды: `Born in Chaos`, `Enhanced Celestials` (**закреплён на `6.0.2.5`** для совместимости со `Stellar View 0.5.3`), `L_Ender's Cataclysm`, `Mowzie's Mobs`, `Graffiti Reworked`, `Tobacconist Mod`.
   - Ребаланс **TaCZ** (`kubejs/server_scripts/mods/tacz.js`): верстаки, стартовые пистолеты и базовые прицелы доступны с ранних этапов; `PTFE` убран из 35 ранних/средних пушек (оставлен только для эндгейма).
   - Новая ветка квестов **«Охота»** (`hunt.snbt`) — 20 квестов без галочек: линейный арсенал TaCZ слева и 3 колонки боссов/опасностей справа.
+- **Атмосфера и звук (только `client/`):**
+  - Добавлена связка `AmbientSounds 6.4.1` (+ `CreativeCore 2.13.59`), `Sound Physics Remastered 1.5.5` и `Presence Footsteps 1.12.0-beta.1` (NeoForge).
 - **Логистика и добыча руд:**
   - Добавлены `Create: Ore Excavation` и `Create Railways Navigator`.
   - Отключены жилы `AdLods` и возвращена стандартная генерация руд; руды `Modern Industrialization` усилены (~2× по количеству и +3 к размеру).
