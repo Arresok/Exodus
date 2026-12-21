@@ -7874,4 +7874,46 @@
 	quest.01EE2EE5F3975EBD.title: "8. Train Schedule"
 	quest.01EE2EE5F3975EBD.quest_subtitle: "Fully automated logistics"
 	quest.01EE2EE5F3975EBD.quest_desc: ["Hand a &eTrain Schedule&r to the driver: Outpost (wait 15s / full) -> Base (empty / wait 15s). Enjoy real Factorio-style trains!"]
+	quest.02E2774168634D0C.title: "Turret Workbench"
+	quest.02E2774168634D0C.quest_subtitle: "Automated Base Defense"
+	quest.02E2774168634D0C.quest_desc: [
+		"All turrets are crafted at this workbench using Modern Industrialization and Create components."
+		""
+		"&eImportant:&r join the same &b/ftbteams&r party so turrets won't shoot your friends."
+		"Turrets can pull ammo directly from a storage block placed underneath them."
+	]
+	quest.4525D5D477019527.title: "Scrap Turret"
+	quest.4525D5D477019527.quest_subtitle: "First Line of Defense"
+	quest.4525D5D477019527.quest_desc: [
+		"Entry-level turret (120 HP, 48/96 range). Built to survive early &cThe Hordes&r nights and blood moons."
+		""
+		"Requires a &esteel machine casing&r and &eanalog circuits&r."
+	]
+	quest.549432FE8B8959CD.title: "Modern Turret"
+	quest.549432FE8B8959CD.quest_subtitle: "Reliable Perimeter"
+	quest.549432FE8B8959CD.quest_desc: [
+		"Upgraded turret (200 HP, 6 armor, 64/128 range). Great balance of accuracy and durability for factories and train stations."
+		""
+		"Upgrades from the Scrap Turret with a &ebasic machine hull&r and &eelectronic circuits&r."
+	]
+	quest.755DC312D822E6D4.title: "Brass Turret (Create)"
+	quest.755DC312D822E6D4.quest_subtitle: "Mechanical Branch"
+	quest.755DC312D822E6D4.quest_desc: [
+		"Create-powered alternative turret. Place a small cogwheel next to it (reaches full fire rate at &b64 RPM&r)."
+	]
+	quest.218271F79B835053.title: "Industrial Turret"
+	quest.218271F79B835053.quest_subtitle: "Armored Bunker"
+	quest.218271F79B835053.quest_desc: [
+		"Heavy turret (300 HP, 10 armor, 56/112 range) designed to hold against &cEnhanced AI&r sieges and &cBorn in Chaos&r elites."
+		""
+		"Requires an &eadvanced machine hull&r, aluminum, invar, and large steel plates."
+	]
+	quest.435612DC322B6146.title: "Tactical Turret"
+	quest.435612DC322B6146.quest_subtitle: "Endgame Defense"
+	quest.435612DC322B6146.quest_desc: [
+		"Top-tier turret (220 HP, 8 armor, 72/144 range, faster reload and higher accuracy)."
+		""
+		"Requires &etitanium&r, &ediamond plates&r, &ePTFE&r, and &edigital circuits&r."
+	]
+
 }

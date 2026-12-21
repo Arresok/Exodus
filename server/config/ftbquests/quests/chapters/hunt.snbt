@@ -827,5 +827,229 @@
 			x: 7.0d
 			y: 7.2d
 		}
+		{
+			dependencies: ["3DAEE52F3FB078D4"]
+			icon: {
+				components: {
+					"minecraft:custom_data": {
+						BlockId: "tacz_turrets:turret_workbench"
+					}
+				}
+				id: "tacz:workbench_b"
+			}
+			id: "02E2774168634D0C"
+			rewards: [
+				{
+					count: 8
+					id: "466CDB076CEB8D19"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "34211321ECC8CC2F"
+					item: {
+						count: 1
+						id: "modern_industrialization:analog_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "74720552590ADA1D"
+					type: "xp"
+					xp: 180
+				}
+			]
+			shape: "gear"
+			size: 1.3d
+			tasks: [{
+				id: "74E8A16D25AA35DD"
+				item: { components: { "minecraft:custom_data": { BlockId: "tacz_turrets:turret_workbench" } }, count: 1, id: "tacz:workbench_b" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["02E2774168634D0C"]
+			icon: {
+				id: "tacz_turrets:scrap_turret"
+			}
+			id: "4525D5D477019527"
+			rewards: [
+				{
+					count: 8
+					id: "6AF4BB889A53F53A"
+					item: {
+						count: 1
+						id: "modern_industrialization:bronze_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 16
+					id: "7137F6EC7FCBACCF"
+					item: {
+						count: 1
+						id: "minecraft:iron_bars"
+					}
+					type: "item"
+				}
+				{
+					id: "4151AF1A10C24A94"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "square"
+			size: 1.1d
+			tasks: [{
+				id: "705582AC9AA2D790"
+				item: { count: 1, id: "tacz_turrets:scrap_turret" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: 1.8d
+		}
+		{
+			dependencies: ["4525D5D477019527"]
+			icon: {
+				id: "tacz_turrets:modern_turret"
+			}
+			id: "549432FE8B8959CD"
+			rewards: [
+				{
+					count: 12
+					id: "68FCB5673A5B70E1"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "36FD990A7A3702A2"
+					type: "xp"
+					xp: 260
+				}
+			]
+			shape: "square"
+			size: 1.1d
+			tasks: [{
+				id: "35B02B636E4A57BA"
+				item: { count: 1, id: "tacz_turrets:modern_turret" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: 3.6d
+		}
+		{
+			dependencies: ["4525D5D477019527"]
+			icon: {
+				id: "tacz_turrets:brass_turret"
+			}
+			id: "755DC312D822E6D4"
+			rewards: [
+				{
+					count: 12
+					id: "333551063981F7DD"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "4F487E0AF2A44406"
+					type: "xp"
+					xp: 260
+				}
+			]
+			shape: "diamond"
+			size: 1.1d
+			tasks: [{
+				id: "134F1D590F711BA2"
+				item: { count: 1, id: "tacz_turrets:brass_turret" }
+				type: "item"
+			}]
+			x: -0.1d
+			y: 3.6d
+		}
+		{
+			dependencies: ["549432FE8B8959CD"]
+			icon: {
+				id: "tacz_turrets:industrial_turret"
+			}
+			id: "218271F79B835053"
+			rewards: [
+				{
+					count: 8
+					id: "09427C9F396E26B9"
+					item: {
+						count: 1
+						id: "modern_industrialization:aluminum_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "4730E264B42654D9"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "5F0A240E5D545F63"
+				item: { count: 1, id: "tacz_turrets:industrial_turret" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: 5.4d
+		}
+		{
+			dependencies: ["218271F79B835053"]
+			icon: {
+				id: "tacz_turrets:tactical_turret"
+			}
+			id: "435612DC322B6146"
+			rewards: [
+				{
+					count: 8
+					id: "44B84226C30545D7"
+					item: {
+						count: 1
+						id: "modern_industrialization:titanium_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "3BC843F6F73C9E1D"
+					item: {
+						count: 1
+						id: "modern_industrialization:digital_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "31A14660272F07F3"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "octagon"
+			size: 1.3d
+			tasks: [{
+				id: "619290440442C996"
+				item: { count: 1, id: "tacz_turrets:tactical_turret" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: 7.2d
+		}
 	]
 }
