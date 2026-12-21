@@ -10,19 +10,14 @@
 
 ## Установка для игроков (`client/`)
 
+**Самый простой способ (в 1 клик):**
 1. Создайте инстанс в Prism Launcher (или другом лаунчере) на **Minecraft `1.21.1`** + **NeoForge `21.1.264`** (Java 21).
-2. Скопируйте содержимое папки `client/` в папку `minecraft/` инстанса:
-   - `mods/`
-   - `config/`
-   - `kubejs/`
-   - `defaultconfigs/`
-   - `tacz/`
-   - `shaderpacks/`
-   - `resourcepacks/`
-3. **Важно — музыкальный мод (`music-and-melody`, 235 МБ):**
-   GitHub ограничивает размер одного файла в Git до 100 МБ, поэтому `music-and-melody-21.1-r4.3-neoforge-cf.jar` выложен в **[Releases (`v1.0.0`)](https://github.com/Arresok/Exodus/releases/tag/v1.0.0)**.
-   Скачайте его и положите в `minecraft/mods/` (опционально — без него игра и сервер работают нормально).
+2. Скачайте готовый архив **[`Exodus-client.zip` (~1.05 ГБ)](https://github.com/Arresok/Exodus/releases/download/v1.0.0/Exodus-client.zip)** из **[Releases (`v1.0.0`)](https://github.com/Arresok/Exodus/releases/tag/v1.0.0)**.
+   - Внутри уже **всё** готово, включая `music-and-melody-21.1-r4.3-neoforge-cf.jar`, звуковую связку, `3D Skin Layers`, `Carry On` (с блэклистом) и `Create: Copycats+`.
+3. Распакуйте содержимое архива прямо в папку `minecraft/` инстанса (`mods/`, `config/`, `kubejs/`, `defaultconfigs/`, `tacz/`, `shaderpacks/`, `resourcepacks/`).
 4. Рекомендуемое выделение ОЗУ: **6–8 ГБ**.
+
+*(Альтернатива через Git без скачивания `server/`: `git clone --depth 1 --filter=blob:none --sparse https://github.com/Arresok/Exodus.git && cd Exodus && git sparse-checkout set client`, затем отдельно докинуть `music-and-melody-21.1-r4.3-neoforge-cf.jar` из Releases в `minecraft/mods/`.)*
 
 ---
 
