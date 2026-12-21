@@ -1,0 +1,31 @@
+# GitHub has a hard 100 MB per-file limit for regular Git objects.
+# This client-only music mod (234.88 MB) is uploaded as a GitHub Release asset instead:
+# https://github.com/Arresok/Exodus/releases/latest
+client/mods/music-and-melody-21.1-r4.3-neoforge-cf.jar
+
+# Server runtime files
+server/world/
+server/logs/
+server/crash-reports/
+server/libraries/
+server/mods/.connector/
+server/ops.json
+server/whitelist.json
+server/banned-*.json
+server/usercache.json
+server/usernamecache.json
+server/eula.txt
+
+# Client runtime files
+client/saves/
+client/logs/
+client/crash-reports/
+client/screenshots/
+client/options.txt
+client/servers.dat
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

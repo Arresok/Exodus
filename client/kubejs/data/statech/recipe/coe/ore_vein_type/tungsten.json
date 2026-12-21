@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "modern_industrialization:raw_tungsten"
+  },
+  "name": "{\"text\": \"Вольфрам (MI)\"}",
+  "placement": {
+    "salt": 771947321,
+    "separation": 8,
+    "spacing": 240
+  },
+  "priority": 0
+}

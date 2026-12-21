@@ -1,0 +1,13 @@
+[noveltyPipes]
+	#Add loot-only relic pipes to their designated structure chests.
+	enableRelicLoot = true
+	#Chance per eligible dungeon, mineshaft or desert chest for its rare pipe.
+	# Default: 0.04
+	# Range: 0.0 ~ 1.0
+	rarePipeChance = 0.04
+	#Chance per eligible Nether, End or Ancient City chest for its mythic pipe.
+	# Default: 0.015
+	# Range: 0.0 ~ 1.0
+	mythicPipeChance = 0.015
+	#Play quiet novelty-pipe flourish sounds. Normal tobacco sounds are unchanged.
+	enableNoveltySounds = true

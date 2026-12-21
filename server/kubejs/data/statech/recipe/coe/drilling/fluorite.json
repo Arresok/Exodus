@@ -1,0 +1,15 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "tag": "createoreexcavation:drills"
+  },
+  "output": [
+    {
+      "id": "modern_industrialization:fluorite_ore"
+    }
+  ],
+  "priority": 0,
+  "stress": 512,
+  "ticks": 1000,
+  "veinId": "statech:coe/ore_vein_type/fluorite"
+}

@@ -1,0 +1,66 @@
+# StaTech Industry 2: Exodus
+
+Кастомная сборка **StaTech Industry 2: Exodus** для **Minecraft `1.21.1` / NeoForge `21.1.264`** с полным переводом квестов на русский язык, ребалансом логистики, оружия и боевой прогрессией.
+
+Репозиторий разделён на две готовые папки:
+- [`server/`](server/) — серверная сборка (без клиентских модов, шейдеров и ресурспаков).
+- [`client/`](client/) — клиентская сборка для игроков.
+
+---
+
+## Установка для игроков (`client/`)
+
+1. Создайте инстанс в Prism Launcher (или другом лаунчере) на **Minecraft `1.21.1`** + **NeoForge `21.1.264`** (Java 21).
+2. Скопируйте содержимое папки `client/` в папку `minecraft/` инстанса:
+   - `mods/`
+   - `config/`
+   - `kubejs/`
+   - `defaultconfigs/`
+   - `tacz/`
+   - `shaderpacks/`
+   - `resourcepacks/`
+3. **Важно — музыкальный мод (`music-and-melody`, 235 МБ):**
+   GitHub ограничивает размер одного файла в Git до 100 МБ, поэтому `music-and-melody-21.1-r4.3-neoforge-cf.jar` выложен в **[Releases (`v1.0.0`)](https://github.com/Arresok/Exodus/releases/tag/v1.0.0)**.
+   Скачайте его и положите в `minecraft/mods/` (опционально — без него игра и сервер работают нормально).
+4. Рекомендуемое выделение ОЗУ: **6–8 ГБ**.
+
+---
+
+## Установка сервера (`server/`)
+
+1. Установите **NeoForge `21.1.264`** (server installer) для **Minecraft `1.21.1`** с **Java 21** в папку сервера.
+2. Скопируйте содержимое папки `server/` в корень сервера:
+   - `mods/` (очищено от строго клиентских модов: Sodium, Iris, FancyMenu, Stellar View, музыка, UI и т.д.)
+   - `config/`
+   - `kubejs/`
+   - `defaultconfigs/`
+   - `tacz/`
+   - `start.bat` (Windows) / `start.sh` (Linux)
+3. Создайте `eula.txt` с текстом `eula=true`.
+4. Запустите сервер через `start.bat` или `start.sh` (рекомендуется **6–10 ГБ ОЗУ**).
+
+---
+
+## Основные изменения сборки
+
+- **Русский перевод квестов:** `config/ftbquests/quests/lang/ru_ru.snbt` (полный перевод квестов StaTech Industry 2: Exodus).
+- **Боевая и оружейная прогрессия:**
+  - Добавлены моды: `Born in Chaos`, `Enhanced Celestials` (**закреплён на `6.0.2.5`** для совместимости со `Stellar View 0.5.3`), `L_Ender's Cataclysm`, `Mowzie's Mobs`, `Graffiti Reworked`, `Tobacconist Mod`.
+  - Ребаланс **TaCZ** (`kubejs/server_scripts/mods/tacz.js`): верстаки, стартовые пистолеты и базовые прицелы доступны с ранних этапов; `PTFE` убран из 35 ранних/средних пушек (оставлен только для эндгейма).
+  - Новая ветка квестов **«Охота»** (`hunt.snbt`) — 20 квестов без галочек: линейный арсенал TaCZ слева и 3 колонки боссов/опасностей справа.
+- **Логистика и добыча руд:**
+  - Добавлены `Create: Ore Excavation` и `Create Railways Navigator`.
+  - Отключены жилы `AdLods` и возвращена стандартная генерация руд; руды `Modern Industrialization` усилены (~2× по количеству и +3 к размеру).
+  - Добавлена 21 бесконечная жила `Create: Ore Excavation` (`kubejs/data/statech/recipe/coe/`).
+  - Удалены рецепты `stack_upgrade*` для `Sophisticated Backpacks` (`stack_upgrades|0`) и отключены рецепты `Bank Storage` / `Tank Storage` (квесты помечены `optional: true`).
+  - `Ender Storage` перенесён в эндгейм (`128 EU/t`, `digital_circuit`, `titanium_ingot`, `desh_ingot`).
+  - Замедлены ранние буры карьера MI (`bronze`/`copper`/`zinc`).
+  - Новая ветка квестов **«Логистика»** (`logistics.snbt`) — 8 квестов с цепочкой от `vein_finder` до расписаний поездов.
+
+---
+
+## Важные примечания для будущих обновлений
+
+- **Не обновляйте `Enhanced Celestials` выше `6.0.2.5`** при установленном `Stellar View 0.5.3` (метод `ECWorldRenderer.getMoonSize(float)` удалён в `6.0.2.6`, что вызывает краш клиента).
+- **FTB Quests (1.21.1):** при добавлении новых квестов все 16-символьные hex ID должны начинаться с `0`–`7` (signed 64-bit positive long), иначе игра перегенерирует их при загрузке.
+- Все будущие правки конфигов, скриптов и модов применяются одновременно в `server/` и `client/`.

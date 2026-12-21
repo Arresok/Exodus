@@ -1,0 +1,21 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "item": "createoreexcavation:netherite_drill"
+  },
+  "output": [
+    {
+      "id": "modern_industrialization:raw_platinum"
+    }
+  ],
+  "priority": 0,
+  "stress": 1536,
+  "ticks": 2000,
+  "veinId": "statech:coe/ore_vein_type/platinum",
+  "fluid": {
+    "amount": 250,
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
+  }
+}

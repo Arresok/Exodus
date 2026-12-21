@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "modern_industrialization:raw_antimony"
+  },
+  "name": "{\"text\": \"Сурьма (MI)\"}",
+  "placement": {
+    "salt": 1728795689,
+    "separation": 8,
+    "spacing": 140
+  },
+  "priority": 0
+}

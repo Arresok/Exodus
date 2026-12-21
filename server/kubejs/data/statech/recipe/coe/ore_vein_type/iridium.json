@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "modern_industrialization:raw_iridium"
+  },
+  "name": "{\"text\": \"Иридий (MI)\"}",
+  "placement": {
+    "salt": 1708685007,
+    "separation": 8,
+    "spacing": 300
+  },
+  "priority": 0
+}

@@ -1,0 +1,270 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "logistics"
+	group: "109C2F5A861C0A8B"
+	icon: {
+		id: "create:track_station"
+	}
+	id: "10BEB25A5E31D7A4"
+	images: [ ]
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "createoreexcavation:vein_finder"
+			}
+			id: "42A5FAD3A247B58D"
+			rewards: [
+				{
+					count: 32
+					id: "0B5659C868AE3C2B"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					id: "29FF2B633900FB58"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				id: "1E0B21BABDAD6F28"
+				item: { count: 1, id: "createoreexcavation:vein_finder" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42A5FAD3A247B58D"]
+			icon: {
+				id: "create:mechanical_crafter"
+			}
+			id: "2F17A9A478D214B1"
+			rewards: [
+				{
+					count: 12
+					id: "086A0D6B1398AAA4"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "5A2EFE082E918AAE"
+					type: "xp"
+					xp: 180
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "6702D06F050258C1"
+				item: { count: 1, id: "create:mechanical_crafter" }
+				type: "item"
+			}]
+			x: 2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2F17A9A478D214B1"]
+			icon: {
+				id: "createoreexcavation:drill"
+			}
+			id: "0A57B93AE914B542"
+			rewards: [
+				{
+					count: 4
+					id: "7A86BD1AB0860247"
+					item: {
+						count: 1
+						id: "create:sturdy_sheet"
+					}
+					type: "item"
+				}
+				{
+					id: "51D3CC1C54590739"
+					type: "xp"
+					xp: 180
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "4CAF99428A90FC18"
+				item: { count: 1, id: "createoreexcavation:drill" }
+				type: "item"
+			}]
+			x: 4.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0A57B93AE914B542"]
+			icon: {
+				id: "createoreexcavation:drilling_machine"
+			}
+			id: "2EA85998227857C6"
+			rewards: [
+				{
+					count: 8
+					id: "04243EB9819B73C2"
+					item: {
+						count: 1
+						id: "create:andesite_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "2A87F8DD4CA6E619"
+					type: "xp"
+					xp: 220
+				}
+			]
+			shape: "square"
+			size: 1.3d
+			tasks: [{
+				id: "2CB44A3CB8E126AC"
+				item: { count: 1, id: "createoreexcavation:drilling_machine" }
+				type: "item"
+			}]
+			x: 6.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2EA85998227857C6"]
+			icon: {
+				id: "createoreexcavation:extractor"
+			}
+			id: "55583BC97096716F"
+			rewards: [
+				{
+					count: 4
+					id: "175FD3BD805B2188"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					type: "item"
+				}
+				{
+					id: "6FF4475B802906D9"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "2658D7563F593040"
+				item: { count: 1, id: "createoreexcavation:extractor" }
+				type: "item"
+			}]
+			x: 6.6d
+			y: 1.8d
+		}
+		{
+			dependencies: ["2EA85998227857C6"]
+			icon: {
+				id: "create:track_station"
+			}
+			id: "5CD75716D771E8DE"
+			rewards: [
+				{
+					count: 32
+					id: "1E33F1FB8CF29000"
+					item: {
+						count: 1
+						id: "create:track"
+					}
+					type: "item"
+				}
+				{
+					id: "3C135B5A9068620A"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "101A7D6131FAE79F"
+				item: { count: 1, id: "create:track_station" }
+				type: "item"
+			}]
+			x: 8.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5CD75716D771E8DE"]
+			icon: {
+				id: "create:portable_storage_interface"
+			}
+			id: "6B38B7385353363A"
+			rewards: [
+				{
+					count: 2
+					id: "633D16D5D4893C7F"
+					item: {
+						count: 1
+						id: "create:item_vault"
+					}
+					type: "item"
+				}
+				{
+					id: "132D9AA9BF0B21A6"
+					type: "xp"
+					xp: 220
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "70F1C0CBC8649200"
+				item: { count: 1, id: "create:portable_storage_interface" }
+				type: "item"
+			}]
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B38B7385353363A"]
+			icon: {
+				id: "create:schedule"
+			}
+			id: "01EE2EE5F3975EBD"
+			rewards: [
+				{
+					count: 4
+					id: "428AF928AEE9E392"
+					item: {
+						count: 1
+						id: "create:brass_funnel"
+					}
+					type: "item"
+				}
+				{
+					id: "24B2E9BB24913BC4"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				id: "22202E3D694EE121"
+				item: { count: 1, id: "create:schedule" }
+				type: "item"
+			}]
+			x: 13.2d
+			y: 0.0d
+		}
+	]
+}

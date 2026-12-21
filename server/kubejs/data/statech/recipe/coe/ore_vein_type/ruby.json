@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "modern_industrialization:ruby_ore"
+  },
+  "name": "{\"text\": \"Рубин (MI)\"}",
+  "placement": {
+    "salt": 655642695,
+    "separation": 8,
+    "spacing": 180
+  },
+  "priority": 0
+}

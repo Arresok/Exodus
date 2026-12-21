@@ -1,0 +1,15 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "tag": "createoreexcavation:drills"
+  },
+  "output": [
+    {
+      "id": "modern_industrialization:raw_antimony"
+    }
+  ],
+  "priority": 0,
+  "stress": 256,
+  "ticks": 700,
+  "veinId": "statech:coe/ore_vein_type/antimony"
+}

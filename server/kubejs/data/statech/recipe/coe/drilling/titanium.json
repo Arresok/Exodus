@@ -1,0 +1,15 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "item": "createoreexcavation:diamond_drill"
+  },
+  "output": [
+    {
+      "id": "modern_industrialization:raw_titanium"
+    }
+  ],
+  "priority": 0,
+  "stress": 1024,
+  "ticks": 1400,
+  "veinId": "statech:coe/ore_vein_type/titanium"
+}

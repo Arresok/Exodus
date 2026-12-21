@@ -1,0 +1,1285 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "6__space_age"
+	group: "0C181DF09185DA57"
+	icon: {
+		id: "kubejs:mki_probe_computer"
+	}
+	id: "5C132A91B86C59B5"
+	images: [
+		{
+			height: 1.0d
+			id: "01906AFF8D1EE774"
+			image: "modern_industrialization:block/advanced_machine_hull"
+			rotation: 0.0d
+			width: 1.0d
+			x: -3.0d
+			y: -4.0d
+		}
+		{
+			height: 1.0d
+			id: "6D58FC8DB0B93F54"
+			image: "modern_industrialization:block/turbo_machine_hull"
+			rotation: 0.0d
+			width: 1.0d
+			x: -3.0d
+			y: -7.5d
+		}
+		{
+			height: 1.0d
+			id: "6D105ED55D4AE707"
+			image: "modern_industrialization:block/highly_advanced_machine_hull"
+			rotation: 0.0d
+			width: 1.0d
+			x: -3.0d
+			y: -11.0d
+		}
+		{
+			height: 3.0d
+			id: "2EE1CB771F988262"
+			image: "stellarview:textures/environment/planet/sol/mars.png"
+			rotation: 0.0d
+			width: 3.0d
+			x: 5.0d
+			y: -7.5d
+		}
+		{
+			height: 3.0d
+			id: "0D6DD1C4E6B52C3B"
+			image: "stellarview:textures/environment/moon.png"
+			rotation: 0.0d
+			width: 3.0d
+			x: 5.0d
+			y: -4.0d
+		}
+		{
+			height: 3.0d
+			id: "01B091905A4802BD"
+			image: "stellarview:textures/environment/planet/sol/venus.png"
+			rotation: 0.0d
+			width: 3.0d
+			x: 5.0d
+			y: -11.0d
+		}
+		{
+			height: 20.0d
+			id: "4D9092F87059156B"
+			image: "stellarview:textures/environment/sun.png"
+			order: -10
+			rotation: 0.0d
+			width: 20.0d
+			x: 1.0d
+			y: -19.5d
+		}
+		{
+			height: 4.0d
+			id: "7C10A366AEDADA2E"
+			image: "stellarview:textures/environment/planet/sol/earth.png"
+			rotation: 0.0d
+			width: 4.0d
+			x: 1.0d
+			y: 0.5d
+		}
+		{
+			height: 5.0d
+			id: "39C0ABAF58DCA95E"
+			image: "kubejs:textures/gui/quests/mercury.png"
+			order: -1
+			rotation: 0.0d
+			width: 5.0d
+			x: -12.0d
+			y: -13.0d
+		}
+		{
+			height: 4.5d
+			id: "625CB7B5E55E399A"
+			image: "kubejs:textures/gui/quests/glacio.png"
+			order: -1
+			rotation: 0.0d
+			width: 4.5d
+			x: -7.0d
+			y: -9.0d
+		}
+		{
+			height: 8.0d
+			id: "0799F6FB01D7BB5A"
+			image: "kubejs:textures/gui/quests/jupiter.png"
+			order: -1
+			rotation: 0.0d
+			width: 8.0d
+			x: -12.0d
+			y: 4.5d
+		}
+		{
+			height: 3.0d
+			id: "292D5A6352E268CA"
+			image: "kubejs:textures/gui/quests/europa.png"
+			order: -1
+			rotation: 0.0d
+			width: 3.0d
+			x: -16.5d
+			y: 6.5d
+		}
+		{
+			height: 3.0d
+			id: "26B4325B78706F93"
+			image: "kubejs:textures/gui/quests/callisto.png"
+			order: -1
+			rotation: 0.0d
+			width: 3.0d
+			x: -7.5d
+			y: 6.5d
+		}
+	]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4DEB3A5701AD3744"]
+			icon: {
+				id: "modern_industrialization:space_probe_launcher"
+			}
+			id: "1F7CD79E5CB9821E"
+			rewards: [
+				{
+					count: 7
+					id: "78EC37D2A57DDF41"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "503EC2124395127A"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "3CE720C84AA483EE"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			size: 2.0d
+			tasks: [
+				{
+					id: "2A11FB574E6CF379"
+					item: { count: 1, id: "modern_industrialization:space_probe_launcher" }
+					type: "item"
+				}
+				{
+					count: 24L
+					id: "0787C3391D02F05C"
+					item: { count: 1, id: "modern_industrialization:clean_stainless_steel_machine_casing" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "78569571B63CA53B"
+					item: { count: 1, id: "modern_industrialization:kanthal_coil" }
+					type: "item"
+				}
+				{
+					count: 10L
+					id: "259B84F393C0FFBA"
+					item: { count: 1, id: "modern_industrialization:stainless_steel_machine_casing_pipe" }
+					type: "item"
+				}
+				{
+					disable_toast: true
+					id: "0A46D4B198C5A206"
+					item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(kubejs:energy_input_hatch)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					disable_toast: true
+					id: "452E54E7A479B3EF"
+					item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(kubejs:item_input_hatch)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					disable_toast: true
+					id: "4A70D1B4F105E4F6"
+					item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(kubejs:item_output_hatch)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: -2.25d
+		}
+		{
+			dependencies: [
+				"1F7CD79E5CB9821E"
+				"2601CBE978937794"
+			]
+			id: "53E67D11D3D273B1"
+			rewards: [
+				{
+					count: 7
+					id: "2330BAC557DC57A7"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "4319C3A6C38FF5B1"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1E829E4400087E74"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			size: 1.5d
+			tasks: [{
+				id: "47B61D628F75A12F"
+				item: { count: 1, id: "kubejs:basic_space_probe" }
+				type: "item"
+			}]
+			x: 2.75d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"53E67D11D3D273B1"
+				"141AE6600B0DA228"
+			]
+			id: "11825C288F04BC30"
+			rewards: [
+				{
+					count: 7
+					id: "1A193D3B5FEFCAEC"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "4DFD906B4777408A"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6AB3B258C74AE35F"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			size: 2.0d
+			tasks: [{
+				id: "191BC872173E4914"
+				item: { count: 1, id: "modern_industrialization:desh_ingot" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: -5.75d
+		}
+		{
+			dependencies: [
+				"11825C288F04BC30"
+				"505C6D834679BAFD"
+			]
+			id: "0B55848F472EC20D"
+			rewards: [
+				{
+					count: 7
+					id: "1C2E2B219DA43E64"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "60C925D6921C1569"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2C8B5D10A5FE6607"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			size: 1.5d
+			tasks: [{
+				id: "2E9664261F86C127"
+				item: { count: 1, id: "kubejs:advanced_space_probe" }
+				type: "item"
+			}]
+			x: 2.75d
+			y: -6.5d
+		}
+		{
+			dependencies: ["1F7CD79E5CB9821E"]
+			id: "141AE6600B0DA228"
+			rewards: [
+				{
+					count: 7
+					id: "2CB279525754E385"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "486D638B38BAFE04"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "170A499A03EE1D78"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			size: 1.5d
+			tasks: [{
+				id: "64613D6D9F937DA6"
+				item: { count: 1, id: "kubejs:mki_probe_computer" }
+				type: "item"
+			}]
+			x: -0.75d
+			y: -3.0d
+		}
+		{
+			dependencies: ["11825C288F04BC30"]
+			id: "1221CAF28FBAF917"
+			rewards: [
+				{
+					count: 7
+					id: "564D22577F02C9AC"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "232BED514EB88288"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "73027B671288A8F4"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			size: 1.5d
+			tasks: [{
+				id: "652187EA2E47B93C"
+				item: { count: 1, id: "kubejs:mkii_probe_computer" }
+				type: "item"
+			}]
+			x: -0.75d
+			y: -6.5d
+		}
+		{
+			dependencies: [
+				"41C6121EB29BDCD0"
+				"4249FD1A79996FBB"
+			]
+			id: "5CCAA55B945384C9"
+			rewards: [
+				{
+					id: "73E6795045E118AA"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "0A3440127A0348E7"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "48F8D62E64C5E564"
+					table_id: 5923260596511522936L
+					type: "random"
+				}
+			]
+			size: 1.5d
+			tasks: [{
+				id: "7742A19B14715990"
+				item: { count: 1, id: "kubejs:highly_advanced_space_probe" }
+				type: "item"
+			}]
+			x: 2.75d
+			y: -10.0d
+		}
+		{
+			dependencies: [
+				"0B55848F472EC20D"
+				"1221CAF28FBAF917"
+			]
+			id: "41C6121EB29BDCD0"
+			rewards: [
+				{
+					count: 7
+					id: "46AC3E544719E57E"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "462F4ABF3530B3D4"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4F8AF8D8E3A3BE87"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			size: 2.0d
+			tasks: [{
+				id: "4C02393B97234F64"
+				item: { count: 1, id: "modern_industrialization:ostrum_ingot" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: -9.25d
+		}
+		{
+			dependencies: ["41C6121EB29BDCD0"]
+			id: "3DE02D1C71CBD94F"
+			rewards: [
+				{
+					id: "359FC61058B408A7"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "388E24F40C728D90"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "50673C4B2A23271E"
+					table_id: 5923260596511522936L
+					type: "random"
+				}
+			]
+			size: 1.5d
+			tasks: [{
+				id: "6BB163C0941FD409"
+				item: { count: 1, id: "kubejs:mkiii_probe_computer" }
+				type: "item"
+			}]
+			x: -0.75d
+			y: -10.0d
+		}
+		{
+			dependencies: ["53E67D11D3D273B1"]
+			id: "5C676AF9206DA51C"
+			shape: "rsquare"
+			tasks: [{
+				id: "0D5A07AC9986733E"
+				item: { count: 1, id: "modern_industrialization:raw_moon_ice" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["5C676AF9206DA51C"]
+			id: "3C57C65402826CF2"
+			rewards: [
+				{
+					count: 7
+					id: "20F604C6D83552A6"
+					item: {
+						count: 1
+						id: "kubejs:coin_rare"
+					}
+					type: "item"
+				}
+				{
+					id: "58AB776BB9749292"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "631B84AD21E99B84"
+					table_id: 4745997815160102761L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			tasks: [{
+				id: "60DB2BB09CF91F3A"
+				item: { count: 1, id: "modern_industrialization:helium_3_bucket" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["6E9A3C5B39C9628F"]
+			id: "21670AF21E774955"
+			rewards: [
+				{
+					id: "6A018227C6B967CF"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "70FA70EE5F4E397D"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "45DC54E3B0F14095"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "0240C1E283B7302B"
+				item: { count: 1, id: "kubejs:space_probe" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: -15.0d
+		}
+		{
+			dependencies: [
+				"5CCAA55B945384C9"
+				"3DE02D1C71CBD94F"
+			]
+			id: "6E9A3C5B39C9628F"
+			rewards: [
+				{
+					id: "79A39CD3DA4C84C3"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "0E48C527E0D8F9C0"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2FFA81C50E8F5563"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			size: 2.0d
+			tasks: [{
+				id: "5DE3AFB4D818141C"
+				item: { count: 1, id: "modern_industrialization:calorite_ingot" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: -13.0d
+		}
+		{
+			dependencies: [
+				"6E9A3C5B39C9628F"
+				"1E985EFABFB49DEE"
+			]
+			icon: {
+				id: "kubejs:calorite_engine"
+			}
+			id: "2B3E1CAACFC7F49F"
+			rewards: [
+				{
+					id: "76EE6D630C69763B"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "0070E50CB9AD13D2"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1B5D2F20C8F97E39"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [
+				{
+					id: "30179560CFFC27E0"
+					item: { count: 1, id: "kubejs:calorite_engine" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "32D520344C1F3775"
+					item: { count: 1, id: "kubejs:calorite_fuel_tank" }
+					type: "item"
+				}
+			]
+			x: -3.5d
+			y: -13.0d
+		}
+		{
+			dependencies: ["2B3E1CAACFC7F49F"]
+			id: "302CAF570DAAEA8D"
+			rewards: [
+				{
+					id: "1A16E97D2F12B3ED"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "19ECA01C7A9D9517"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5E97CEBF882F89BB"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "1655A8F59CA6F392"
+				item: { count: 1, id: "ad_astra:tier_4_rocket" }
+				type: "item"
+			}]
+			x: -7.0d
+			y: -13.0d
+		}
+		{
+			dependencies: ["302CAF570DAAEA8D"]
+			icon: {
+				id: "ad_astra:mercury_stone"
+			}
+			id: "262FCDE1182E7C2F"
+			rewards: [
+				{
+					id: "13029F63573A87ED"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "38DC82F23BA3E154"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4CE834E94B4D1C8B"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 2.5d
+			tasks: [{
+				dimension: "ad_astra:mercury"
+				id: "5C7803446DDED8F8"
+				type: "dimension"
+			}]
+			x: -12.0d
+			y: -13.0d
+		}
+		{
+			dependencies: ["262FCDE1182E7C2F"]
+			icon: {
+				id: "adastraplanets:helionite_ore"
+			}
+			id: "7A322EF97054090B"
+			rewards: [
+				{
+					id: "2EBD59E0460AE411"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "61EC57BBFF442E65"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5229A5A804023AD3"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [
+				{
+					count: 8L
+					id: "0EDAB0953364099B"
+					item: { count: 1, id: "adastraplanets:raw_helionite" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "1CE09A929DFD2003"
+					item: { count: 1, id: "modern_industrialization:raw_calorite" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "6E2C0A6331746D4A"
+					item: { count: 1, id: "minecraft:ancient_debris" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "2292200C03DD30A8"
+					item: { count: 1, id: "modern_industrialization:raw_silver" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "7C87908A9FDF4CC6"
+					item: { count: 1, id: "modern_industrialization:sapphire" }
+					type: "item"
+				}
+			]
+			x: -12.0d
+			y: -9.5d
+		}
+		{
+			dependencies: ["302CAF570DAAEA8D"]
+			icon: {
+				id: "ad_astra:glacio_stone"
+			}
+			id: "1085E35D33F97774"
+			rewards: [
+				{
+					id: "256DC876D2C3DC80"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "371650DFEC42F479"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2C47A64CAB004833"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 2.0d
+			tasks: [{
+				dimension: "ad_astra:glacio"
+				id: "4BCB736757A11A33"
+				type: "dimension"
+			}]
+			x: -7.0d
+			y: -9.0d
+		}
+		{
+			dependencies: [
+				"7A322EF97054090B"
+				"6FD502892AC0459F"
+			]
+			icon: {
+				id: "adastraplanets:helionite_ingot"
+			}
+			id: "14CE4353AB3DF7AB"
+			rewards: [
+				{
+					id: "68F86B37E967F7D6"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "38506137F6F30A39"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "07543456FD670BBF"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				count: 16L
+				id: "14DFF5263DFFF31C"
+				item: { count: 1, id: "adastraplanets:helionite_ingot" }
+				type: "item"
+			}]
+			x: -12.0d
+			y: -6.5d
+		}
+		{
+			dependencies: [
+				"14CE4353AB3DF7AB"
+				"23DC87ACECF70EF0"
+			]
+			id: "1DB6A2C1D9AC6A57"
+			rewards: [
+				{
+					id: "493CE9ADBED81733"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "3C72CA9ECCF775A8"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "39B09958E4E85F55"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "271A95C3CE91E696"
+				item: { count: 1, id: "adastraplanets:advanced_nasa_workbench" }
+				type: "item"
+			}]
+			x: -15.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["14CE4353AB3DF7AB"]
+			icon: {
+				id: "adastraplanets:liner_vest_3"
+			}
+			id: "441634BEB434364D"
+			rewards: [
+				{
+					id: "325B4BA87C21DB43"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "356379BE4E8BD965"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4798CFD69622C739"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			size: 1.25d
+			tasks: [
+				{
+					id: "7CB8340452BD012A"
+					item: { count: 1, id: "adastraplanets:liner_hood_3" }
+					type: "item"
+				}
+				{
+					id: "33AD11E1E0AE9A73"
+					item: { count: 1, id: "adastraplanets:liner_vest_3" }
+					type: "item"
+				}
+				{
+					id: "4CA9C0949A1FD23F"
+					item: { count: 1, id: "adastraplanets:liner_leggings_3" }
+					type: "item"
+				}
+				{
+					id: "190869BF8F0A648F"
+					item: { count: 1, id: "adastraplanets:liner_boots_3" }
+					type: "item"
+				}
+			]
+			x: -9.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["14CE4353AB3DF7AB"]
+			icon: {
+				id: "adastraplanets:helionite_engine"
+			}
+			id: "0C54914126594F51"
+			rewards: [
+				{
+					id: "034BFA6C565E9D69"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "593C26D30CD51551"
+					type: "xp"
+					xp: 75
+				}
+				{
+					exclude_from_claim_all: true
+					id: "721C97AC708A25D3"
+					table_id: 5762803210059023537L
+					type: "random"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [
+				{
+					id: "43ACD7DFDAC5CF57"
+					item: { count: 1, id: "adastraplanets:pallorite_nose_cone" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "5828B9879C89C316"
+					item: { count: 1, id: "adastraplanets:umbrite_fin" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "6E37AB82C9FE3F61"
+					item: { count: 1, id: "adastraplanets:umbrite_tank" }
+					type: "item"
+				}
+				{
+					id: "23CBAA5A23CDF739"
+					item: { count: 1, id: "adastraplanets:helionite_engine" }
+					type: "item"
+				}
+			]
+			x: -12.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"0C54914126594F51"
+				"1DB6A2C1D9AC6A57"
+				"441634BEB434364D"
+			]
+			id: "27C31C310BF633C4"
+			rewards: [
+				{
+					count: 3
+					id: "705F5EB73DDB9275"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "5EB3696C7E0B1401"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "hexagon"
+			size: 2.5d
+			tasks: [{
+				id: "5B20F4568AC27EF3"
+				item: { count: 1, id: "adastraplanets:tier_5_rocket" }
+				type: "item"
+			}]
+			x: -12.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["27C31C310BF633C4"]
+			icon: {
+				id: "adastraplanets:stormium_ore"
+			}
+			id: "3FC5C26FB80704B8"
+			rewards: [
+				{
+					count: 3
+					id: "3ADDE1325B5335D2"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "19887A85A416AE7F"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			size: 2.5d
+			tasks: [
+				{
+					dimension: "adastraplanets:jupiter"
+					id: "5808F767D9D2D6F1"
+					type: "dimension"
+				}
+				{
+					count: 8L
+					id: "389F8C5A2064ACBA"
+					item: { count: 1, id: "adastraplanets:raw_stormium" }
+					type: "item"
+				}
+			]
+			x: -12.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["3FC5C26FB80704B8"]
+			icon: {
+				id: "adastraplanets:igneum_ore"
+			}
+			id: "11AFDC15A0E74F96"
+			rewards: [
+				{
+					count: 3
+					id: "210E205C1DBD9CE1"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "087CA300D2CB90D1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "adastraplanets:io"
+					id: "6BC0FB5D0B46A920"
+					type: "dimension"
+				}
+				{
+					count: 8L
+					id: "483EE7CFF9AE2D9F"
+					item: { count: 1, id: "adastraplanets:raw_igneum" }
+					type: "item"
+				}
+			]
+			x: -16.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["3FC5C26FB80704B8"]
+			icon: {
+				id: "adastraplanets:abyssium_ore"
+			}
+			id: "1FEC498BA270093F"
+			rewards: [
+				{
+					count: 3
+					id: "7A8347409C468810"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "694B7E73D404EE31"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "adastraplanets:europa"
+					id: "562CEE739C8F7DED"
+					type: "dimension"
+				}
+				{
+					count: 8L
+					id: "1212CDF5E4DEC35D"
+					item: { count: 1, id: "adastraplanets:raw_abyssium" }
+					type: "item"
+				}
+			]
+			x: -16.5d
+			y: 6.5d
+		}
+		{
+			dependencies: ["3FC5C26FB80704B8"]
+			icon: {
+				id: "adastraplanets:aurorium_ore"
+			}
+			id: "30CBD0A800121C2B"
+			rewards: [
+				{
+					count: 3
+					id: "4696408E3999D96D"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "5170AEDBACABA6A7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "adastraplanets:ganymede"
+					id: "78A1AF8EF48A7765"
+					type: "dimension"
+				}
+				{
+					count: 8L
+					id: "3D5C89663320650A"
+					item: { count: 1, id: "adastraplanets:raw_aurorium" }
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["3FC5C26FB80704B8"]
+			icon: {
+				id: "adastraplanets:eonyx_ore"
+			}
+			id: "1CEC77030A69CE40"
+			rewards: [
+				{
+					count: 3
+					id: "1A9DA3CC5C80B3ED"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "47A0557C18CB824C"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "adastraplanets:callisto"
+					id: "3A59ED93933049B8"
+					type: "dimension"
+				}
+				{
+					count: 8L
+					id: "5D263274FF812C73"
+					item: { count: 1, id: "adastraplanets:raw_eonyx" }
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 6.5d
+		}
+		{
+			dependencies: ["1FEC498BA270093F"]
+			id: "7A7003C31F2C7AA5"
+			rewards: [
+				{
+					id: "2414C8B40C24C80F"
+					item: {
+						count: 1
+						id: "kubejs:coin_legendary"
+					}
+					type: "item"
+				}
+				{
+					id: "48CF5BC186B00F4C"
+					type: "xp"
+					xp: 75
+				}
+			]
+			shape: "diamond"
+			size: 1.0d
+			tasks: [{
+				id: "0E3BF129BEDCD5C3"
+				item: { count: 1, id: "adastraplanets:amber_light_core" }
+				type: "item"
+			}]
+			x: -19.5d
+			y: 6.5d
+		}
+	]
+}

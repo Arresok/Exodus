@@ -1,0 +1,21 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "item": "createoreexcavation:netherite_drill"
+  },
+  "output": [
+    {
+      "id": "modern_industrialization:raw_iridium"
+    }
+  ],
+  "priority": 0,
+  "stress": 1536,
+  "ticks": 2400,
+  "veinId": "statech:coe/ore_vein_type/iridium",
+  "fluid": {
+    "amount": 500,
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
+  }
+}

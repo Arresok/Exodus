@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "modern_industrialization:raw_lead"
+  },
+  "name": "{\"text\": \"Свинец (MI)\"}",
+  "placement": {
+    "salt": 943273364,
+    "separation": 8,
+    "spacing": 128
+  },
+  "priority": 0
+}

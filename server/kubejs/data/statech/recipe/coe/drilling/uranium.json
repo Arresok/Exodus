@@ -1,0 +1,15 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "item": "createoreexcavation:diamond_drill"
+  },
+  "output": [
+    {
+      "id": "modern_industrialization:raw_uranium"
+    }
+  ],
+  "priority": 0,
+  "stress": 1024,
+  "ticks": 1600,
+  "veinId": "statech:coe/ore_vein_type/uranium"
+}

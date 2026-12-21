@@ -1,0 +1,831 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hunt"
+	group: "109C2F5A861C0A8B"
+	icon: {
+		id: "tacz:gun_smith_table"
+	}
+	id: "12B378D8379C7C38"
+	images: [ ]
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "tacz:gun_smith_table"
+			}
+			id: "3DAEE52F3FB078D4"
+			rewards: [
+				{
+					count: 8
+					id: "6BBEAE631AF0F397"
+					item: {
+						count: 1
+						id: "modern_industrialization:iron_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "7D05E6CC46143504"
+					item: {
+						count: 1
+						id: "modern_industrialization:bronze_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "3863DDA2E4A77037"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				id: "674210A4331B85DE"
+				item: { count: 1, id: "tacz:gun_smith_table" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3DAEE52F3FB078D4"]
+			icon: {
+				components: {
+					"minecraft:custom_data": {
+						BlockId: "tacz:ammo_workbench"
+					}
+				}
+				id: "tacz:workbench_a"
+			}
+			id: "3AA6FA261F5188CC"
+			rewards: [
+				{
+					count: 16
+					id: "11668AFE736C01B9"
+					item: {
+						count: 1
+						id: "modern_industrialization:copper_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "2F8F613195B3BBAD"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "0A9F958A88B96B68"
+				item: { components: { "minecraft:custom_data": { BlockId: "tacz:ammo_workbench" } }, count: 1, id: "tacz:workbench_a" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: 1.8d
+		}
+		{
+			dependencies: ["3AA6FA261F5188CC"]
+			icon: {
+				components: {
+					"minecraft:custom_data": {
+						BlockId: "tacz:attachment_workbench"
+					}
+				}
+				id: "tacz:workbench_c"
+			}
+			id: "2BE8F59C14E631E3"
+			rewards: [
+				{
+					count: 8
+					id: "1735F6A449D2EBF0"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "35D633E357EA805D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				id: "35DBF1C4CF82EBE6"
+				item: { components: { "minecraft:custom_data": { BlockId: "tacz:attachment_workbench" } }, count: 1, id: "tacz:workbench_c" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: 3.6d
+		}
+		{
+			dependencies: ["2BE8F59C14E631E3"]
+			icon: {
+				id: "modern_industrialization:steel_ingot"
+			}
+			id: "27C84C99A4CA4F39"
+			rewards: [
+				{
+					count: 12
+					id: "27647465906B78D1"
+					item: {
+						count: 1
+						id: "modern_industrialization:aluminum_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "5EA35BEA87DFFB53"
+					type: "xp"
+					xp: 180
+				}
+			]
+			shape: "square"
+			size: 1.1d
+			tasks: [{
+				id: "7BDE03EEA7CB74A6"
+				item: { count: 1, id: "modern_industrialization:steel_ingot" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: 5.4d
+		}
+		{
+			dependencies: ["27C84C99A4CA4F39"]
+			icon: {
+				id: "modern_industrialization:titanium_ingot"
+			}
+			id: "1772E41CB1C5D487"
+			rewards: [
+				{
+					count: 8
+					id: "5615B7294B2DB698"
+					item: {
+						count: 1
+						id: "modern_industrialization:desh_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "50B1B7219FA67050"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "octagon"
+			size: 1.2d
+			tasks: [{
+				id: "6BF1FF28D5A26CF9"
+				item: { count: 1, id: "modern_industrialization:titanium_ingot" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: 7.2d
+		}
+		{
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "19904BA035E70929"
+			rewards: [
+				{
+					count: 32
+					id: "51A5B7F6271F1720"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "38543DA38F7E2380"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "5923B40BC567B4B7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			size: 1.2d
+			tasks: [{
+				id: "66464D25F29AC9A1"
+				item: { count: 1, id: "minecraft:clock" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["19904BA035E70929"]
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			id: "58BF552CE109D8B7"
+			rewards: [
+				{
+					count: 16
+					id: "46C36133B29CC2A5"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "767879229720E664"
+					item: {
+						count: 1
+						id: "modern_industrialization:electronic_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "745B9375DC273800"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "square"
+			size: 1.0d
+			tasks: [{
+				entity: "born_in_chaos_v1:nightmare_stalker"
+				id: "0E8CBBD5C9A14B25"
+				type: "kill"
+				value: 3L
+			}]
+			x: 2.0d
+			y: 1.8d
+		}
+		{
+			dependencies: ["58BF552CE109D8B7"]
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			id: "7BA97A593EBFF2E4"
+			rewards: [
+				{
+					count: 12
+					id: "13BD91A7A40EEA1A"
+					item: {
+						count: 1
+						id: "modern_industrialization:aluminum_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "442529F174D08CE5"
+					item: {
+						count: 1
+						id: "modern_industrialization:basic_machine_hull"
+					}
+					type: "item"
+				}
+				{
+					id: "16510945C09C2E45"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "square"
+			size: 1.0d
+			tasks: [{
+				entity: "born_in_chaos_v1:skeleton_demoman"
+				id: "5116259EEF513C04"
+				type: "kill"
+				value: 5L
+			}]
+			x: 2.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["7BA97A593EBFF2E4"]
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			id: "1794A555B09FC0C3"
+			rewards: [
+				{
+					count: 16
+					id: "549F6D5FF0F95346"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1305EF886BB2EF02"
+					item: {
+						count: 1
+						id: "modern_industrialization:large_motor"
+					}
+					type: "item"
+				}
+				{
+					id: "1CFF8993852592E3"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "square"
+			size: 1.0d
+			tasks: [{
+				entity: "born_in_chaos_v1:skeleton_thrasher"
+				id: "461AF67048F151EA"
+				type: "kill"
+				value: 3L
+			}]
+			x: 2.0d
+			y: 5.4d
+		}
+		{
+			dependencies: ["1794A555B09FC0C3"]
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			id: "5DCEE4E43C7C8053"
+			rewards: [
+				{
+					count: 16
+					id: "26E73D99FAB2B33A"
+					item: {
+						count: 1
+						id: "modern_industrialization:stainless_steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1D5E04A8B688C8DE"
+					item: {
+						count: 1
+						id: "modern_industrialization:analog_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "42FAB764F1F1E8B0"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "octagon"
+			size: 1.2d
+			tasks: [{
+				entity: "born_in_chaos_v1:sir_pumpkinhead"
+				id: "001F7EAACE0DF6B4"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: 7.2d
+		}
+		{
+			dependencies: ["5DCEE4E43C7C8053"]
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			id: "327AB2415C1881B4"
+			rewards: [
+				{
+					count: 12
+					id: "5D7EF964A7AAA33E"
+					item: {
+						count: 1
+						id: "modern_industrialization:stainless_steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "38C929E6A0B04AB0"
+					item: {
+						count: 1
+						id: "modern_industrialization:advanced_machine_hull"
+					}
+					type: "item"
+				}
+				{
+					id: "2F783295DFD563DC"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "octagon"
+			size: 1.2d
+			tasks: [{
+				entity: "born_in_chaos_v1:missioner"
+				id: "04376AB44C87639B"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "waystones:waystone"
+			}
+			id: "63965618B9A39DB1"
+			rewards: [
+				{
+					count: 32
+					id: "0E2DE7A5C2A71DE2"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					id: "68A9963B5CEB30FC"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "circle"
+			size: 1.2d
+			tasks: [{
+				id: "611C14A39CA10E47"
+				item: { count: 1, id: "waystones:waystone" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63965618B9A39DB1"]
+			icon: {
+				id: "modern_industrialization:steel_ingot"
+			}
+			id: "059912D38025E978"
+			rewards: [
+				{
+					count: 24
+					id: "7283F2441C684ECC"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "03F2898DF9D0E401"
+					item: {
+						count: 1
+						id: "modern_industrialization:motor"
+					}
+					type: "item"
+				}
+				{
+					id: "1911489D27A15C62"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "octagon"
+			size: 1.2d
+			tasks: [{
+				entity: "mowziesmobs:ferrous_wroughtnaut"
+				id: "4BAA2214ABD1AF5C"
+				type: "kill"
+				value: 1L
+			}]
+			x: 4.5d
+			y: 1.8d
+		}
+		{
+			dependencies: ["059912D38025E978"]
+			icon: {
+				id: "ae2:fluix_crystal"
+			}
+			id: "70B274057AB76615"
+			rewards: [
+				{
+					count: 16
+					id: "300BAEC442C0940E"
+					item: {
+						count: 1
+						id: "modern_industrialization:aluminum_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 16
+					id: "76DC2DA1D44B24D6"
+					item: {
+						count: 1
+						id: "ae2:fluix_crystal"
+					}
+					type: "item"
+				}
+				{
+					id: "53708F53AC2175EF"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "octagon"
+			size: 1.2d
+			tasks: [{
+				entity: "mowziesmobs:frostmaw"
+				id: "100E4F7787887702"
+				type: "kill"
+				value: 1L
+			}]
+			x: 4.5d
+			y: 3.6d
+		}
+		{
+			dependencies: ["70B274057AB76615"]
+			icon: {
+				id: "modern_industrialization:stainless_steel_ingot"
+			}
+			id: "2604CEAD90D75D92"
+			rewards: [
+				{
+					count: 16
+					id: "5E53B0CEE4C9B387"
+					item: {
+						count: 1
+						id: "modern_industrialization:stainless_steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4CC8086C203DEB26"
+					item: {
+						count: 1
+						id: "modern_industrialization:analog_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "0D8812D8F7F30857"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "octagon"
+			size: 1.2d
+			tasks: [{
+				entity: "mowziesmobs:umvuthi"
+				id: "327E958F1CB9FA7A"
+				type: "kill"
+				value: 1L
+			}]
+			x: 4.5d
+			y: 5.4d
+		}
+		{
+			icon: {
+				id: "minecraft:golden_apple"
+			}
+			id: "3059A3200647A914"
+			rewards: [
+				{
+					count: 2
+					id: "4E6E0AE7E1D41E14"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "303DCA8532ABF2D1"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "circle"
+			size: 1.2d
+			tasks: [{
+				id: "5BE5F44A9586E679"
+				item: { count: 1, id: "minecraft:golden_apple" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3059A3200647A914"]
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+			id: "70C2A93C9F5451DB"
+			rewards: [
+				{
+					count: 4
+					id: "36DF627F9ADD77DE"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 16
+					id: "2ABC4D424EC3C6D8"
+					item: {
+						count: 1
+						id: "modern_industrialization:titanium_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "60A207DBD6322B15"
+					item: {
+						count: 1
+						id: "modern_industrialization:digital_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "24417FD114313EFE"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			tasks: [{
+				entity: "cataclysm:netherite_monstrosity"
+				id: "4B70FE9000650CED"
+				type: "kill"
+				value: 1L
+			}]
+			x: 7.0d
+			y: 1.8d
+		}
+		{
+			dependencies: ["70C2A93C9F5451DB"]
+			icon: {
+				id: "modern_industrialization:desh_ingot"
+			}
+			id: "72521E5F7166980E"
+			rewards: [
+				{
+					count: 16
+					id: "6F0F15C8D45EF695"
+					item: {
+						count: 1
+						id: "modern_industrialization:desh_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "7521651FDA9E1FE4"
+					item: {
+						count: 1
+						id: "modern_industrialization:advanced_motor"
+					}
+					type: "item"
+				}
+				{
+					id: "0D0E544C01798010"
+					item: {
+						count: 1
+						id: "modern_industrialization:turbo_machine_hull"
+					}
+					type: "item"
+				}
+				{
+					id: "7DE598459EBC8D12"
+					type: "xp"
+					xp: 700
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			tasks: [{
+				entity: "cataclysm:the_harbinger"
+				id: "23C302B8D9598521"
+				type: "kill"
+				value: 1L
+			}]
+			x: 7.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["72521E5F7166980E"]
+			icon: {
+				id: "modern_industrialization:ostrum_ingot"
+			}
+			id: "412F3A58B81247A8"
+			rewards: [
+				{
+					count: 16
+					id: "26EE2796F84BC9C9"
+					item: {
+						count: 1
+						id: "modern_industrialization:ostrum_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 16
+					id: "23ED326B387EC4A5"
+					item: {
+						count: 1
+						id: "modern_industrialization:platinum_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1259E7F39B7FE160"
+					item: {
+						count: 1
+						id: "modern_industrialization:processing_unit"
+					}
+					type: "item"
+				}
+				{
+					id: "4CFBD750825E55F9"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			tasks: [{
+				entity: "cataclysm:ignis"
+				id: "6549B8591513A932"
+				type: "kill"
+				value: 1L
+			}]
+			x: 7.0d
+			y: 5.4d
+		}
+		{
+			dependencies: ["412F3A58B81247A8"]
+			icon: {
+				id: "modern_industrialization:calorite_ingot"
+			}
+			id: "42032A4830C356AB"
+			rewards: [
+				{
+					count: 16
+					id: "17AEAD3836CB4E16"
+					item: {
+						count: 1
+						id: "modern_industrialization:calorite_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "0360FFC8EF987C9C"
+					item: {
+						count: 1
+						id: "modern_industrialization:quantum_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "6BDE5717BCB6A3C9"
+					item: {
+						count: 1
+						id: "minecraft:totem_of_undying"
+					}
+					type: "item"
+				}
+				{
+					id: "31F68A2E5870EFE4"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "gear"
+			size: 1.7d
+			tasks: [{
+				entity: "cataclysm:ender_guardian"
+				id: "3D77FB8984EF2535"
+				type: "kill"
+				value: 1L
+			}]
+			x: 7.0d
+			y: 7.2d
+		}
+	]
+}

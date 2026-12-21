@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "modern_industrialization:monazite_ore"
+  },
+  "name": "{\"text\": \"Монацит (MI)\"}",
+  "placement": {
+    "salt": 945597244,
+    "separation": 8,
+    "spacing": 200
+  },
+  "priority": 0
+}

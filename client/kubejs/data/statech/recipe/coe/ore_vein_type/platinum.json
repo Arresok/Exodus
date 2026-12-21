@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "modern_industrialization:raw_platinum"
+  },
+  "name": "{\"text\": \"Платина (MI)\"}",
+  "placement": {
+    "salt": 1562190362,
+    "separation": 8,
+    "spacing": 280
+  },
+  "priority": 0
+}
