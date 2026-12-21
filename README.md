@@ -50,6 +50,9 @@
   - Новая ветка квестов **«Охота»** (`hunt.snbt`) — 20 квестов без галочек: линейный арсенал TaCZ слева и 3 колонки боссов/опасностей справа.
 - **Атмосфера и звук (только `client/`):**
   - Добавлена связка `AmbientSounds 6.4.1` (+ `CreativeCore 2.13.59`), `Sound Physics Remastered 1.5.5` и `Presence Footsteps 1.12.0-beta.1` (NeoForge).
+  - Добавлен `3D Skin Layers 1.12.0`.
+- **Стройка и удобства (`server/` + `client/`):**
+  - Добавлены `Carry On 2.2.7` и `Create: Copycats+ 3.0.11` (совместим с Create `6.0.10`).
 - **Логистика и добыча руд:**
   - Добавлены `Create: Ore Excavation` и `Create Railways Navigator`.
   - Отключены жилы `AdLods` и возвращена стандартная генерация руд; руды `Modern Industrialization` усилены (~2× по количеству и +3 к размеру).
