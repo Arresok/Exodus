@@ -39,7 +39,6 @@ ServerEvents.tags('block', (event) => {
         'scannable',
         'spectrum',
         'thaumaturge',
-        'graffiti',
         'tobacconistmod',
     ];
 
