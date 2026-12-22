@@ -46,7 +46,7 @@
 	#Amount of days between horde spawns.
 	# Default: 10
 	# Range: > 1
-	hordeSpawnDays = 14
+	hordeSpawnDays = 10
 	#Amount of days a horde event can be randomly delayed by
 	hordeSpawnVariation = 0
 	#Max cap for the number of entities that can exist from the horde at once.
