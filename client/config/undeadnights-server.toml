@@ -1,0 +1,120 @@
+#If true, Nights of the Undead (horde nights) are enabled | default: true
+undeadNightsEnabled = true
+#Grace period in days before the first horde night | default: 0
+#After the grace period the first horde night will happen and
+#after the first horde night only the config values daysBetweenHordeNights
+#and chanceForHordeNight will be taken into consideration.
+#Note: if the grace period is set to 0 the first horde night will occur after
+#the number of days set with daysBetweenHordeNights below.
+# Default: 0
+# Range: > 0
+gracePeriod = 0
+#Only used if chanceForHordeNight is below 100.
+#If true and the night after the countdown does not become a horde night (chanceForHordeNight),
+#the countdown starts again and the next chance comes after daysBetweenHordeNights days.
+#If false, the chance is rolled again every night until a horde night happens | default: true
+restartCountdownWhenHordeNightChanceFails = true
+#If true, each night a message will be sent to the player with how many nights are left before the next Horde Night | default: false
+sendHordeNightsCountdownMessage = true
+#If true, a message will be sent to the players when a Horde Night starts and when it is over | default: true
+sendHordeNightMessages = true
+#If true, the horde has spawned message and the horde sound are enabled | default: true
+hordeSpawnedMessageAndSound = true
+#Only used if hordeSpawnedMessageAndSound is true.
+#If true, the horde has spawned message tells the direction of the horde (north, north-east, ...) | default: false
+hordeSpawnedMessageShowsDirection = true
+#Dimensions with horde nights, waves, random hordes and lure hordes, e.g. ["minecraft:overworld", "minecraft:the_nether"].
+#Vanilla: minecraft:overworld, minecraft:the_nether, minecraft:the_end. Dimensions of other mods: their id (in game: type /execute in and look at the suggestions).
+#The horde nights follow the time of the Overworld. In dimensions with a ceiling (like the Nether) hordes always use the cave spawn search.
+#Default: ["minecraft:overworld"]
+hordeDimensions = ["minecraft:overworld"]
+#Minimum distance a horde will spawn away from the player | default: 70
+# Default: 70
+# Range: 10 ~ 256
+distanceMin = 40
+#Maximum distance a horde will spawn away from the player | default: 75
+# Default: 75
+# Range: 10 ~ 256
+distanceMax = 50
+#Maximum amount of horde mobs that can be loaded in the world at the same time | default: 80
+# Default: 80
+# Range: 1 ~ 2048
+hordeMobsSpawnCap = 80
+#If true, the vanilla gamerule doMobSpawning will be ignored | default: true
+ignoreDoMobSpawningGamerule = true
+#If true, horde waves can spawn in water | default: false
+hordeWavesCanSpawnInWater = false
+#If true, horde waves can spawn on trees | default: false
+hordeWavesCanSpawnOnTrees = false
+#If true, a player in a cave gets the horde in the cave, at a spot from where the zombies can walk to the player | default: true
+hordeWavesCanSpawnInCaves = false
+#Distance a horde will spawn away from the player when in a cave | default: 50
+# Default: 50
+# Range: 10 ~ 100
+caveSpawnDistance = 50
+#If true, the light level of the block position can prevent horde mobs from spawning | default: false
+blockLightLevelsInfluenceMonsterSpawns = false
+#Maximum block light level so a monster can spawn | default: 0
+# Default: 0
+# Range: 0 ~ 256
+maxBlockLightLevelForMonsterSpawns = 0
+#If true, surface hordes don't spawn on blocks that players build with (block tag undeadnights:no_horde_spawns_on: planks, slabs, stairs, bricks, glass, wool, concrete, ...), e.g. not on the roof of a base | default: true
+hordesAvoidBuiltBlocks = true
+#Minimum horizontal distance in blocks between surface horde mobs and the other players (not the one the horde is for), 0 = off | default: 24
+# Default: 24
+# Range: 0 ~ 256
+hordeMinDistanceToOtherPlayers = 24
+#No surface horde mobs within this horizontal distance in blocks of the respawn point (bed, respawn anchor) of a player who is online, 0 = off. Keep it clearly below distanceMin | default: 0
+# Default: 0
+# Range: 0 ~ 256
+noHordeSpawnRadiusAroundRespawnPoints = 0
+#No surface horde mobs within this horizontal distance in blocks of the world spawn (Overworld), 0 = off | default: 0
+# Default: 0
+# Range: 0 ~ 256
+noHordeSpawnRadiusAroundWorldSpawn = 0
+#If true, Players can't sleep through horde nights | default: true
+hordeNightsDisableSleeping = true
+#If true, the difficulty level will automatically progress over time | default: false
+enableAutomaticDifficultyProgression = true
+#Only used if dynamicScalingEnabled is true in the difficulty config.
+#If true, every day of the world counts for the day-based dynamic scaling, also days without players
+#and days skipped with the time command.
+#If false, only days on which a living player was in the Overworld count | default: true
+dynamicScalingCountsWorldDays = true
+#If true, horde mobs will not despawn when closer than the max tracking range | default: false
+preventDespawnWhenInsideMaxTrackingRange = true
+#Seconds after which horde mobs whose player logged out, died or left the dimension attack the nearest
+#other player within 128 blocks instead. 0 = never | default: 60
+# Default: 60
+# Range: 0 ~ 3600
+hordeRetargetDelaySeconds = 60
+#If true, Horde Zombies are not able to break reinforced blocks from the Security Craft mod | default: false
+securityCraftCompatibility = false
+#If false, horde mobs only break blocks and the TNT of Demolition Zombies only destroys blocks
+#when the mobGriefing gamerule allows it (claim mods can forbid it too).
+#If true, they ignore the mobGriefing gamerule | default: false
+hordeMobsIgnoreMobGriefing = false
+#If true, Horde Zombies will spawn naturally | default: true
+hordeZombiesSpawnNaturally = true
+#If true, Elite Zombies will spawn naturally | default: true
+eliteZombiesSpawnNaturally = true
+#If true, Demolition Zombies will spawn naturally | default: true
+demolitionZombiesSpawnNaturally = false
+#If true, Horde, Elite and Demolition zombies will not spawn naturally before the first horde night | default: true
+noNaturalSpawningBeforeFirstHordeNight = true
+#Horde zombie max health | default: 40.0
+# Default: 40.0
+# Range: 1.0 ~ 2048.0
+maxHealthHordeZombies = 40.0
+#Elite zombie max health | default: 40.0
+# Default: 40.0
+# Range: 1.0 ~ 2048.0
+maxHealthEliteZombies = 40.0
+#Demolition zombie max health | default: 40.0
+# Default: 40.0
+# Range: 1.0 ~ 2048.0
+maxHealthDemolitionZombies = 40.0
+#If true, debug messages will be logged out | default: false
+printDebugMessages = false
+#If true, horde mods that are added with a horde glow (for debug) | default: false
+debugMakeHordeMobsGlow = false
