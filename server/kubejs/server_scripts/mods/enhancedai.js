@@ -22,6 +22,8 @@ ServerEvents.tags('block', (event) => {
         'copycats',
         'createoreexcavation',
         'createrailwaysnavigator',
+        'railways',
+        'create_train_parts',
         'createaddition',
         'tacz',
         'tacz_turrets',

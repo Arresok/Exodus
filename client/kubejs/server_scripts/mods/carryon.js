@@ -30,6 +30,8 @@ ServerEvents.tags('block', (event) => {
         // Create addons
         'createoreexcavation',
         'createrailwaysnavigator',
+        'railways',
+        'create_train_parts',
         // Space, computers, loot, decor & misc
         'ad_astra',
         'ad_astra_giselle_addon',
