@@ -94,7 +94,7 @@ hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 
 [[files]]
 file = "config/adlods-common.toml"
-hash = "585ca488e8d3f78f4b4a47a6cdbb30ca28a0591d0100a296f07d358dee227f31"
+hash = "cef2f372eb3b528d7992580d0d477bf7b3eb06254bc37ef96ac10b1f59145a47"
 
 [[files]]
 file = "config/adlods/Deposits/aluminum.cfg"
