@@ -1,0 +1,8 @@
+name = "Music and Melody"
+filename = "music-and-melody-21.1-r4.3-neoforge-cf.jar"
+side = "client"
+
+[download]
+url = "https://github.com/Arresok/Exodus/releases/download/v1.0.0/music-and-melody-21.1-r4.3-neoforge-cf.jar"
+hash-format = "sha256"
+hash = "f64265a12849c3e99c5d56d92614b6a829b5c0aab64e92db5a74d3be77f8f4e7"

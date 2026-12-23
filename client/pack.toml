@@ -1,0 +1,13 @@
+name = "StaTech Industry 2: Exodus"
+author = "Arresok"
+version = "1.2.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "c7a42de659d7296b9a2b4786ac6846532c3af135e39934225b3085b8b33b5a8a"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.264"
