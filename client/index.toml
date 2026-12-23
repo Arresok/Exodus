@@ -2241,6 +2241,14 @@ file = "config/trender.json"
 hash = "0a282f3623f7f9443a1d10b5768865f69e58b74e000dcfb4f40399626b7a6124"
 
 [[files]]
+file = "config/undeadnights-server.toml"
+hash = "0de85bbc9977ce9b5f483fdbed8074e3dfe5c16d882b19a972ae43c674646a48"
+
+[[files]]
+file = "config/undeadnights_difficulty_config.json"
+hash = "efd74aae6a7f965316d6d105ff1c72acd42339a21ad67a132fc71dbc252b0b89"
+
+[[files]]
 file = "config/usefulslime/main.toml"
 hash = "b750d94c7d5ffb03ae1e1d8ec7a44164eba006f211bd10a38358ff7a1716e085"
 
@@ -13261,6 +13269,10 @@ file = "kubejs/server_scripts/mods/createdeco.js"
 hash = "4713ec30513802c956be90334bff4f6633fcc0d2de84f14d2a08f0c9e8158f49"
 
 [[files]]
+file = "kubejs/server_scripts/mods/createoreexcavation.js"
+hash = "940b42c0d40b9687a193f0becd845927f652cf78b18c63daababbe8fc8181988"
+
+[[files]]
 file = "kubejs/server_scripts/mods/elevators.js"
 hash = "18f31c9e68d51e6da1af400da33b8aac11a48fe261f547e5010b5f11a84e7e75"
 
@@ -13543,6 +13555,10 @@ hash = "596c058b9769493d019bb4a0572ce1339d62c829c81bee94842c77529f6b2b28"
 [[files]]
 file = "kubejs/server_scripts/mods/staff_of_traveling.js"
 hash = "98d7afb2fffdaebcd7c1040a1ab18e85ee74261d043c002e44365f6e4a07161e"
+
+[[files]]
+file = "kubejs/server_scripts/mods/strider_shoes_enenee.js"
+hash = "396015ae11df961f8d35897099c921cb09b1094752d7c49a6a0a4e4ec7b64faa"
 
 [[files]]
 file = "kubejs/server_scripts/mods/tacz.js"
