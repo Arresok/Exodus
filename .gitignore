@@ -24,6 +24,9 @@ client/screenshots/
 client/options.txt
 client/servers.dat
 
+# Local SFTP deploy script (contains server host/login - keep out of public repo)
+deploy-server.ps1
+
 # OS / editor noise
 .DS_Store
 Thumbs.db
