@@ -1,8 +1,7 @@
 // -----------------------------------------
 // Strider Shoes speed boost on lava (ONLY for Enenee)
-// Uses kubejs_curios player.isCuriosEquipped(...) and gives Speed VII
-// while sneaking on/above lava (counters vanilla 0.3x sneak multiplier).
-// Reloads live with /reload (no server restart required).
+// Uses pure KubeJS BlockContainerJS API + kubejs_curios isCuriosEquipped.
+// Reload live with: /kubejs reload server_scripts
 // -----------------------------------------
 
 PlayerEvents.tick((event) => {
@@ -12,26 +11,23 @@ PlayerEvents.tick((event) => {
     if (player.age % 5 !== 0) return;
     if (!player.crouching) return;
 
-    const atPos = player.blockPosition();
-    const belowPos = atPos.below();
-    const below2Pos = belowPos.below();
+    const x = player.blockX;
+    const y = player.blockY;
+    const z = player.blockZ;
+    const level = player.level;
 
-    const isLavaAt = (pos) => {
-        const bs = player.level.getBlockState(pos);
-        return bs.is('minecraft:lava') || bs.getFluidState().is('minecraft:lava');
-    };
+    const onLava =
+        level.getBlock(x, y, z).id === 'minecraft:lava' ||
+        level.getBlock(x, y - 1, z).id === 'minecraft:lava' ||
+        level.getBlock(x, y - 2, z).id === 'minecraft:lava';
+    if (!onLava) return;
 
-    if (!isLavaAt(atPos) && !isLavaAt(belowPos) && !isLavaAt(below2Pos)) return;
-
-    let equipped = false;
-    if (player.feetArmorItem && player.feetArmorItem.id === 'artifacts:strider_shoes') {
-        equipped = true;
-    } else if (typeof player.isCuriosEquipped === 'function') {
-        equipped = player.isCuriosEquipped('artifacts:strider_shoes');
-    }
+    const equipped =
+        player.feetArmorItem.id === 'artifacts:strider_shoes' ||
+        player.isCuriosEquipped('artifacts:strider_shoes');
 
     if (equipped) {
-        // Amplifier 6 = Speed VII (+140%), compensates for crouch 0.3x slowdown
+        // Amplifier 6 = Speed VII (+140%) to counter crouch slowdown
         player.potionEffects.add('minecraft:speed', 15, 6, true, false);
     }
 });
