@@ -1,6 +1,6 @@
 // -----------------------------------------
 // Strider Shoes speed boost on lava (ONLY for Enenee)
-// Passes exact Item instance to kubejs_curios isCuriosEquipped(Item).
+// Uses vanilla /effect command via server.runCommandSilent (zero chat/particles).
 // Reload live with: reload
 // -----------------------------------------
 
@@ -11,25 +11,34 @@ PlayerEvents.tick((event) => {
     if (player.level.isClientSide()) return;
     if (player.username !== 'Enenee') return;
     if (player.age % 5 !== 0) return;
-    if (!player.crouching && !player.isShiftKeyDown()) return;
 
-    const x = player.blockX;
-    const y = player.blockY;
-    const z = player.blockZ;
+    const crouching = Boolean(player.crouching || player.isShiftKeyDown());
+    if (!crouching) return;
+
+    const x = Math.floor(player.x);
+    const y = Math.floor(player.y);
+    const z = Math.floor(player.z);
     const level = player.level;
 
-    const onLava =
-        level.getBlock(x, y, z).id === 'minecraft:lava' ||
-        level.getBlock(x, y - 1, z).id === 'minecraft:lava' ||
-        level.getBlock(x, y - 2, z).id === 'minecraft:lava';
-    if (!onLava) return;
+    const b0 = String(level.getBlock(x, y, z).id);
+    const b1 = String(level.getBlock(x, y - 1, z).id);
+    const b2 = String(level.getBlock(x, y - 2, z).id);
+    const onLava = b0 === 'minecraft:lava' || b1 === 'minecraft:lava' || b2 === 'minecraft:lava';
 
-    const equipped =
-        (player.feetArmorItem && player.feetArmorItem.id === 'artifacts:strider_shoes') ||
-        player.isCuriosEquipped(STRIDER_SHOES_ITEM);
+    let equipped = false;
+    try {
+        equipped =
+            (player.feetArmorItem && String(player.feetArmorItem.id) === 'artifacts:strider_shoes') ||
+            Boolean(player.isCuriosEquipped(STRIDER_SHOES_ITEM));
+    } catch (e) {
+        console.error('[strider_shoes_enenee] curios check error: ' + e);
+    }
 
-    if (equipped) {
-        // Amplifier 6 = Speed VII (+140%) to counter crouch 0.3x slowdown
-        player.potionEffects.add('minecraft:speed', 15, 6, true, false);
+    if (player.age % 40 === 0) {
+        console.info(`[strider_shoes_enenee] y=${y} b0=${b0} b1=${b1} b2=${b2} onLava=${onLava} equipped=${equipped}`);
+    }
+
+    if (onLava && equipped) {
+        event.server.runCommandSilent('effect give Enenee minecraft:speed 2 6 true');
     }
 });
