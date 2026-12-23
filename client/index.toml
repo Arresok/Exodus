@@ -2294,7 +2294,7 @@ hash = "fe7d8886496f6856dc950f5a8576f99f3f14acbbaa1cd5ac360fd6b4cdb95a11"
 
 [[files]]
 file = "config/yigd.json"
-hash = "0d0bb8c3ebe8e3419726a35c5dc3ec6b5f5c58ea15399ed679c82a859c009ea8"
+hash = "266373b439b3afb449423f7296738acf03ddfcfef5f0bfd84e0a4b434e7fced7"
 
 [[files]]
 file = "config/zombieawareness/Features.toml"
