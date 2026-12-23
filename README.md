@@ -66,7 +66,7 @@
   - Добавлена связка `AmbientSounds 6.4.1` (+ `CreativeCore 2.13.59`), `Sound Physics Remastered 1.5.5` и `Presence Footsteps 1.12.0-beta.1` (NeoForge).
   - Добавлен `3D Skin Layers 1.12.0`.
 - **Стройка и удобства (`server/` + `client/`):**
-  - Добавлены `Carry On 2.2.7` (с защитным блэклистом через KubeJS-теги в `kubejs/server_scripts/mods/carryon.js`: машины MI, AE2, TaCZ, рюкзаки, хранилища, боссы), `Create: Copycats+ 3.0.11` (совместим с Create `6.0.10`), `Macaw's Bridges 3.1.2`, `Macaw's Fences and Walls 1.2.1`, `Macaw's Doors 1.1.5`.
+  - Добавлены `Carry On 2.2.7` (с защитным блэклистом через KubeJS-теги в `kubejs/server_scripts/mods/carryon.js`: машины MI, AE2, TaCZ, рюкзаки, хранилища, боссы), `Create: Copycats+ 3.0.11` (совместим с Create `6.0.10`), `Macaw's Bridges 3.1.2`, `Macaw's Fences and Walls 1.2.1`, `Macaw's Doors 1.1.5`, `Apothic Enchanting 1.6.4` + `Apothic Spawners 1.4.0` (+ `Apothic Attributes 2.11.0`, без RPG-аффиксов/самоцветов полного Apotheosis).
   - Фикс дропа конины (`kubejs/data/nomansland/loot_table/entities/horse_addition.json`): стабильно `1–3` `raw_horse` вместо `0–2` (работает на лошадях, ослах и мулах).
 - **Логистика и добыча руд:**
   - Добавлены `Create: Ore Excavation` и `Create Railways Navigator`.
