@@ -1,0 +1,585 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "defense"
+	group: "109C2F5A861C0A8B"
+	icon: {
+		id: "minetraps:bear_trap"
+	}
+	id: "2AB1C4D5E6F70819"
+	images: [ ]
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "undeadnights:horde_zombie_spawn_egg"
+			}
+			id: "15FD676632D36106"
+			rewards: [
+				{
+					id: "296541AB1184BBDB"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 16
+					id: "49383FE390ADC10D"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "7B82C6D99E35F882"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15FD676632D36106"]
+			id: "387AF1CAEE57A7E6"
+			rewards: [
+				{
+					id: "6E0D6C280EDB3D66"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 8
+					id: "1D9EAF1FDF0B9B7E"
+					item: {
+						count: 1
+						id: "minetraps:barbed_wire"
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "6E637E9700EF8383"
+				item: { count: 4, id: "minetraps:barbed_wire" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["387AF1CAEE57A7E6"]
+			id: "30C83FCDFACFFE24"
+			rewards: [
+				{
+					id: "473328BBEDF17D86"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 2
+					id: "68D72286554D857A"
+					item: {
+						count: 1
+						id: "minetraps:bear_trap"
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "12315E7E0F600E2B"
+				item: { count: 2, id: "minetraps:bear_trap" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["30C83FCDFACFFE24"]
+			id: "4CC798AD591152FF"
+			rewards: [
+				{
+					id: "24F990267EAD58E5"
+					type: "xp"
+					xp: 35
+				}
+				{
+					count: 8
+					id: "1D89005733DC8590"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "788EC5CE64B08343"
+				item: { count: 1, id: "minetraps:explosive_mine" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4CC798AD591152FF"]
+			id: "4A52AC6AADA2E9BE"
+			rewards: [
+				{
+					id: "5894385631E0DB85"
+					type: "xp"
+					xp: 50
+				}
+				{
+					count: 8
+					id: "3F5519C15B3919B7"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "2C06043919870BB3"
+				item: { count: 1, id: "torchmaster:megatorch" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15FD676632D36106"]
+			id: "17984B51FF597056"
+			rewards: [
+				{
+					id: "480D3E766826ECA6"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 8
+					id: "3F8264A0F3182A80"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "4737D5C90B8948EC"
+				item: { count: 2, id: "undeadnights:slimy_rotten_flesh" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["15FD676632D36106"]
+			icon: {
+				id: "minecraft:zombie_head"
+			}
+			id: "2E5D62C2C5A5A565"
+			rewards: [
+				{
+					id: "13BB858B35B98B6A"
+					type: "xp"
+					xp: 15
+				}
+				{
+					count: 1
+					id: "3E3B73DA3133F909"
+					item: {
+						count: 1
+						id: "minecraft:shield"
+					}
+					type: "item"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "2E511C13D2D057EF"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["387AF1CAEE57A7E6"]
+			id: "79B5657BC1A4E233"
+			rewards: [
+				{
+					id: "14BEE81332B5F701"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 6
+					id: "137AAC09BCBC4A24"
+					item: {
+						count: 1
+						id: "minetraps:razor_wire"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3EF9EF0CD41245CF"
+				item: { count: 4, id: "minetraps:razor_wire" }
+				type: "item"
+			}]
+			x: 2.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["387AF1CAEE57A7E6"]
+			id: "154EB78F28FBFF93"
+			rewards: [
+				{
+					id: "18ABB82F835D27A0"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 6
+					id: "2D9C6B3038C7D843"
+					item: {
+						count: 1
+						id: "minetraps:barbed_wire_fence"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "7A83FBB58C01DB2D"
+				item: { count: 4, id: "minetraps:barbed_wire_fence" }
+				type: "item"
+			}]
+			x: 3.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["387AF1CAEE57A7E6"]
+			id: "6E1096B68E898897"
+			rewards: [
+				{
+					id: "203E33C5E7C4956C"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 4
+					id: "2088AB411784C057"
+					item: {
+						count: 1
+						id: "mcwfences:iron_cheval_de_frise"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "16A942EF79D3D5A4"
+				item: { count: 2, id: "mcwfences:iron_cheval_de_frise" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["30C83FCDFACFFE24"]
+			id: "4F203FDD3E50E99D"
+			rewards: [
+				{
+					id: "5FED981CDDCA1790"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 6
+					id: "691A21343BBEF0D3"
+					item: {
+						count: 1
+						id: "minetraps:spikes"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "25547E0A097BC4F4"
+				item: { count: 4, id: "minetraps:spikes" }
+				type: "item"
+			}]
+			x: 5.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["30C83FCDFACFFE24"]
+			id: "794D4CC1D6AF079D"
+			rewards: [
+				{
+					id: "15FFC4E19F29C8F4"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 8
+					id: "795C7F67D2E30EE9"
+					item: {
+						count: 1
+						id: "minetraps:nails"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "4E39B25D123E4623"
+				item: { count: 2, id: "minetraps:nail_trap" }
+				type: "item"
+			}]
+			x: 6.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["30C83FCDFACFFE24"]
+			id: "763E7BC6D4749867"
+			rewards: [
+				{
+					id: "3566C51A9FB02362"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 2
+					id: "218D8ACB23EA720D"
+					item: {
+						count: 1
+						id: "spikyspikes:iron_spike"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "14D0D656C9205618"
+				item: { count: 2, id: "spikyspikes:iron_spike" }
+				type: "item"
+			}]
+			x: 5.2d
+			y: 2.0d
+		}
+		{
+			dependencies: ["763E7BC6D4749867"]
+			id: "4FFB5D0353B8395B"
+			rewards: [
+				{
+					id: "22F0C11684E09491"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 2
+					id: "7E903D6FE99DEE13"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "6975A8A8CBDD2AEC"
+				item: { count: 1, id: "spikyspikes:diamond_spike" }
+				type: "item"
+			}]
+			x: 6.8d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4CC798AD591152FF"]
+			id: "7E1FAC30A6553CFA"
+			rewards: [
+				{
+					id: "3B515D418AF9B2E1"
+					type: "xp"
+					xp: 30
+				}
+				{
+					count: 2
+					id: "2E4214BD2F491FAC"
+					item: {
+						count: 1
+						id: "minetraps:toxin_bottle"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "412C060542BA7B14"
+				item: { count: 1, id: "minetraps:toxic_mine" }
+				type: "item"
+			}]
+			x: 8.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4CC798AD591152FF"]
+			id: "1052E5E9D423B4FF"
+			rewards: [
+				{
+					id: "68759304B78033E2"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 2
+					id: "36DD5A623C7BD28C"
+					item: {
+						count: 1
+						id: "minecraft:tnt"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5E504D6272848C96"
+				item: { count: 1, id: "minetraps:chest_bomb" }
+				type: "item"
+			}]
+			x: 9.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4CC798AD591152FF"]
+			id: "48427D6019CFEF46"
+			rewards: [
+				{
+					id: "63753F2641283FCD"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 4
+					id: "7E275A264CD36343"
+					item: {
+						count: 1
+						id: "minetraps:pitfall_trap"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "10CCB8BB711C5CAD"
+				item: { count: 2, id: "minetraps:pitfall_trap" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4A52AC6AADA2E9BE"]
+			id: "2C31332FDAA6B236"
+			rewards: [
+				{
+					id: "39C32FF1B579E9FB"
+					type: "xp"
+					xp: 35
+				}
+				{
+					count: 16
+					id: "6AF12FB648319FC2"
+					item: {
+						count: 1
+						id: "minecraft:glowstone_dust"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "127B596EDBC42B30"
+				item: { count: 1, id: "torchmaster:dreadlamp" }
+				type: "item"
+			}]
+			x: 11.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4A52AC6AADA2E9BE"]
+			id: "3D9D4933A6BF2C20"
+			rewards: [
+				{
+					id: "5243F9DD32AD588C"
+					type: "xp"
+					xp: 35
+				}
+				{
+					count: 4
+					id: "7F29AF379854DA3B"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "1F03F5DB9C9A1278"
+				item: { count: 1, id: "torchmaster:feral_flare_lantern" }
+				type: "item"
+			}]
+			x: 12.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4A52AC6AADA2E9BE"]
+			icon: {
+				id: "tacz_turrets:scrap_turret"
+			}
+			id: "4F1A8DD58AA2B2A1"
+			rewards: [
+				{
+					id: "30868E09E030C2F2"
+					type: "xp"
+					xp: 30
+				}
+				{
+					count: 8
+					id: "484CFE22338C334E"
+					item: {
+						count: 1
+						id: "modern_industrialization:iron_plate"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "3641118E1214121C"
+				type: "checkmark"
+			}]
+			x: 12.0d
+			y: 2.0d
+		}
+	]
+}

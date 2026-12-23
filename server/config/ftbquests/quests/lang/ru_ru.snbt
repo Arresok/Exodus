@@ -7927,6 +7927,8 @@
 	]
 	quest.2362D15AFD2587F6.title: "Первые рельсы"
 	quest.2362D15AFD2587F6.quest_desc: [
+		"{image:create:textures/item/track.png width:48 height:48 align:center}"
+		""
 		"&aРельсы Create&r можно тянуть длинными плавными поворотами и подъёмами."
 		""
 		"&eСовет:&r держи рельсы в руке, кликни ПКМ по первой точке и протяни до второй."
@@ -7939,18 +7941,24 @@
 	]
 	quest.192B669A325F062F.title: "Пост управления"
 	quest.192B669A325F062F.quest_desc: [
+		"{image:create:textures/block/controls.png width:48 height:48 align:center}"
+		""
 		"Без &aПоста управления&r состав никуда не поедет."
 		""
 		"Приклей его к переднему вагону с помощью &eСуперклея&r — и за руль! Управление на &bWASD&r, тормоз — &bПробел&r."
 	]
 	quest.682C4B18FBD8CAC6.title: "Автопилот и расписание"
 	quest.682C4B18FBD8CAC6.quest_desc: [
+		"{image:create:textures/item/schedule.png width:48 height:48 align:center}"
+		""
 		"&aРасписание&r превращает ручной поезд в полностью автоматический."
 		""
 		"Укажи станции, условия погрузки/выгрузки и вручи расписание &eИфриту-горелке&r или &eМашинисту&r на сиденье."
 	]
 	quest.1E9FDEFA542C6D23.title: "Автовыгрузка руды"
 	quest.1E9FDEFA542C6D23.quest_desc: [
+		"{image:create:textures/block/portable_storage_interface.png width:48 height:48 align:center}"
+		""
 		"Ставь один &aПортативный интерфейс хранения&r на поезд (рядом с хранилищем), а второй — на станции."
 		""
 		"Когда поезд остановится, воронка/рука/лента мгновенно выгрузит руду в базу."
@@ -7958,11 +7966,11 @@
 	quest.6A479D63FF16C5DB.title: "Навигатор железных дорог"
 	quest.6A479D63FF16C5DB.quest_desc: ["&aНавигатор (CRN)&r строит маршруты по всей вашей сети станций, показывает пересадки и время прибытия поездов."]
 	quest.7263F70D902B66EB.title: "Прочный лист"
-	quest.7263F70D902B66EB.quest_desc: ["Основа всех поездных механизмов — &aПрочный лист&r (обсидиановая пыль + лава + пресс)."]
+	quest.7263F70D902B66EB.quest_desc: ["{image:create:textures/item/sturdy_sheet.png width:48 height:48 align:center}", "", "Основа всех поездных механизмов — &aПрочный лист&r (обсидиановая пыль + лава + пресс)."]
 	quest.7B396A4C84EC4A4E.title: "Дрезина"
-	quest.7B396A4C84EC4A4E.quest_desc: ["&aДрезина&r — лёгкий ручной транспорт по рельсам. Удобно гонять до стройки или рудника ещё до первого паровоза!"]
+	quest.7B396A4C84EC4A4E.quest_desc: ["{image:railways:textures/item/handcar.png width:48 height:48 align:center}", "", "&aДрезина&r — лёгкий ручной транспорт по рельсам. Удобно гонять до стройки или рудника ещё до первого паровоза!"]
 	quest.2B82C3288452A5CB.title: "Суперклей"
-	quest.2B82C3288452A5CB.quest_desc: ["Склеивает все блоки вагона в единую конструкцию при сборке на станции."]
+	quest.2B82C3288452A5CB.quest_desc: ["{image:create:textures/item/super_glue.png width:48 height:48 align:center}", "", "Склеивает все блоки вагона в единую конструкцию при сборке на станции."]
 	quest.33BA690334F54B34.title: "Место машиниста"
 	quest.33BA690334F54B34.quest_desc: ["Сиденье нужно и вам, и &eИфриту&r / &eКондуктору&r для автопилота."]
 	quest.2894F42A9F1255E6.title: "Узкая колея"
@@ -7978,7 +7986,7 @@
 	quest.666C8D3AEA6F4397.title: "Светофор / Сигнал"
 	quest.666C8D3AEA6F4397.quest_desc: ["&aСигнал пути&r делит рельсы на секции, чтобы несколько поездов не врезались друг в друга."]
 	quest.4D1EB9A5CC5B77C7.title: "Семафор"
-	quest.4D1EB9A5CC5B77C7.quest_desc: ["Наглядный &aсемафор&r из *Steam 'n' Rails* повторяет состояние ближайшего сигнала пути."]
+	quest.4D1EB9A5CC5B77C7.quest_desc: ["{image:railways:textures/block/semaphore.png width:48 height:48 align:center}", "", "Наглядный &aсемафор&r из *Steam 'n' Rails* повторяет состояние ближайшего сигнала пути."]
 	quest.5E2300F638513726.title: "Наблюдатель путей"
 	quest.5E2300F638513726.quest_desc: ["Выдаёт редстоун-сигнал, когда над ним проезжает поезд (удобно для переездов и ворот)."]
 	quest.6A23233F6AC0410E.title: "Сцепка составов"
@@ -7988,11 +7996,11 @@
 	quest.204BB46DD7450029.title: "Фуражка машиниста"
 	quest.204BB46DD7450029.quest_desc: ["Нажми ПКМ с &aФуражкой&r по &eАндезитовому корпусу&r, чтобы создать собственного &eКондуктора&r! Он умеет водить поезда по расписанию и нажимать рычаги."]
 	quest.38FC11EB02BB816F.title: "Свисток кондуктора"
-	quest.38FC11EB02BB816F.quest_desc: ["Позволяет позвать привязанный поезд прямо к выбранной станции."]
+	quest.38FC11EB02BB816F.quest_desc: ["{image:railways:textures/item/conductor_whistle.png width:48 height:48 align:center}", "", "Позволяет позвать привязанный поезд прямо к выбранной станции."]
 	quest.1ACF9AF95D8CEDBA.title: "Линза дистанционного управления"
-	quest.1ACF9AF95D8CEDBA.quest_desc: ["&aЛинза&r позволяет смотреть глазами &eКондуктора&r и управлять поездом или механизмами на расстоянии!"]
+	quest.1ACF9AF95D8CEDBA.quest_desc: ["{image:railways:textures/item/remote_lens.png width:48 height:48 align:center}", "", "&aЛинза&r позволяет смотреть глазами &eКондуктора&r и управлять поездом или механизмами на расстоянии!"]
 	quest.5AC3270CCC4956D8.title: "Дверь вагона"
-	quest.5AC3270CCC4956D8.quest_desc: ["Автоматически открывается на остановке и закрывается при отправлении состава."]
+	quest.5AC3270CCC4956D8.quest_desc: ["{image:create:textures/item/train_door.png width:48 height:48 align:center}", "", "Автоматически открывается на остановке и закрывается при отправлении состава."]
 	quest.37BDF3FE305AECFC.title: "Подножка вагона"
 	quest.37BDF3FE305AECFC.quest_desc: ["Выдвижные &aподножки&r из *Create Train Parts* — удобно и красиво на перроне."]
 	quest.3EB314A05D073BEB.title: "Раздвижные окна"
@@ -8000,27 +8008,251 @@
 	quest.66FB7B282E860CBE.title: "Ж/Д переезд"
 	quest.66FB7B282E860CBE.quest_desc: ["Предупреждает о приближении поезда на пересечении дороги и рельсов."]
 	quest.6AA42829AD01F714.title: "Топливный бак поезда"
-	quest.6AA42829AD01F714.quest_desc: ["Если в конфиге/режиме нужно топливо, &aТопливный бак&r снабжает локомотив в дальних рейсах."]
+	quest.6AA42829AD01F714.quest_desc: ["{image:railways:textures/block/fuel_tank.png width:48 height:48 align:center}", "", "Если в конфиге/режиме нужно топливо, &aТопливный бак&r снабжает локомотив в дальних рейсах."]
 	quest.1730368992398AE2.title: "Заправочный интерфейс"
-	quest.1730368992398AE2.quest_desc: ["Автоматически заправляет поезд на станции при остановке."]
+	quest.1730368992398AE2.quest_desc: ["{image:railways:textures/block/portable_fuel_interface.png width:48 height:48 align:center}", "", "Автоматически заправляет поезд на станции при остановке."]
 	quest.39704D80C779B093.title: "Дымовая труба"
 	quest.39704D80C779B093.quest_desc: ["Настоящий паровоз должен дымить! *Steam 'n' Rails* даёт десятки видов труб."]
 	quest.2FB2FA2D8EE33A34.title: "Паровой гудок"
 	quest.2FB2FA2D8EE33A34.quest_desc: ["Громкий гудок при отправлении и прибытии — атмосфера +500."]
 	quest.71F078879FA5ED70.title: "Перекачка жидкостей"
-	quest.71F078879FA5ED70.quest_desc: ["То же самое, что и для руды, но для лавы, воды, нефти и кислот — цистерны на рельсах!"]
+	quest.71F078879FA5ED70.quest_desc: ["{image:create:textures/block/portable_fluid_interface.png width:48 height:48 align:center}", "", "То же самое, что и для руды, но для лавы, воды, нефти и кислот — цистерны на рельсах!"]
 	quest.5E3594332C50D250.title: "Цистерна"
-	quest.5E3594332C50D250.quest_desc: ["Жидкостный бак для сборки вагонов-цистерн."]
+	quest.5E3594332C50D250.quest_desc: ["{image:create:textures/block/fluid_tank.png width:48 height:48 align:center}", "", "Жидкостный бак для сборки вагонов-цистерн."]
 	quest.319C5011057AC949.title: "Грузовое хранилище"
 	quest.319C5011057AC949.quest_desc: ["&aХранилище предметов&r на вагоне вмещает огромные объёмы руды с удалённых месторождений &dAdLods&r."]
 	quest.5DC7F01451CCD366.title: "Гармошка между вагонами"
 	quest.5DC7F01451CCD366.quest_desc: ["Декоративный проход между сцепленными вагонами, который тянется на поворотах."]
 	quest.53F515D85380111F.title: "Информационное табло"
-	quest.53F515D85380111F.quest_desc: ["Стильные вокзальные табло прибытия и отправления поездов из *CRN*."]
+	quest.53F515D85380111F.quest_desc: ["{image:createrailwaysnavigator:textures/block/advanced_display.png width:48 height:48 align:center}", "", "Стильные вокзальные табло прибытия и отправления поездов из *CRN*."]
 	quest.59D0B63623421227.title: "Вокзальные часы"
-	quest.59D0B63623421227.quest_desc: ["Идеальный акцент на фасаде главного вокзала."]
+	quest.59D0B63623421227.quest_desc: ["{image:createrailwaysnavigator:textures/block/train_station_clock.png width:48 height:48 align:center}", "", "Идеальный акцент на фасаде главного вокзала."]
 	quest.3F81F4E4E40E27D4.title: "Пантограф"
 	quest.3F81F4E4E40E27D4.quest_desc: ["Переход к современной электрификации: &aПантограф&r на крыше электровоза."]
 	quest.63BDCE3F064E794A.title: "Контактная сеть"
-	quest.63BDCE3F064E794A.quest_desc: ["Протяни &aконтактные провода&r вдоль магистрали для вида настоящего современного экспресса!"]
+	quest.63BDCE3F064E794A.quest_desc: ["{image:create_train_parts:textures/item/catenary_wire.png width:48 height:48 align:center}", "", "Протяни &aконтактные провода&r вдоль магистрали для вида настоящего современного экспресса!"]
+	chapter.2AB1C4D5E6F70819.chapter_subtitle: ["Undead Nights + MineTraps + Spiky Spikes + Torchmaster"]
+	chapter.2AB1C4D5E6F70819.title: "&cОборона и Орды"
+	quest.15FD676632D36106.title: "Ночи нежити (цикл 10 дней)"
+	quest.15FD676632D36106.quest_desc: [
+		"Каждые &c10 дней&r наступает &4Ночь Орды&r (&eUndead Nights&r)."
+		""
+		"&eЧто важно знать:&r"
+		"• Днём приходит отсчёт в чат, ночью — направление волны."
+		"• Спать во время орды &cнельзя&r."
+		"• Ломание блоков ордой &aотключено&r."
+		"• Если убьют или выйдешь — волна переключится на ближайшего игрока."
+	]
+	quest.387AF1CAEE57A7E6.title: "Колючая проволока"
+	quest.387AF1CAEE57A7E6.quest_desc: [
+		"{image:minetraps:textures/block/barbed_wire.png width:48 height:48 align:center}"
+		""
+		"&aКолючая проволока&r замедляет и режет мобов на подходах к базе. Идеально укладывать в 2 ряда перед стенами."
+	]
+	quest.30C83FCDFACFFE24.title: "Медвежий капкан"
+	quest.30C83FCDFACFFE24.quest_desc: [
+		"{image:minetraps:textures/block/bear_trap.png width:48 height:48 align:center}"
+		""
+		"&aКапкан&r намертво обездвиживает зомби или крипера и наносит ощутимый урон. Не наступи сам!"
+	]
+	quest.4CC798AD591152FF.title: "Минные поля"
+	quest.4CC798AD591152FF.quest_desc: [
+		"{image:minetraps:textures/block/explosive_mine.png width:48 height:48 align:center}"
+		""
+		"&aФугасная мина&r срабатывает при наступании. Ставь вдали от ценных механизмов и складов."
+	]
+	quest.4A52AC6AADA2E9BE.title: "Мегафакел (безопасная база)"
+	quest.4A52AC6AADA2E9BE.quest_desc: [
+		"{image:torchmaster:textures/block/megatorch.png width:48 height:48 align:center}"
+		""
+		"&aМегафакел&r полностью блокирует естественный спавн враждебных мобов в большом радиусе вокруг базы."
+	]
+	quest.17984B51FF597056.title: "Трофеи орды"
+	quest.17984B51FF597056.quest_desc: [
+		"{image:undeadnights:textures/item/slimy_rotten_flesh.png width:48 height:48 align:center}"
+		""
+		"С ордынских зомби падает &aслизистая гнилая плоть&r. Она используется в крафтах/луте и помогает отслеживать зачистку волн."
+	]
+	quest.2E5D62C2C5A5A565.title: "Умные зомби (Enhanced AI)"
+	quest.2E5D62C2C5A5A565.quest_desc: [
+		"Мобы в сборке умнее ванильных: лучше видят, кооперируются и опаснее в пещерах."
+		""
+		"&aХорошая новость:&r мы уже отключили подбрасывание/езду на голове и фантомные звуки."
+	]
+	quest.79B5657BC1A4E233.title: "Спираль Бруно (бритвенная)"
+	quest.79B5657BC1A4E233.quest_desc: [
+		"{image:minetraps:textures/block/razor_wire.png width:48 height:48 align:center}"
+		""
+		"Улучшенная версия проволоки — наносит гораздо больше урона за тик."
+	]
+	quest.154EB78F28FBFF93.title: "Колючий забор"
+	quest.154EB78F28FBFF93.quest_desc: [
+		"{image:minetraps:textures/block/barbed_wire_fence.png width:48 height:48 align:center}"
+		""
+		"Отличная замена обычному забору — защищает периметр и не пропускает мобов."
+	]
+	quest.6E1096B68E898897.title: "Железные ежи"
+	quest.6E1096B68E898897.quest_desc: [
+		"Противопехотные ежи из *Macaw's Fences* — выглядят брутально и идеально дополняют линию обороны."
+	]
+	quest.4F203FDD3E50E99D.title: "Напольные шипы"
+	quest.4F203FDD3E50E99D.quest_desc: [
+		"Ловушка на пол — отлично работает в узких коридорах и рвах вокруг базы."
+	]
+	quest.794D4CC1D6AF079D.title: "Ловушка с гвоздями"
+	quest.794D4CC1D6AF079D.quest_desc: [
+		"Наносит урон и замедляет мобов, отлично комбинируется с &aколючей проволокой&r."
+	]
+	quest.763E7BC6D4749867.title: "Железные шипы (Spiky Spikes)"
+	quest.763E7BC6D4749867.quest_desc: [
+		"Надёжные шипы для ферм мобов и рвов вокруг базы."
+	]
+	quest.4FFB5D0353B8395B.title: "Алмазные шипы"
+	quest.4FFB5D0353B8395B.quest_desc: [
+		"Из мобов на &aалмазных шипах&r выпадает &aопыт и редкий лут&r, как от удара игрока!"
+	]
+	quest.7E1FAC30A6553CFA.title: "Токсичная мина"
+	quest.7E1FAC30A6553CFA.quest_desc: [
+		"{image:minetraps:textures/block/toxic_mine.png width:48 height:48 align:center}"
+		""
+		"Распыляет ядовитое облако — отлично выкашивает толпу без воронок в земле."
+	]
+	quest.1052E5E9D423B4FF.title: "Сундук-ловушка (бомба)"
+	quest.1052E5E9D423B4FF.quest_desc: [
+		"Аккуратнее с друзьями! Взрывается при открытии."
+	]
+	quest.48427D6019CFEF46.title: "Провальная яма"
+	quest.48427D6019CFEF46.quest_desc: [
+		"{image:minetraps:textures/block/pitfall_trap.png width:48 height:48 align:center}"
+		""
+		"Выглядит как пол, но проваливается под ногами врага прямо в яму с шипами."
+	]
+	quest.2C31332FDAA6B236.title: "Лампа ужаса"
+	quest.2C31332FDAA6B236.quest_desc: [
+		"Запрещает спавн нейтральных и водных мобов (летучих мышей, кальмаров и т.д.) в радиусе."
+	]
+	quest.3D9D4933A6BF2C20.title: "Дикий фонарь"
+	quest.3D9D4933A6BF2C20.quest_desc: [
+		"{image:torchmaster:textures/block/feral_flare_lantern.png width:48 height:48 align:center}"
+		""
+		"Автоматически расставляет невидимые источники света вокруг — освещает огромные цеха и пещеры."
+	]
+	quest.4F1A8DD58AA2B2A1.title: "Автотурели → глава «Охота»"
+	quest.4F1A8DD58AA2B2A1.quest_desc: [
+		"Когда перейдёшь к &aстали&r и &aаналоговым схемам&r, загляни в главу &6«Охота»&r — там ветка турелей &eTaCZ Turrets&r!"
+	]
+	chapter.3BC2D5E6F708192A.chapter_subtitle: ["Apothic Enchanting + Apothic Spawners + Cognition"]
+	chapter.3BC2D5E6F708192A.title: "&dЗачарование и Спавнеры"
+	quest.41D84ACB63E2F131.title: "Зачарование Apothic"
+	quest.41D84ACB63E2F131.quest_desc: [
+		"В сборке стоит &dApothic Enchanting&r — он расширяет стол зачарований тремя параметрами:"
+		""
+		"• &aEterna&r — максимальный уровень чар (до 50+)."
+		"• &cQuanta&r — разброс удачи."
+		"• &dArcana&r — шанс редких и высоких чар."
+	]
+	quest.1C679B4E6790F312.title: "Адская книжная полка"
+	quest.1C679B4E6790F312.quest_desc: [
+		"Первый серьёзный апгрейд стола зачарований: даёт &aEterna&r и &cQuanta&r."
+	]
+	quest.141DD818347F163C.title: "Морская книжная полка"
+	quest.141DD818347F163C.quest_desc: [
+		"Поднимает &aEterna&r и &dArcana&r — повышает шанс получить редкие и высокие уровни чар."
+	]
+	quest.4BF46CC565CFC045.title: "Полка Края"
+	quest.4BF46CC565CFC045.quest_desc: [
+		"Поздний тир полок для топовых зачарований и максимальной &aEterna&r."
+	]
+	quest.598F65CC63B91F2E.title: "Библиотека зачарований"
+	quest.598F65CC63B91F2E.quest_desc: [
+		"Хранит &eтысячи&r уровней чар в одном блоке! Закидывай книги и доставай нужный уровень чар одним кликом."
+	]
+	quest.3A05B42C20CAA693.title: "Хранение опыта (Cognition)"
+	quest.3A05B42C20CAA693.quest_desc: [
+		"{image:cognition:textures/item/cognitive_alloy.png width:48 height:48 align:center}"
+		""
+		"&aCognition&r позволяет надёжно хранить и перекачивать свой опыт — идеально перед сложным зачарованием."
+	]
+	quest.79FEFD1A5C920245.title: "Обелиск опыта"
+	quest.79FEFD1A5C920245.quest_desc: [
+		"Хранит огромные объёмы XP, принимает опыт сфера за сферой и отдаёт обратно одним кликом."
+	]
+	quest.3E85FE544D6D95A9.title: "Спавнеры (Apothic Spawners)"
+	quest.3E85FE544D6D95A9.quest_desc: [
+		"Сломай любой &aспавнер&r киркой с &bШёлковым касанием&r, чтобы забрать его домой!"
+		""
+		"&eУлучшения ПКМ по спавнеру:&r"
+		"• Сахар / Часы — скорость"
+		"• Редстоун — включение рычагом"
+		"• Незер-звезда — игнор игрока"
+		"• Призмарин — без ИИ"
+	]
+	quest.17CC0152CA1DD2F4.title: "Ускорение спавна"
+	quest.17CC0152CA1DD2F4.quest_desc: [
+		"&aСахар&r и &aЧасы&r уменьшают задержку между волнами мобов в спавнере."
+	]
+	quest.4C9B9AD954D39844.title: "Контроль редстоуном"
+	quest.4C9B9AD954D39844.quest_desc: [
+		"&aКомпаратор/редстоун&r позволяет включать и выключать спавнер рычагом."
+	]
+	quest.65AA2E218FE90723.title: "Насыщенная адская полка"
+	quest.65AA2E218FE90723.quest_desc: [
+		"Создаётся прямо на столе зачарований при нужных параметрах Eterna/Quanta/Arcana."
+	]
+	quest.60174462EF2217A1.title: "Пылающая адская полка"
+	quest.60174462EF2217A1.quest_desc: [
+		"Даёт мощный прирост &aEterna&r и &cQuanta&r."
+	]
+	quest.6BACC68731A955F8.title: "Том утильсырья"
+	quest.6BACC68731A955F8.quest_desc: [
+		"На наковальне переносит часть чар с предмета обратно в книгу (удобно спасать чары со старой кирки)."
+	]
+	quest.352451EBB01E88D9.title: "Насыщенная морская полка"
+	quest.352451EBB01E88D9.quest_desc: [
+		"Следующая ступень &dArcana&r — отличный шаг к редким чарам."
+	]
+	quest.674A1CD342DE23A5.title: "Кристальная морская полка"
+	quest.674A1CD342DE23A5.quest_desc: [
+		"Позволяет выбивать чистые и предсказуемые чары."
+	]
+	quest.3B35838A8F8ADA6F.title: "Том извлечения"
+	quest.3B35838A8F8ADA6F.quest_desc: [
+		"В отличие от обычного тома, снимает &aВСЕ&r чары с предмета на книгу и не ломает его!"
+	]
+	quest.36C928D5F1671B8E.title: "Жемчужная полка Края"
+	quest.36C928D5F1671B8E.quest_desc: [
+		"Одна из самых сбалансированных полок для финала."
+	]
+	quest.1DFAE212210ABD27.title: "Драконья полка Края"
+	quest.1DFAE212210ABD27.quest_desc: [
+		"Топовая полка — открывает максимальный потолок &aEterna&r."
+	]
+	quest.78AAFC2F0838F3FD.title: "Библиотека Края"
+	quest.78AAFC2F0838F3FD.quest_desc: [
+		"Ультимативное хранилище чар: хранит уровни в разы больше обычной библиотеки."
+	]
+	quest.549895034E3E549C.title: "Охота на боссов"
+	quest.549895034E3E549C.quest_desc: ["В сборке стоят &cMowzie's Mobs&r, &cBorn in Chaos&r и &4L_Ender's Cataclysm&r.", "", "С &aКомпасом исследователя&r легко найти любую структуру и данж босса!"]
+	quest.1A1420656AE8FEFB.title: "Железный кованый страж"
+	quest.1A1420656AE8FEFB.quest_desc: ["{image:mowziesmobs:textures/item/wrought_helmet.png width:48 height:48 align:center}", "", "&eMowzie's Mobs&r (подземелье). Уязвим в &cспину&r сразу после того, как топор застревает в земле!"]
+	quest.6B6264DECE582D41.title: "Морозная пасть (Frostmaw)"
+	quest.6B6264DECE582D41.quest_desc: ["&eMowzie's Mobs&r (снежные биомы). Спит, охраняя &bЛедяной кристалл&r — можно сразиться или украсть."]
+	quest.63DB8378BD6E0D2D.title: "Умвути, Солнечный Птиц"
+	quest.63DB8378BD6E0D2D.quest_desc: ["{image:mowziesmobs:textures/item/umvuthana_mask_fury.png width:48 height:48 align:center}", "", "&eMowzie's Mobs&r (саванна). Деревня масок — серьёзный бой с солнечными лучами и призывом."]
+	quest.4D769664B582B729.title: "Обитатели Хаоса"
+	quest.4D769664B582B729.quest_desc: ["&cBorn in Chaos&r добавляет мини-боссов, призраков, лордов тыкв и ночные события с отличным лутом."]
+	quest.227EC3AD21FEEA3F.title: "Призыватель костей"
+	quest.227EC3AD21FEEA3F.quest_desc: ["Опасный некромант из &cBorn in Chaos&r — сначала выноси его самого, потом скелетов."]
+	quest.52D8BEC20C691DB7.title: "Незеритовое Чудище"
+	quest.52D8BEC20C691DB7.quest_desc: ["{image:cataclysm:textures/item/monstrous_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Незер, Кузня душ). Используй &aОко Чудища&r, чтобы найти арену."]
+	quest.50057305CE6EF7EE.title: "Игнис (Арена пламени)"
+	quest.50057305CE6EF7EE.quest_desc: ["{image:cataclysm:textures/item/flame_eye.png width:48 height:48 align:center}", "", "Один из самых тяжёлых боссов &4Cataclysm&r. Берегись щита и огненных атак — готовь зелья огнестойкости!"]
+	quest.61FE3DC83B722344.title: "Левиафан"
+	quest.61FE3DC83B722344.quest_desc: ["{image:cataclysm:textures/item/abyss_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Затонувший город в океане). Бери подводное дыхание и глубинный шаг."]
+	quest.60E4C7A95254A902.title: "Предвестник (Harbinger)"
+	quest.60E4C7A95254A902.quest_desc: ["{image:cataclysm:textures/item/mech_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Древняя фабрика). Лазерный техно-босс — отлично пробивается пушками &eTaCZ&r."]
+	quest.644D4029512B7E62.title: "Страж Края"
+	quest.644D4029512B7E62.quest_desc: ["{image:cataclysm:textures/item/void_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Разрушенная цитадель в Энде). Очень мобильный бой с пустотными рунами."]
+	quest.400C2E5DE0B7EA1A.title: "Древний Остаток"
+	quest.400C2E5DE0B7EA1A.quest_desc: ["{image:cataclysm:textures/item/desert_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Проклятая пирамида в пустыне). Босс призывается ожерельем в гробнице."]
 }

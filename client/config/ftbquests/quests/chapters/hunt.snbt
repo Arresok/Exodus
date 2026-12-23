@@ -1051,5 +1051,352 @@
 			x: -1.5d
 			y: 7.2d
 		}
+		{
+			id: "549895034E3E549C"
+			rewards: [
+				{
+					id: "7236F3B95388F417"
+					type: "xp"
+					xp: 35
+				}
+				{
+					count: 16
+					id: "364BDAA262CFC4D1"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [{
+				id: "4AC014DF57D6AE09"
+				item: { count: 1, id: "explorerscompass:explorerscompass" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["549895034E3E549C"]
+			id: "1A1420656AE8FEFB"
+			rewards: [
+				{
+					id: "1B736ACE058D1B47"
+					type: "xp"
+					xp: 80
+				}
+				{
+					count: 2
+					id: "3822D573138794E9"
+					item: {
+						count: 1
+						id: "minecraft:iron_block"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "10A526745D4500E1"
+				item: { count: 1, id: "mowziesmobs:wrought_helmet" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1A1420656AE8FEFB"]
+			id: "6B6264DECE582D41"
+			rewards: [
+				{
+					id: "3E77F642F33805C7"
+					type: "xp"
+					xp: 90
+				}
+				{
+					count: 4
+					id: "2DEBAB51CD58E8C3"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "5C9F338443653EA0"
+				item: { count: 1, id: "mowziesmobs:ice_crystal" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6B6264DECE582D41"]
+			id: "63DB8378BD6E0D2D"
+			rewards: [
+				{
+					id: "5F4A0BF0DBCF5C9F"
+					type: "xp"
+					xp: 90
+				}
+				{
+					count: 2
+					id: "4470A1C3FBB9ADD1"
+					item: {
+						count: 1
+						id: "minecraft:gold_block"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "59F2259C9F1CF64A"
+				item: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
+				type: "item"
+			}]
+			x: 17.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["549895034E3E549C"]
+			id: "4D769664B582B729"
+			rewards: [
+				{
+					id: "23DC924995FE0B69"
+					type: "xp"
+					xp: 60
+				}
+				{
+					count: 8
+					id: "589318AE634BAD02"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.1d
+			tasks: [{
+				id: "3B368C3CA7F9D45B"
+				item: { count: 1, id: "born_in_chaos_v1:evil_carved_pumpkin" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D769664B582B729"]
+			id: "227EC3AD21FEEA3F"
+			rewards: [
+				{
+					id: "29913F29D9D6BF45"
+					type: "xp"
+					xp: 70
+				}
+				{
+					count: 4
+					id: "5157EB74D8B5EE47"
+					item: {
+						count: 1
+						id: "minecraft:bone_block"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.1d
+			tasks: [{
+				id: "29F4D0BB6D61B2AB"
+				item: { count: 1, id: "born_in_chaos_v1:bonescaller_staff" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["549895034E3E549C"]
+			id: "52D8BEC20C691DB7"
+			rewards: [
+				{
+					id: "57BFE97E818C036F"
+					type: "xp"
+					xp: 120
+				}
+				{
+					count: 2
+					id: "37B987F5B52F9C46"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "2F9BB593EE268BAA"
+				item: { count: 1, id: "cataclysm:monstrous_eye" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["52D8BEC20C691DB7"]
+			id: "50057305CE6EF7EE"
+			rewards: [
+				{
+					id: "122DF9584F611991"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 1
+					id: "7FE441DDBE40A295"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "5FEEB496EAB60089"
+				item: { count: 1, id: "cataclysm:flame_eye" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["50057305CE6EF7EE"]
+			id: "61FE3DC83B722344"
+			rewards: [
+				{
+					id: "6FDC01F9FB0881E5"
+					type: "xp"
+					xp: 140
+				}
+				{
+					count: 1
+					id: "498C52BFC6C5B2C1"
+					item: {
+						count: 1
+						id: "minecraft:heart_of_the_sea"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "371D64A96A985450"
+				item: { count: 1, id: "cataclysm:abyss_eye" }
+				type: "item"
+			}]
+			x: 14.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["52D8BEC20C691DB7"]
+			id: "60E4C7A95254A902"
+			rewards: [
+				{
+					id: "1E542536E14DACE8"
+					type: "xp"
+					xp: 140
+				}
+				{
+					count: 2
+					id: "670BFEF01FC61E27"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_block"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "7FEE5B4E8387DFE6"
+				item: { count: 1, id: "cataclysm:mech_eye" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["60E4C7A95254A902"]
+			id: "644D4029512B7E62"
+			rewards: [
+				{
+					id: "1200930450370E5A"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 4
+					id: "631A01106A6AB0B5"
+					item: {
+						count: 1
+						id: "minecraft:shulker_shell"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "44762D30DABD89C9"
+				item: { count: 1, id: "cataclysm:void_eye" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["644D4029512B7E62"]
+			id: "400C2E5DE0B7EA1A"
+			rewards: [
+				{
+					id: "573AA618D65D65BD"
+					type: "xp"
+					xp: 140
+				}
+				{
+					count: 4
+					id: "4CCC9D5391F3D7F7"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "573B2B71E1CECFE0"
+				item: { count: 1, id: "cataclysm:desert_eye" }
+				type: "item"
+			}]
+			x: 14.5d
+			y: 5.0d
+		}
 	]
 }

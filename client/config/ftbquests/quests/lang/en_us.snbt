@@ -7925,6 +7925,8 @@
 	]
 	quest.2362D15AFD2587F6.title: "First Tracks"
 	quest.2362D15AFD2587F6.quest_desc: [
+		"{image:create:textures/item/track.png width:48 height:48 align:center}"
+		""
 		"&aCreate Tracks&r can be placed in long smooth curves and slopes."
 		""
 		"&eTip:&r right-click one point and drag to another to lay them fast."
@@ -7932,23 +7934,25 @@
 	quest.4B40D82AFFAA88A4.title: "Train Station"
 	quest.4B40D82AFFAA88A4.quest_desc: ["&aTrain Station&r lets you assemble trains from blocks, name them, and dispatch routes."]
 	quest.192B669A325F062F.title: "Train Controls"
-	quest.192B669A325F062F.quest_desc: ["Every train needs &aTrain Controls&r glued to the front carriage to drive."]
+	quest.192B669A325F062F.quest_desc: ["{image:create:textures/block/controls.png width:48 height:48 align:center}", "", "Every train needs &aTrain Controls&r glued to the front carriage to drive."]
 	quest.682C4B18FBD8CAC6.title: "Train Schedule"
 	quest.682C4B18FBD8CAC6.quest_desc: [
+		"{image:create:textures/item/schedule.png width:48 height:48 align:center}"
+		""
 		"&aTrain Schedule&r turns a manual train into an automated route runner."
 		""
 		"Hand it to a &eBlaze Burner&r or &eConductor&r seated at the controls."
 	]
 	quest.1E9FDEFA542C6D23.title: "Automated Ore Unloading"
-	quest.1E9FDEFA542C6D23.quest_desc: ["Place one &aPortable Storage Interface&r on your train and another facing it at the station for instant cargo transfer."]
+	quest.1E9FDEFA542C6D23.quest_desc: ["{image:create:textures/block/portable_storage_interface.png width:48 height:48 align:center}", "", "Place one &aPortable Storage Interface&r on your train and another facing it at the station for instant cargo transfer."]
 	quest.6A479D63FF16C5DB.title: "Railways Navigator"
 	quest.6A479D63FF16C5DB.quest_desc: ["&aNavigator (CRN)&r plans routes across your entire train network with live arrival times."]
 	quest.7263F70D902B66EB.title: "Sturdy Sheet"
-	quest.7263F70D902B66EB.quest_desc: ["The foundation of railway hardware, crafted from powdered obsidian, lava, and pressing."]
+	quest.7263F70D902B66EB.quest_desc: ["{image:create:textures/item/sturdy_sheet.png width:48 height:48 align:center}", "", "The foundation of railway hardware, crafted from powdered obsidian, lava, and pressing."]
 	quest.7B396A4C84EC4A4E.title: "Handcar"
-	quest.7B396A4C84EC4A4E.quest_desc: ["A fast manual &aHandcar&r for riding tracks before building a full locomotive."]
+	quest.7B396A4C84EC4A4E.quest_desc: ["{image:railways:textures/item/handcar.png width:48 height:48 align:center}", "", "A fast manual &aHandcar&r for riding tracks before building a full locomotive."]
 	quest.2B82C3288452A5CB.title: "Super Glue"
-	quest.2B82C3288452A5CB.quest_desc: ["Binds all carriage blocks into one movable train contraption."]
+	quest.2B82C3288452A5CB.quest_desc: ["{image:create:textures/item/super_glue.png width:48 height:48 align:center}", "", "Binds all carriage blocks into one movable train contraption."]
 	quest.33BA690334F54B34.title: "Driver Seat"
 	quest.33BA690334F54B34.quest_desc: ["Seats hold both players and automated conductors at the controls."]
 	quest.2894F42A9F1255E6.title: "Narrow Gauge"
@@ -7964,7 +7968,7 @@
 	quest.666C8D3AEA6F4397.title: "Track Signal"
 	quest.666C8D3AEA6F4397.quest_desc: ["Divides rail lines into safe blocks so multiple trains never collide."]
 	quest.4D1EB9A5CC5B77C7.title: "Semaphore"
-	quest.4D1EB9A5CC5B77C7.quest_desc: ["Visual &asemaphore&r repeating the state of nearby track signals."]
+	quest.4D1EB9A5CC5B77C7.quest_desc: ["{image:railways:textures/block/semaphore.png width:48 height:48 align:center}", "", "Visual &asemaphore&r repeating the state of nearby track signals."]
 	quest.5E2300F638513726.title: "Track Observer"
 	quest.5E2300F638513726.quest_desc: ["Emits a redstone pulse when a train passes over it."]
 	quest.6A23233F6AC0410E.title: "Track Coupler"
@@ -7974,11 +7978,11 @@
 	quest.204BB46DD7450029.title: "Conductor Cap"
 	quest.204BB46DD7450029.quest_desc: ["Creates a helpful &eConductor&r who can drive trains and toggle controls on redstone/schedule."]
 	quest.38FC11EB02BB816F.title: "Conductor Whistle"
-	quest.38FC11EB02BB816F.quest_desc: ["Summons your linked train to a selected station."]
+	quest.38FC11EB02BB816F.quest_desc: ["{image:railways:textures/item/conductor_whistle.png width:48 height:48 align:center}", "", "Summons your linked train to a selected station."]
 	quest.1ACF9AF95D8CEDBA.title: "Remote Lens"
-	quest.1ACF9AF95D8CEDBA.quest_desc: ["Look through your &eConductor's&r eyes and operate switches or trains remotely."]
+	quest.1ACF9AF95D8CEDBA.quest_desc: ["{image:railways:textures/item/remote_lens.png width:48 height:48 align:center}", "", "Look through your &eConductor's&r eyes and operate switches or trains remotely."]
 	quest.5AC3270CCC4956D8.title: "Train Door"
-	quest.5AC3270CCC4956D8.quest_desc: ["Automatically opens at stations and closes on departure."]
+	quest.5AC3270CCC4956D8.quest_desc: ["{image:create:textures/item/train_door.png width:48 height:48 align:center}", "", "Automatically opens at stations and closes on departure."]
 	quest.37BDF3FE305AECFC.title: "Train Step"
 	quest.37BDF3FE305AECFC.quest_desc: ["Retractable &atrain steps&r from *Create Train Parts* for clean station boarding."]
 	quest.3EB314A05D073BEB.title: "Sliding Windows"
@@ -7986,27 +7990,233 @@
 	quest.66FB7B282E860CBE.title: "Railroad Crossing"
 	quest.66FB7B282E860CBE.quest_desc: ["Signals approaching trains at road crossings."]
 	quest.6AA42829AD01F714.title: "Locomotive Fuel Tank"
-	quest.6AA42829AD01F714.quest_desc: ["Stores liquid fuel on long-distance locomotives."]
+	quest.6AA42829AD01F714.quest_desc: ["{image:railways:textures/block/fuel_tank.png width:48 height:48 align:center}", "", "Stores liquid fuel on long-distance locomotives."]
 	quest.1730368992398AE2.title: "Portable Fuel Interface"
-	quest.1730368992398AE2.quest_desc: ["Automatically refuels trains stopped at a station."]
+	quest.1730368992398AE2.quest_desc: ["{image:railways:textures/block/portable_fuel_interface.png width:48 height:48 align:center}", "", "Automatically refuels trains stopped at a station."]
 	quest.39704D80C779B093.title: "Smokestack"
 	quest.39704D80C779B093.quest_desc: ["Adds authentic locomotive smoke plumes to your engine."]
 	quest.2FB2FA2D8EE33A34.title: "Steam Whistle"
 	quest.2FB2FA2D8EE33A34.quest_desc: ["Classic departing and arriving horn sound for your train."]
 	quest.71F078879FA5ED70.title: "Fluid Tanker Interface"
-	quest.71F078879FA5ED70.quest_desc: ["Transfers lava, oil, water, and chemicals directly from tanker cars."]
+	quest.71F078879FA5ED70.quest_desc: ["{image:create:textures/block/portable_fluid_interface.png width:48 height:48 align:center}", "", "Transfers lava, oil, water, and chemicals directly from tanker cars."]
 	quest.5E3594332C50D250.title: "Fluid Tank"
-	quest.5E3594332C50D250.quest_desc: ["Storage tank for rail tanker carriages."]
+	quest.5E3594332C50D250.quest_desc: ["{image:create:textures/block/fluid_tank.png width:48 height:48 align:center}", "", "Storage tank for rail tanker carriages."]
 	quest.319C5011057AC949.title: "Item Vault"
 	quest.319C5011057AC949.quest_desc: ["High-capacity cargo bay ideal for hauling ore from remote &dAdLods&r deposits."]
 	quest.5DC7F01451CCD366.title: "Carriage Bellow"
 	quest.5DC7F01451CCD366.quest_desc: ["Flexible accordion gangway between coupled carriages."]
 	quest.53F515D85380111F.title: "Advanced Station Display"
-	quest.53F515D85380111F.quest_desc: ["Sleek live departure and arrival boards from *CRN*."]
+	quest.53F515D85380111F.quest_desc: ["{image:createrailwaysnavigator:textures/block/advanced_display.png width:48 height:48 align:center}", "", "Sleek live departure and arrival boards from *CRN*."]
 	quest.59D0B63623421227.title: "Train Station Clock"
-	quest.59D0B63623421227.quest_desc: ["Classic station facade clock."]
+	quest.59D0B63623421227.quest_desc: ["{image:createrailwaysnavigator:textures/block/train_station_clock.png width:48 height:48 align:center}", "", "Classic station facade clock."]
 	quest.3F81F4E4E40E27D4.title: "Modern Pantograph"
 	quest.3F81F4E4E40E27D4.quest_desc: ["Roof-mounted &apantograph&r for electrified modern trains."]
 	quest.63BDCE3F064E794A.title: "Catenary Wire"
-	quest.63BDCE3F064E794A.quest_desc: ["String overhead &acatenary wires&r along your mainline for a true modern railway."]
+	quest.63BDCE3F064E794A.quest_desc: ["{image:create_train_parts:textures/item/catenary_wire.png width:48 height:48 align:center}", "", "String overhead &acatenary wires&r along your mainline for a true modern railway."]
+	chapter.2AB1C4D5E6F70819.chapter_subtitle: ["Undead Nights + MineTraps + Spiky Spikes + Torchmaster"]
+	chapter.2AB1C4D5E6F70819.title: "&cDefense & Hordes"
+	quest.15FD676632D36106.title: "Nights of the Undead (10-Day Cycle)"
+	quest.15FD676632D36106.quest_desc: [
+		"Every &c10 days&r a &4Horde Night&r begins (&eUndead Nights&r). Sleeping is disabled, block breaking is off, and countdown messages appear in chat."
+	]
+	quest.387AF1CAEE57A7E6.title: "Barbed Wire"
+	quest.387AF1CAEE57A7E6.quest_desc: [
+		"{image:minetraps:textures/block/barbed_wire.png width:48 height:48 align:center}"
+		""
+		"Slows and damages mobs approaching your perimeter walls."
+	]
+	quest.30C83FCDFACFFE24.title: "Bear Trap"
+	quest.30C83FCDFACFFE24.quest_desc: [
+		"{image:minetraps:textures/block/bear_trap.png width:48 height:48 align:center}"
+		""
+		"Snaps shut on mobs, rooting them in place while dealing damage."
+	]
+	quest.4CC798AD591152FF.title: "Explosive Mine"
+	quest.4CC798AD591152FF.quest_desc: [
+		"{image:minetraps:textures/block/explosive_mine.png width:48 height:48 align:center}"
+		""
+		"Detonates when stepped on. Keep well away from factory machines."
+	]
+	quest.4A52AC6AADA2E9BE.title: "Mega Torch"
+	quest.4A52AC6AADA2E9BE.quest_desc: [
+		"{image:torchmaster:textures/block/megatorch.png width:48 height:48 align:center}"
+		""
+		"Blocks natural hostile mob spawning in a huge radius around your base."
+	]
+	quest.17984B51FF597056.title: "Horde Trophy"
+	quest.17984B51FF597056.quest_desc: [
+		"{image:undeadnights:textures/item/slimy_rotten_flesh.png width:48 height:48 align:center}"
+		""
+		"Dropped by Horde Zombies during Undead Nights."
+	]
+	quest.2E5D62C2C5A5A565.title: "Smarter Mobs (Enhanced AI)"
+	quest.2E5D62C2C5A5A565.quest_desc: [
+		"Mobs are smarter and deadlier in caves. Pick-up/riding and phantom alert sounds have been disabled for fairness."
+	]
+	quest.79B5657BC1A4E233.title: "Razor Wire"
+	quest.79B5657BC1A4E233.quest_desc: [
+		"{image:minetraps:textures/block/razor_wire.png width:48 height:48 align:center}"
+		""
+		"Upgraded barbed wire with much higher bleed damage."
+	]
+	quest.154EB78F28FBFF93.title: "Barbed Wire Fence"
+	quest.154EB78F28FBFF93.quest_desc: [
+		"{image:minetraps:textures/block/barbed_wire_fence.png width:48 height:48 align:center}"
+		""
+		"Perimeter fence that damages hostile mobs on contact."
+	]
+	quest.6E1096B68E898897.title: "Iron Cheval de Frise"
+	quest.6E1096B68E898897.quest_desc: [
+		"Decorative and tactical defense barricade from *Macaw's Fences*."
+	]
+	quest.4F203FDD3E50E99D.title: "Floor Spikes"
+	quest.4F203FDD3E50E99D.quest_desc: [
+		"Great for moats, kill boxes, and narrow base entrances."
+	]
+	quest.794D4CC1D6AF079D.title: "Nail Trap"
+	quest.794D4CC1D6AF079D.quest_desc: [
+		"Punctures and slows oncoming hordes."
+	]
+	quest.763E7BC6D4749867.title: "Iron Spike"
+	quest.763E7BC6D4749867.quest_desc: [
+		"Sturdy spikes for mob farms and base moats."
+	]
+	quest.4FFB5D0353B8395B.title: "Diamond Spike"
+	quest.4FFB5D0353B8395B.quest_desc: [
+		"Mobs killed on &aDiamond Spikes&r drop XP and player-kill loot."
+	]
+	quest.7E1FAC30A6553CFA.title: "Toxic Mine"
+	quest.7E1FAC30A6553CFA.quest_desc: [
+		"{image:minetraps:textures/block/toxic_mine.png width:48 height:48 align:center}"
+		""
+		"Releases a poison cloud without blowing up your terrain."
+	]
+	quest.1052E5E9D423B4FF.title: "Chest Bomb"
+	quest.1052E5E9D423B4FF.quest_desc: [
+		"Explodes when opened. Use responsibly around friends!"
+	]
+	quest.48427D6019CFEF46.title: "Pitfall Trap"
+	quest.48427D6019CFEF46.quest_desc: [
+		"{image:minetraps:textures/block/pitfall_trap.png width:48 height:48 align:center}"
+		""
+		"Collapses underfoot, dropping enemies straight into a spike pit."
+	]
+	quest.2C31332FDAA6B236.title: "Dread Lamp"
+	quest.2C31332FDAA6B236.quest_desc: [
+		"Prevents passive mob spawning in its radius."
+	]
+	quest.3D9D4933A6BF2C20.title: "Feral Flare Lantern"
+	quest.3D9D4933A6BF2C20.quest_desc: [
+		"{image:torchmaster:textures/block/feral_flare_lantern.png width:48 height:48 align:center}"
+		""
+		"Automatically lights up large areas with invisible light sources."
+	]
+	quest.4F1A8DD58AA2B2A1.title: "Auto Turrets → Hunt Chapter"
+	quest.4F1A8DD58AA2B2A1.quest_desc: [
+		"Once you reach steel and analog circuits, check the &6Hunt&r chapter for &eTaCZ Turrets&r!"
+	]
+	chapter.3BC2D5E6F708192A.chapter_subtitle: ["Apothic Enchanting + Apothic Spawners + Cognition"]
+	chapter.3BC2D5E6F708192A.title: "&dEnchanting & Spawners"
+	quest.41D84ACB63E2F131.title: "Apothic Enchanting"
+	quest.41D84ACB63E2F131.quest_desc: [
+		"&dApothic Enchanting&r expands enchanting with &aEterna&r (level), &cQuanta&r (luck variance), and &dArcana&r (rarity)."
+	]
+	quest.1C679B4E6790F312.title: "Hellshelf"
+	quest.1C679B4E6790F312.quest_desc: [
+		"First major enchanting table upgrade boosting Eterna and Quanta."
+	]
+	quest.141DD818347F163C.title: "Seashelf"
+	quest.141DD818347F163C.quest_desc: [
+		"Boosts Eterna and Arcana for rarer, higher-level enchants."
+	]
+	quest.4BF46CC565CFC045.title: "Endshelf"
+	quest.4BF46CC565CFC045.quest_desc: [
+		"End-tier bookshelf pushing enchanting to its peak."
+	]
+	quest.598F65CC63B91F2E.title: "Enchantment Library"
+	quest.598F65CC63B91F2E.quest_desc: [
+		"Stores thousands of enchant levels in a single block for instant withdrawal."
+	]
+	quest.3A05B42C20CAA693.title: "XP Storage (Cognition)"
+	quest.3A05B42C20CAA693.quest_desc: [
+		"{image:cognition:textures/item/cognitive_alloy.png width:48 height:48 align:center}"
+		""
+		"&aCognition&r lets you store and automate experience safely."
+	]
+	quest.79FEFD1A5C920245.title: "Experience Obelisk"
+	quest.79FEFD1A5C920245.quest_desc: [
+		"Stores massive amounts of XP and feeds it back instantly."
+	]
+	quest.3E85FE544D6D95A9.title: "Spawners (Apothic Spawners)"
+	quest.3E85FE544D6D95A9.quest_desc: [
+		"Break any spawner with Silk Touch to take it home. Modify it right-clicking with sugar, clock, redstone, or nether star."
+	]
+	quest.17CC0152CA1DD2F4.title: "Faster Spawning"
+	quest.17CC0152CA1DD2F4.quest_desc: [
+		"Sugar and clocks reduce spawn delay."
+	]
+	quest.4C9B9AD954D39844.title: "Redstone Control"
+	quest.4C9B9AD954D39844.quest_desc: [
+		"Add redstone control so you can toggle your mob farm with a lever."
+	]
+	quest.65AA2E218FE90723.title: "Infused Hellshelf"
+	quest.65AA2E218FE90723.quest_desc: [
+		"Infused directly inside the enchanting table at the right stats."
+	]
+	quest.60174462EF2217A1.title: "Blazing Hellshelf"
+	quest.60174462EF2217A1.quest_desc: [
+		"Strong boost to both Eterna and Quanta."
+	]
+	quest.6BACC68731A955F8.title: "Scrap Tome"
+	quest.6BACC68731A955F8.quest_desc: [
+		"Salvages enchants from unwanted gear onto a book via anvil."
+	]
+	quest.352451EBB01E88D9.title: "Infused Seashelf"
+	quest.352451EBB01E88D9.quest_desc: [
+		"Pushes Arcana higher for rarer enchant combinations."
+	]
+	quest.674A1CD342DE23A5.title: "Crystal Seashelf"
+	quest.674A1CD342DE23A5.quest_desc: [
+		"Refines your enchanting table for crisp, reliable rolls."
+	]
+	quest.3B35838A8F8ADA6F.title: "Tome of Extraction"
+	quest.3B35838A8F8ADA6F.quest_desc: [
+		"Extracts ALL enchantments from an item cleanly onto a book."
+	]
+	quest.36C928D5F1671B8E.title: "Pearl Endshelf"
+	quest.36C928D5F1671B8E.quest_desc: [
+		"High-end enchanting shelf for late-game setups."
+	]
+	quest.1DFAE212210ABD27.title: "Draconic Endshelf"
+	quest.1DFAE212210ABD27.quest_desc: [
+		"Top-tier shelf unlocking maximum enchanting power."
+	]
+	quest.78AAFC2F0838F3FD.title: "Library of Alexandria"
+	quest.78AAFC2F0838F3FD.quest_desc: [
+		"Ultimate enchantment archive with massive level capacity."
+	]
+	quest.549895034E3E549C.title: "Boss Hunting"
+	quest.549895034E3E549C.quest_desc: ["Locate structures for &cMowzie's Mobs&r, &cBorn in Chaos&r, and &4L_Ender's Cataclysm&r using the Explorer's Compass."]
+	quest.1A1420656AE8FEFB.title: "Ferrous Wroughtnaut"
+	quest.1A1420656AE8FEFB.quest_desc: ["{image:mowziesmobs:textures/item/wrought_helmet.png width:48 height:48 align:center}", "", "&eMowzie's Mobs&r — strike his back when his axe gets stuck in the ground."]
+	quest.6B6264DECE582D41.title: "Frostmaw"
+	quest.6B6264DECE582D41.quest_desc: ["&eMowzie's Mobs&r (snowy biomes). Guards the &bIce Crystal&r."]
+	quest.63DB8378BD6E0D2D.title: "Umvuthi, the Sunbird"
+	quest.63DB8378BD6E0D2D.quest_desc: ["{image:mowziesmobs:textures/item/umvuthana_mask_fury.png width:48 height:48 align:center}", "", "&eMowzie's Mobs&r (savanna). Tough ranged fight with sunbeams and minions."]
+	quest.4D769664B582B729.title: "Creatures of Chaos"
+	quest.4D769664B582B729.quest_desc: ["&cBorn in Chaos&r adds dangerous mini-bosses and night encounters."]
+	quest.227EC3AD21FEEA3F.title: "Bonescaller"
+	quest.227EC3AD21FEEA3F.quest_desc: ["Focus the necromancer before his summoned skeletons overwhelm you."]
+	quest.52D8BEC20C691DB7.title: "Netherite Monstrosity"
+	quest.52D8BEC20C691DB7.quest_desc: ["{image:cataclysm:textures/item/monstrous_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Nether Soul Blacksmith). Track with the &aMonstrous Eye&r."]
+	quest.50057305CE6EF7EE.title: "Ignis"
+	quest.50057305CE6EF7EE.quest_desc: ["{image:cataclysm:textures/item/flame_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Burning Arena). Bring fire resistance and strong DPS."]
+	quest.61FE3DC83B722344.title: "The Leviathan"
+	quest.61FE3DC83B722344.quest_desc: ["{image:cataclysm:textures/item/abyss_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Sunken City). Bring Water Breathing and Depth Strider."]
+	quest.60E4C7A95254A902.title: "The Harbinger"
+	quest.60E4C7A95254A902.quest_desc: ["{image:cataclysm:textures/item/mech_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Ancient Factory). Tech boss vulnerable to heavy firepower."]
+	quest.644D4029512B7E62.title: "Ender Guardian"
+	quest.644D4029512B7E62.quest_desc: ["{image:cataclysm:textures/item/void_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Ruined Citadel in the End). Watch the void rune attacks."]
+	quest.400C2E5DE0B7EA1A.title: "Ancient Remnant"
+	quest.400C2E5DE0B7EA1A.quest_desc: ["{image:cataclysm:textures/item/desert_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Cursed Pyramid in the desert)."]
 }

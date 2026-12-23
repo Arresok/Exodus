@@ -1,0 +1,557 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "apothic"
+	group: "109C2F5A861C0A8B"
+	icon: {
+		id: "apothic_enchanting:hellshelf"
+	}
+	id: "3BC2D5E6F708192A"
+	images: [ ]
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			id: "41D84ACB63E2F131"
+			rewards: [
+				{
+					id: "7815F977CA483FF4"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 16
+					id: "3F261EF7FBCBD54E"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "50AF9EEAD1D616AD"
+				item: { count: 1, id: "minecraft:enchanting_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41D84ACB63E2F131"]
+			id: "1C679B4E6790F312"
+			rewards: [
+				{
+					id: "6DCCFE9D7A191C1A"
+					type: "xp"
+					xp: 30
+				}
+				{
+					count: 2
+					id: "59C27D96C33285FA"
+					item: {
+						count: 1
+						id: "apothic_enchanting:hellshelf"
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "31747D3BFBCE6B8F"
+				item: { count: 1, id: "apothic_enchanting:hellshelf" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1C679B4E6790F312"]
+			id: "141DD818347F163C"
+			rewards: [
+				{
+					id: "516F1C692551A1A0"
+					type: "xp"
+					xp: 35
+				}
+				{
+					count: 2
+					id: "4516EC688B1B138B"
+					item: {
+						count: 1
+						id: "apothic_enchanting:seashelf"
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "145B222EB3BD2F82"
+				item: { count: 1, id: "apothic_enchanting:seashelf" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["141DD818347F163C"]
+			id: "4BF46CC565CFC045"
+			rewards: [
+				{
+					id: "38ECF0F5D9E0934B"
+					type: "xp"
+					xp: 45
+				}
+				{
+					count: 1
+					id: "1A3701391628F708"
+					item: {
+						count: 1
+						id: "apothic_enchanting:endshelf"
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "47E8E95E6895DB7A"
+				item: { count: 1, id: "apothic_enchanting:endshelf" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4BF46CC565CFC045"]
+			id: "598F65CC63B91F2E"
+			rewards: [
+				{
+					id: "655FD1EC89CBFBE7"
+					type: "xp"
+					xp: 60
+				}
+				{
+					count: 16
+					id: "50489154BD0DC373"
+					item: {
+						count: 1
+						id: "minecraft:book"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "1A1527C437E757C5"
+				item: { count: 1, id: "apothic_enchanting:library" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41D84ACB63E2F131"]
+			id: "3A05B42C20CAA693"
+			rewards: [
+				{
+					id: "2204AAF95532AE3E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 4
+					id: "54AA0ABEF46398B1"
+					item: {
+						count: 1
+						id: "cognition:cognitive_alloy"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "398F19EA00944487"
+				item: { count: 2, id: "cognition:cognitive_alloy" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3A05B42C20CAA693"]
+			id: "79FEFD1A5C920245"
+			rewards: [
+				{
+					id: "4A6DA6AB688C5BD7"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 16
+					id: "559C25532F31C16F"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "52A45CCE22D2F415"
+				item: { count: 1, id: "cognition:experience_obelisk" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["41D84ACB63E2F131"]
+			icon: {
+				id: "minecraft:spawner"
+			}
+			id: "3E85FE544D6D95A9"
+			rewards: [
+				{
+					id: "23973B8CD96B00CD"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 1
+					id: "2368FDF4289CACDD"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "3FEFCEE38C64DF54"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3E85FE544D6D95A9"]
+			icon: {
+				id: "minecraft:sugar"
+			}
+			id: "17CC0152CA1DD2F4"
+			rewards: [
+				{
+					id: "28F54344EDB163E0"
+					type: "xp"
+					xp: 15
+				}
+				{
+					count: 16
+					id: "12B6ED04FA36BDAE"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5800E65D41DA59C7"
+				type: "checkmark"
+			}]
+			x: -1.2d
+			y: 3.5d
+		}
+		{
+			dependencies: ["3E85FE544D6D95A9"]
+			icon: {
+				id: "minecraft:redstone"
+			}
+			id: "4C9B9AD954D39844"
+			rewards: [
+				{
+					id: "457C6B0F08F46FC4"
+					type: "xp"
+					xp: 15
+				}
+				{
+					count: 2
+					id: "5181CC0DFD2B105A"
+					item: {
+						count: 1
+						id: "minecraft:lever"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5A749143C80E044A"
+				type: "checkmark"
+			}]
+			x: 1.2d
+			y: 3.5d
+		}
+		{
+			dependencies: ["1C679B4E6790F312"]
+			id: "65AA2E218FE90723"
+			rewards: [
+				{
+					id: "30C152C3E9A613FC"
+					type: "xp"
+					xp: 35
+				}
+				{
+					count: 8
+					id: "2107773D20C9DB47"
+					item: {
+						count: 1
+						id: "minecraft:blaze_powder"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3068E3344D5966E4"
+				item: { count: 1, id: "apothic_enchanting:infused_hellshelf" }
+				type: "item"
+			}]
+			x: 2.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1C679B4E6790F312"]
+			id: "60174462EF2217A1"
+			rewards: [
+				{
+					id: "4E6FD1C56818CACF"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 8
+					id: "75498A5BB9AC1294"
+					item: {
+						count: 1
+						id: "minecraft:magma_cream"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "7FF79D20C28F0446"
+				item: { count: 1, id: "apothic_enchanting:blazing_hellshelf" }
+				type: "item"
+			}]
+			x: 3.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1C679B4E6790F312"]
+			id: "6BACC68731A955F8"
+			rewards: [
+				{
+					id: "7B3283949505BABB"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 8
+					id: "6DAEA26DC8D2F8D7"
+					item: {
+						count: 1
+						id: "minecraft:book"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "6F7AA4A8B19E9D1A"
+				item: { count: 1, id: "apothic_enchanting:scrap_tome" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["141DD818347F163C"]
+			id: "352451EBB01E88D9"
+			rewards: [
+				{
+					id: "45ACD4D61F104FAA"
+					type: "xp"
+					xp: 35
+				}
+				{
+					count: 8
+					id: "4EE36ECFA7DBE67B"
+					item: {
+						count: 1
+						id: "minecraft:prismarine_crystals"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "22FE4E920B691794"
+				item: { count: 1, id: "apothic_enchanting:infused_seashelf" }
+				type: "item"
+			}]
+			x: 5.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["141DD818347F163C"]
+			id: "674A1CD342DE23A5"
+			rewards: [
+				{
+					id: "63A2CA8ED3286218"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 16
+					id: "4BDD0557D5A891C4"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "4EBC739440010662"
+				item: { count: 1, id: "apothic_enchanting:crystal_seashelf" }
+				type: "item"
+			}]
+			x: 6.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["141DD818347F163C"]
+			id: "3B35838A8F8ADA6F"
+			rewards: [
+				{
+					id: "46B6BE9010CD8540"
+					type: "xp"
+					xp: 45
+				}
+				{
+					count: 2
+					id: "23D497B6256BC443"
+					item: {
+						count: 1
+						id: "minecraft:lapis_block"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "24CC0FE52F60D24D"
+				item: { count: 1, id: "apothic_enchanting:extraction_tome" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4BF46CC565CFC045"]
+			id: "36C928D5F1671B8E"
+			rewards: [
+				{
+					id: "34CBC3C9B03F3862"
+					type: "xp"
+					xp: 45
+				}
+				{
+					count: 4
+					id: "468591D764FD9AA9"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "6D929381781B5CF6"
+				item: { count: 1, id: "apothic_enchanting:pearl_endshelf" }
+				type: "item"
+			}]
+			x: 8.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4BF46CC565CFC045"]
+			id: "1DFAE212210ABD27"
+			rewards: [
+				{
+					id: "5653026E907AB9BE"
+					type: "xp"
+					xp: 60
+				}
+				{
+					count: 2
+					id: "3DFDBE8F552CD94A"
+					item: {
+						count: 1
+						id: "minecraft:dragon_breath"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "282F5781B1618997"
+				item: { count: 1, id: "apothic_enchanting:draconic_endshelf" }
+				type: "item"
+			}]
+			x: 9.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["598F65CC63B91F2E"]
+			id: "78AAFC2F0838F3FD"
+			rewards: [
+				{
+					id: "7501F4D5375BE72D"
+					type: "xp"
+					xp: 80
+				}
+				{
+					count: 2
+					id: "4189ADC24532BBE1"
+					item: {
+						count: 1
+						id: "minecraft:ender_eye"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "2921AC430F029E6F"
+				item: { count: 1, id: "apothic_enchanting:ender_library" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.0d
+		}
+	]
+}

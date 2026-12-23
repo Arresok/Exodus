@@ -1393,6 +1393,10 @@ file = "config/ftbquests/quests/chapters/9__exodus.snbt"
 hash = "2c0c5f9d88263a0059d4ced918b7bbe204d0269501e842c88f86b2fc75dbb6c4"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/apothic.snbt"
+hash = "42911edfc7da606f6536225bb65e009c4996ec5266bd750399c89d34d3b62708"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/artifacts.snbt"
 hash = "125a8fa6b439f45a39f3937edcf3fcf20cec1a5b681f9ebf691299c8ded88aa9"
 
@@ -1401,8 +1405,12 @@ file = "config/ftbquests/quests/chapters/create.snbt"
 hash = "297c2c69ace9c5b166249dd4abf492945fac6dc588439a12ab7588c414750051"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/defense.snbt"
+hash = "ede1c73fcd4c7cf37718c764ab259a1da7eb494bfe6b35a81c96d334f2678f25"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/hunt.snbt"
-hash = "8502a297c810d0546c286420ee095e9ea41be7e48ae9be2168417727b4767944"
+hash = "b42baa1d6dcb0b75d79a58f603323f6052cd1a704d9c85fe4b28200d3b400500"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/logistics.snbt"
@@ -1438,11 +1446,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "9c19e0f32e052e81aa5ae8006f0777423af9033a16566aacabf888f902c06ffb"
+hash = "9e95fcfd4485f7c32ffb768d29b0b74a9c81db884bfe67a5487ac353503cc3e1"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "29b41185bb0e1c15042564bad088119cb73e0924a202222cf527c4ec30110c38"
+hash = "16316ded723d0598f80b39b706eb2882043a460ebfa15070a51bc8834f8d7643"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
