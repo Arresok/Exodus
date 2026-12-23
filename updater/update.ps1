@@ -58,16 +58,15 @@ $TmpZip     = Join-Path $env:TEMP ("Exodus-client-$LatestTag.zip")
 $TmpExtract = Join-Path $env:TEMP ("Exodus-extract-$LatestTag")
 
 try {
-    if (Test-Path $TmpZip)     { Remove-Item -Force $TmpZip }
     if (Test-Path $TmpExtract) { Remove-Item -Recurse -Force $TmpExtract }
 
-    # Download (prefer curl.exe for speed and clean progress bar; fallback to Invoke-WebRequest)
+    # Download with resume (-C -), connect timeout, and stall timeout so it never hangs forever
     $Curl = Get-Command curl.exe -ErrorAction SilentlyContinue
     if ($Curl) {
-        & curl.exe -L --fail --progress-bar -o $TmpZip $Asset.browser_download_url
+        & curl.exe -L -C - --fail --connect-timeout 20 --speed-limit 10240 --speed-time 30 --retry 3 --retry-delay 2 -o $TmpZip $Asset.browser_download_url
         if ($LASTEXITCODE -ne 0) { throw "curl.exe failed with exit code $LASTEXITCODE" }
     } else {
-        Invoke-WebRequest -Uri $Asset.browser_download_url -OutFile $TmpZip -Headers $Headers -UseBasicParsing
+        Invoke-WebRequest -Uri $Asset.browser_download_url -OutFile $TmpZip -Headers $Headers -UseBasicParsing -TimeoutSec 600
     }
 
     Write-Host "[Exodus Updater] Extracting..." -ForegroundColor Cyan
