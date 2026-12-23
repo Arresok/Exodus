@@ -1,15 +1,17 @@
 // -----------------------------------------
 // Strider Shoes speed boost on lava (ONLY for Enenee)
-// Uses pure KubeJS BlockContainerJS API + kubejs_curios isCuriosEquipped.
-// Reload live with: /kubejs reload server_scripts
+// Passes exact Item instance to kubejs_curios isCuriosEquipped(Item).
+// Reload live with: reload
 // -----------------------------------------
+
+const STRIDER_SHOES_ITEM = Item.of('artifacts:strider_shoes').item;
 
 PlayerEvents.tick((event) => {
     const player = event.player;
     if (player.level.isClientSide()) return;
     if (player.username !== 'Enenee') return;
     if (player.age % 5 !== 0) return;
-    if (!player.crouching) return;
+    if (!player.crouching && !player.isShiftKeyDown()) return;
 
     const x = player.blockX;
     const y = player.blockY;
@@ -23,11 +25,11 @@ PlayerEvents.tick((event) => {
     if (!onLava) return;
 
     const equipped =
-        player.feetArmorItem.id === 'artifacts:strider_shoes' ||
-        player.isCuriosEquipped('artifacts:strider_shoes');
+        (player.feetArmorItem && player.feetArmorItem.id === 'artifacts:strider_shoes') ||
+        player.isCuriosEquipped(STRIDER_SHOES_ITEM);
 
     if (equipped) {
-        // Amplifier 6 = Speed VII (+140%) to counter crouch slowdown
+        // Amplifier 6 = Speed VII (+140%) to counter crouch 0.3x slowdown
         player.potionEffects.add('minecraft:speed', 15, 6, true, false);
     }
 });
