@@ -1434,11 +1434,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "dd874b8b8b831467ae3f69b4bc29961b756b41ae07d8fe434b5f12f91cce079f"
+hash = "09915f40c661a6629e0570e4e476044e5d832be3c787612bab2f11e32a5f35c0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "eb6258ef7bdeac63921e26d0fbaf8070df3828dcff84efb09b38c94365d07ddf"
+hash = "92205b17fad8fe3a6c8e47ebe8d7d03a3d6863d4c34da0b8c8972c221fc17c3d"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
@@ -1567,10 +1567,6 @@ hash = "408573a7baa1e9823b359965fc1a7d8cd2fd87b6bdc57c81ac4b4be1474ea0fe"
 [[files]]
 file = "config/hangglider-server.toml"
 hash = "3ed2700522c9cf3542e6b22e398482f739b4803c05785526c7bf4e15f6d2e292"
-
-[[files]]
-file = "config/hordes-common.toml"
-hash = "a2398067aeae2c71185d8f00d1927c221d5d12ba74813c5fce6c1ec6cf750f88"
 
 [[files]]
 file = "config/iden_decor-common.toml"
@@ -2291,6 +2287,10 @@ hash = "fe7d8886496f6856dc950f5a8576f99f3f14acbbaa1cd5ac360fd6b4cdb95a11"
 [[files]]
 file = "config/yigd.json"
 hash = "0d0bb8c3ebe8e3419726a35c5dc3ec6b5f5c58ea15399ed679c82a859c009ea8"
+
+[[files]]
+file = "config/zombieawareness/Features.toml"
+hash = "62efe407a12c6d6cfc77db8596ed35fab47b02d2dddbd29f09604e2bb51b19d4"
 
 [[files]]
 file = "config/zume.json5"
@@ -13861,10 +13861,6 @@ file = "mods/ApothicSpawners-1.21.1-1.4.0.jar"
 hash = "f0cbc52ad606997789c36fac94ae651ab7e2e21c841e26a952c64041cad9cdbe"
 
 [[files]]
-file = "mods/Atlas-Lib-1.21.0-1.1.14.jar"
-hash = "d802ec4e382f46378ec75d763e4c5727f29ddbe26bba247605cd7ffcd4ea88a5"
-
-[[files]]
 file = "mods/BadOptimizations-3.0.1-1.20.6-1.21.8.jar"
 hash = "383006ac08cbe11ca778e5bc0eefbc651523e54977f4cae2de2328e1ec9137aa"
 
@@ -14129,10 +14125,6 @@ file = "mods/Structory_Towers_26.1_v1.0.16.jar"
 hash = "a9c1715219642c87d105bd944a0316c9a22cd3caf83836e21bcaaee3fd4f04e2"
 
 [[files]]
-file = "mods/The-Hordes-1.21.1-1.6.3g.jar"
-hash = "60abe834ef85450c29977b88dd218ce77f4a3b9c13ab6a2631edf9362d68ec4b"
-
-[[files]]
 file = "mods/TipTheScales-neoforge-1.21.1-16.0.0.1.jar"
 hash = "d6e6920f2b9525752ce281e4dd65746ab9aa822b8a6080e087f15ef22bf8398f"
 
@@ -14143,6 +14135,10 @@ hash = "918b35093dfaf8033115acd8dacd8978e325dcba36355f8d1a938ee92d5ab4ff"
 [[files]]
 file = "mods/TradingPost-v21.1.1-1.21.1-NeoForge.jar"
 hash = "655e6d187ac592caeac02e37a0325d5d5cfeee48a043c4e4a9d0e02366afc1b6"
+
+[[files]]
+file = "mods/UndeadNights-3.0.0-NeoForge-mc1.21.jar"
+hash = "8aa72c36fb0c36aa762d7374a430759e072e9d3e535797c60cfc94c95017c574"
 
 [[files]]
 file = "mods/UsefulSlime-neoforge-1.21-1.12.1.jar"
