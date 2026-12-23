@@ -7915,5 +7915,98 @@
 		""
 		"Requires &etitanium&r, &ediamond plates&r, &ePTFE&r, and &edigital circuits&r."
 	]
-
+	chapter.1CF80A5006279967.chapter_subtitle: ["Steam 'n' Rails + Create Train Parts + CRN"]
+	chapter.1CF80A5006279967.title: "&6Railways"
+	quest.64DA44E14A175AC2.title: "Railway Era"
+	quest.64DA44E14A175AC2.quest_desc: [
+		"&aTrain Casing&r is the heart of every locomotive and carriage."
+		""
+		"Combine &eSteam 'n' Rails&r and &eCreate Train Parts&r to connect remote &dAdLods&r ore deposits to your base."
+	]
+	quest.2362D15AFD2587F6.title: "First Tracks"
+	quest.2362D15AFD2587F6.quest_desc: [
+		"&aCreate Tracks&r can be placed in long smooth curves and slopes."
+		""
+		"&eTip:&r right-click one point and drag to another to lay them fast."
+	]
+	quest.4B40D82AFFAA88A4.title: "Train Station"
+	quest.4B40D82AFFAA88A4.quest_desc: ["&aTrain Station&r lets you assemble trains from blocks, name them, and dispatch routes."]
+	quest.192B669A325F062F.title: "Train Controls"
+	quest.192B669A325F062F.quest_desc: ["Every train needs &aTrain Controls&r glued to the front carriage to drive."]
+	quest.682C4B18FBD8CAC6.title: "Train Schedule"
+	quest.682C4B18FBD8CAC6.quest_desc: [
+		"&aTrain Schedule&r turns a manual train into an automated route runner."
+		""
+		"Hand it to a &eBlaze Burner&r or &eConductor&r seated at the controls."
+	]
+	quest.1E9FDEFA542C6D23.title: "Automated Ore Unloading"
+	quest.1E9FDEFA542C6D23.quest_desc: ["Place one &aPortable Storage Interface&r on your train and another facing it at the station for instant cargo transfer."]
+	quest.6A479D63FF16C5DB.title: "Railways Navigator"
+	quest.6A479D63FF16C5DB.quest_desc: ["&aNavigator (CRN)&r plans routes across your entire train network with live arrival times."]
+	quest.7263F70D902B66EB.title: "Sturdy Sheet"
+	quest.7263F70D902B66EB.quest_desc: ["The foundation of railway hardware, crafted from powdered obsidian, lava, and pressing."]
+	quest.7B396A4C84EC4A4E.title: "Handcar"
+	quest.7B396A4C84EC4A4E.quest_desc: ["A fast manual &aHandcar&r for riding tracks before building a full locomotive."]
+	quest.2B82C3288452A5CB.title: "Super Glue"
+	quest.2B82C3288452A5CB.quest_desc: ["Binds all carriage blocks into one movable train contraption."]
+	quest.33BA690334F54B34.title: "Driver Seat"
+	quest.33BA690334F54B34.quest_desc: ["Seats hold both players and automated conductors at the controls."]
+	quest.2894F42A9F1255E6.title: "Narrow Gauge"
+	quest.2894F42A9F1255E6.quest_desc: ["Compact &anarrow gauge tracks&r — ideal for mine shafts and tight underground lines."]
+	quest.509F11E21AB4C0D6.title: "Wide Gauge"
+	quest.509F11E21AB4C0D6.quest_desc: ["Heavy-duty &awide gauge tracks&r for grand mainline locomotives."]
+	quest.4631CBCBC5441694.title: "Monorail"
+	quest.4631CBCBC5441694.quest_desc: ["Sleek &amonorail tracks&r for elevated lines between factory buildings."]
+	quest.23F0AF0149F1F301.title: "Andesite Track Switch"
+	quest.23F0AF0149F1F301.quest_desc: ["Lets you manually or redstone-switch diverging rail lines."]
+	quest.37CC6757F13CE6B7.title: "Brass Track Switch"
+	quest.37CC6757F13CE6B7.quest_desc: ["Automatically routes trains based on their schedule destination."]
+	quest.666C8D3AEA6F4397.title: "Track Signal"
+	quest.666C8D3AEA6F4397.quest_desc: ["Divides rail lines into safe blocks so multiple trains never collide."]
+	quest.4D1EB9A5CC5B77C7.title: "Semaphore"
+	quest.4D1EB9A5CC5B77C7.quest_desc: ["Visual &asemaphore&r repeating the state of nearby track signals."]
+	quest.5E2300F638513726.title: "Track Observer"
+	quest.5E2300F638513726.quest_desc: ["Emits a redstone pulse when a train passes over it."]
+	quest.6A23233F6AC0410E.title: "Track Coupler"
+	quest.6A23233F6AC0410E.quest_desc: ["Automatically couples and uncouples carriages at a station."]
+	quest.61A7E80C061DAE69.title: "Track Buffer"
+	quest.61A7E80C061DAE69.quest_desc: ["Finishes off dead-end sidings and terminal platforms cleanly."]
+	quest.204BB46DD7450029.title: "Conductor Cap"
+	quest.204BB46DD7450029.quest_desc: ["Creates a helpful &eConductor&r who can drive trains and toggle controls on redstone/schedule."]
+	quest.38FC11EB02BB816F.title: "Conductor Whistle"
+	quest.38FC11EB02BB816F.quest_desc: ["Summons your linked train to a selected station."]
+	quest.1ACF9AF95D8CEDBA.title: "Remote Lens"
+	quest.1ACF9AF95D8CEDBA.quest_desc: ["Look through your &eConductor's&r eyes and operate switches or trains remotely."]
+	quest.5AC3270CCC4956D8.title: "Train Door"
+	quest.5AC3270CCC4956D8.quest_desc: ["Automatically opens at stations and closes on departure."]
+	quest.37BDF3FE305AECFC.title: "Train Step"
+	quest.37BDF3FE305AECFC.quest_desc: ["Retractable &atrain steps&r from *Create Train Parts* for clean station boarding."]
+	quest.3EB314A05D073BEB.title: "Sliding Windows"
+	quest.3EB314A05D073BEB.quest_desc: ["Functional &asliding windows&r for passenger and crew cars."]
+	quest.66FB7B282E860CBE.title: "Railroad Crossing"
+	quest.66FB7B282E860CBE.quest_desc: ["Signals approaching trains at road crossings."]
+	quest.6AA42829AD01F714.title: "Locomotive Fuel Tank"
+	quest.6AA42829AD01F714.quest_desc: ["Stores liquid fuel on long-distance locomotives."]
+	quest.1730368992398AE2.title: "Portable Fuel Interface"
+	quest.1730368992398AE2.quest_desc: ["Automatically refuels trains stopped at a station."]
+	quest.39704D80C779B093.title: "Smokestack"
+	quest.39704D80C779B093.quest_desc: ["Adds authentic locomotive smoke plumes to your engine."]
+	quest.2FB2FA2D8EE33A34.title: "Steam Whistle"
+	quest.2FB2FA2D8EE33A34.quest_desc: ["Classic departing and arriving horn sound for your train."]
+	quest.71F078879FA5ED70.title: "Fluid Tanker Interface"
+	quest.71F078879FA5ED70.quest_desc: ["Transfers lava, oil, water, and chemicals directly from tanker cars."]
+	quest.5E3594332C50D250.title: "Fluid Tank"
+	quest.5E3594332C50D250.quest_desc: ["Storage tank for rail tanker carriages."]
+	quest.319C5011057AC949.title: "Item Vault"
+	quest.319C5011057AC949.quest_desc: ["High-capacity cargo bay ideal for hauling ore from remote &dAdLods&r deposits."]
+	quest.5DC7F01451CCD366.title: "Carriage Bellow"
+	quest.5DC7F01451CCD366.quest_desc: ["Flexible accordion gangway between coupled carriages."]
+	quest.53F515D85380111F.title: "Advanced Station Display"
+	quest.53F515D85380111F.quest_desc: ["Sleek live departure and arrival boards from *CRN*."]
+	quest.59D0B63623421227.title: "Train Station Clock"
+	quest.59D0B63623421227.quest_desc: ["Classic station facade clock."]
+	quest.3F81F4E4E40E27D4.title: "Modern Pantograph"
+	quest.3F81F4E4E40E27D4.quest_desc: ["Roof-mounted &apantograph&r for electrified modern trains."]
+	quest.63BDCE3F064E794A.title: "Catenary Wire"
+	quest.63BDCE3F064E794A.quest_desc: ["String overhead &acatenary wires&r along your mainline for a true modern railway."]
 }

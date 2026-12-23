@@ -1417,6 +1417,10 @@ file = "config/ftbquests/quests/chapters/thaumaturge.snbt"
 hash = "998005fa68830a1c492c86b07261fefaf1d55c215aadd08f197937ae5a43bcb2"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/trains.snbt"
+hash = "53c8e22dce757b4e137164ff7439cd06e78582e9d5f1fc0d9181454c3d1c9707"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/utilities.snbt"
 hash = "ec9d6f7b11197e8ac8cb3d10ff20b6e69766ada510cfc10cdc18de1c2b333701"
 
@@ -1434,11 +1438,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "09915f40c661a6629e0570e4e476044e5d832be3c787612bab2f11e32a5f35c0"
+hash = "9c19e0f32e052e81aa5ae8006f0777423af9033a16566aacabf888f902c06ffb"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "92205b17fad8fe3a6c8e47ebe8d7d03a3d6863d4c34da0b8c8972c221fc17c3d"
+hash = "29b41185bb0e1c15042564bad088119cb73e0924a202222cf527c4ec30110c38"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
