@@ -13578,7 +13578,7 @@ hash = "396015ae11df961f8d35897099c921cb09b1094752d7c49a6a0a4e4ec7b64faa"
 
 [[files]]
 file = "kubejs/server_scripts/mods/tacz.js"
-hash = "82cca250a2709ae0a4e0f290275bb2acdc5054070a918bff2b13464abeb9c7dd"
+hash = "9f908119e330a0f5309e676ad84094643803e784adc3e2510bb33041ede886c5"
 
 [[files]]
 file = "kubejs/server_scripts/mods/tacz_turrets.js"
@@ -14075,6 +14075,10 @@ hash = "371956d0c2e3b56729ee93b955e936875d210e372fe734cdb74326d89ef79875"
 [[files]]
 file = "mods/LegendaryTooltips-1.21.1-neoforge-1.5.5.jar"
 hash = "8ba2bc2cb894e48d8e7520d41c72ef7f429659c3ee58b029f4899c760b958493"
+
+[[files]]
+file = "mods/LesRaisins-Tactical-Equipements-1.21.1-0.4.3.jar"
+hash = "b492f2d37a993d76a8ffd6b79bea89a64de91d4710b1b4841f63d65982f610ac"
 
 [[files]]
 file = "mods/LibX-1.21.1-6.0.15.jar"

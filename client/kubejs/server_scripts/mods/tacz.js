@@ -79,7 +79,7 @@ ServerEvents.recipes((event) => {
     // ---- ATTACHMENTS ---- //
     // ----------------------//
 
-    event.remove({ type: tz('gun_smith_table_crafting'), not: { mod: 'tacz_turrets' } });
+    event.remove({ type: tz('gun_smith_table_crafting'), mod: 'tacz' });
 
     /**
      *   @param {ItemStack} output ItemStack object containing the namespaced output identifier and quantity produced
