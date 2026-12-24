@@ -1406,7 +1406,7 @@ hash = "125a8fa6b439f45a39f3937edcf3fcf20cec1a5b681f9ebf691299c8ded88aa9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/building.snbt"
-hash = "f171e658912f5779b3152f2ea780993105232e50d899bb7b9ea437f918fd57d5"
+hash = "bcb43b097623845b1b1ff8ed3c602757c92258dc147a7b860b0808679c2cd55f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/create.snbt"
@@ -1454,11 +1454,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "b875ebcb018aa09b1da79275a0eb4bdd895a7ee00632d1a02afe0bc656f36419"
+hash = "4629f697d7da77f01b20f6dce922e59e0eac5199fcdb0dee8ab8584a194d6ea3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "17fb21840d37801ba8871d2f9277b97641fa492ff4cd54095f72971610d5c142"
+hash = "74e30f96a2f8b4d34193d079dc65e131dc117f8a3550e302f320a8842d6be61d"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"

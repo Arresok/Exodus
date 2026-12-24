@@ -8356,4 +8356,44 @@
 	quest.4FC1C3E1016E5EF0.quest_desc: ["Long-range .408 sniper rifle. Rewards M870 Fuscia and a Skin Case!"]
 	quest.57FBAF6AB836F349.title: "PKP Pecheneg"
 	quest.57FBAF6AB836F349.quest_desc: ["Heavy general-purpose machine gun. Rewards M870 Empire and 2x Skin Cases!"]
+	quest.2D87A5335AC202DC.title: "Macaw's Lights, Paths, Roofs & Windows"
+	quest.2D87A5335AC202DC.quest_desc: ["Street lamps, paving stones, station roofs, and modern windows to finish off your streets and platforms."]
+	quest.4D1F6227B06DF68E.title: "Modern Lighting"
+	quest.4D1F6227B06DF68E.quest_desc: ["Sleek ceiling lights and sconces from Macaw's Lights."]
+	quest.6C01AB8154048B5B.title: "Paths & Platforms"
+	quest.6C01AB8154048B5B.quest_desc: ["Flagstones and paving from Macaw's Paths for stations and walkways."]
+	quest.6C2EEFD2C6B14A2B.title: "Roofs & Canopies"
+	quest.6C2EEFD2C6B14A2B.quest_desc: ["Proper pitched roofs and gutters from Macaw's Roofs."]
+	quest.3A438AF7E07343D7.title: "Windows & Panes"
+	quest.3A438AF7E07343D7.quest_desc: ["Opening windows and mosaic glass from Macaw's Windows."]
+	quest.37527377FA9F4373.title: "Blinds & Shutters"
+	quest.37527377FA9F4373.quest_desc: ["Working blinds and shutters that toggle on right-click."]
+	quest.21D9B971DBFC5C4B.title: "Handcrafted Furniture"
+	quest.21D9B971DBFC5C4B.quest_desc: ["{image:handcrafted:textures/item/hammer.png width:48 height:48 align:center}", "", "Over 250 cozy furniture pieces. Use the &aHammer&r to cycle styles and trim on placed blocks."]
+	quest.7BCCF4E19748AC72.title: "Tables & Chairs"
+	quest.7BCCF4E19748AC72.quest_desc: ["Dining tables and chairs that pair with sheets and dishes."]
+	quest.6BF5BF96FE6D4971.title: "Cozy Couches"
+	quest.6BF5BF96FE6D4971.quest_desc: ["Connect seamlessly into corners; apply cushions and sheets to recolor."]
+	quest.1E76787E15CD5758.title: "Fancy Bed"
+	quest.1E76787E15CD5758.quest_desc: ["Detailed customizable bed from Handcrafted."]
+	quest.646F1FC62CE874A5.title: "Immersive Paintings"
+	quest.646F1FC62CE874A5.quest_desc: ["{image:immersive_paintings:textures/item/painting.png width:48 height:48 align:center}", "", "Display custom images via URL, screenshots, or photos exported from your &eExposure&r camera!"]
+	quest.6CBC6BECDCDB407A.title: "Glowing Paintings"
+	quest.6CBC6BECDCDB407A.quest_desc: ["{image:immersive_paintings:textures/item/glow_painting.png width:48 height:48 align:center}", "", "Great for neon signage, schematics, and glowing posters."]
+	quest.7D846581DAC9E3AA.title: "Graffiti"
+	quest.7D846581DAC9E3AA.quest_desc: ["{image:immersive_paintings:textures/item/graffiti.png width:48 height:48 align:center}", "", "Frameless transparent decals painted right onto walls."]
+	quest.3EF4636144B2C18A.title: "Industrial & Railway Decor"
+	quest.3EF4636144B2C18A.quest_desc: ["&eDesign n' Decor&r and &eBells & Whistles&r bring authentic factory and station detailing to Create."]
+	quest.7B23C3DCBE5E1AE6.title: "Industrial Catwalks"
+	quest.7B23C3DCBE5E1AE6.quest_desc: ["Sleek walkways for factories, pipe racks, and depots."]
+	quest.3D358AC4B6BA9586.title: "Cargo Containers"
+	quest.3D358AC4B6BA9586.quest_desc: ["Stylish shipping containers for freight yards and warehouses."]
+	quest.697DA9959F5B35EC.title: "Large Industrial Fan"
+	quest.697DA9959F5B35EC.quest_desc: ["Massive industrial fan for factory walls and mine shafts."]
+	quest.4435F535EE0BA9D7.title: "Brass Pilot"
+	quest.4435F535EE0BA9D7.quest_desc: ["Iconic locomotive cowcatcher pilot from Bells & Whistles."]
+	quest.335CBB392979705A.title: "Locomotive Headlight"
+	quest.335CBB392979705A.quest_desc: ["{image:bellsandwhistles:textures/block/headlight.png width:48 height:48 align:center}", "", "Bright front headlight for trains and depots."]
+	quest.2ECFE2C0D912323D.title: "Folding Metro Door"
+	quest.2ECFE2C0D912323D.quest_desc: ["{image:bellsandwhistles:textures/item/folding_metro_door.png width:48 height:48 align:center}", "", "Modern folding doors for subway cars and train stations."]
 }

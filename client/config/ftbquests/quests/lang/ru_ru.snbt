@@ -8392,4 +8392,44 @@
 	quest.4FC1C3E1016E5EF0.quest_desc: ["Дальнобойная снайперская система под .408 CheyTac.", "", "&dНаграда:&r редкий &9M870 | Fuscia&r + &dСкин-кейс TaCZ&r!"]
 	quest.57FBAF6AB836F349.title: "ПКП «Печенег»"
 	quest.57FBAF6AB836F349.quest_desc: ["Король подавляющего огня — останавливает любую волну нежити.", "", "&dНаграда:&r &eM870 | Empire&r + &d2× Скин-кейса TaCZ&r!"]
+	quest.2D87A5335AC202DC.title: "Свет, дороги, крыши и окна Macaw"
+	quest.2D87A5335AC202DC.quest_desc: ["Новое расширение линейки &eMacaw's&r: уличные фонари, тротуарная плитка, навесы и современные окна — идеально для оформления вокзалов и улиц."]
+	quest.4D1F6227B06DF68E.title: "Современный свет"
+	quest.4D1F6227B06DF68E.quest_desc: ["Плоские потолочные лампы, бра и споты из &eMacaw's Lights&r для чистых интерьеров и цехов."]
+	quest.6C01AB8154048B5B.title: "Дорожки и перроны"
+	quest.6C01AB8154048B5B.quest_desc: ["Брусчатка и плитняк из &eMacaw's Paths&r — удобно выкладывать аккуратные перроны и тротуары между зданиями."]
+	quest.6C2EEFD2C6B14A2B.title: "Крыши и навесы"
+	quest.6C2EEFD2C6B14A2B.quest_desc: ["Полноценные скатные крыши, водостоки и чердаки из &eMacaw's Roofs&r для депо, вокзалов и домов."]
+	quest.3A438AF7E07343D7.title: "Окна и витражи"
+	quest.3A438AF7E07343D7.quest_desc: ["Открывающиеся окна, панорамные секции и мозаичное стекло из &eMacaw's Windows&r."]
+	quest.37527377FA9F4373.title: "Жалюзи и ставни"
+	quest.37527377FA9F4373.quest_desc: ["Рабочие жалюзи и ставни, которые открываются и закрываются по ПКМ."]
+	quest.21D9B971DBFC5C4B.title: "Мебель Handcrafted"
+	quest.21D9B971DBFC5C4B.quest_desc: ["{image:handcrafted:textures/item/hammer.png width:48 height:48 align:center}", "", "&aМолоток Handcrafted&r меняет стиль и обивку мебели прямо по ПКМ! В моде более &a250&r предметов: столы, стулья, диваны, шкафы, кровати и кухонные тумбы."]
+	quest.7BCCF4E19748AC72.title: "Столы и стулья"
+	quest.7BCCF4E19748AC72.quest_desc: ["Обеденные столы, на которые красиво ложатся скатерти, тарелки и кружки."]
+	quest.6BF5BF96FE6D4971.title: "Уютные диваны"
+	quest.6BF5BF96FE6D4971.quest_desc: ["Соединяются в угловые секции — просто кликни по ним подушкой или покрывалом для смены цвета!"]
+	quest.1E76787E15CD5758.title: "Роскошная кровать"
+	quest.1E76787E15CD5758.quest_desc: ["Детализированная кровать из &eHandcrafted&r с кастомным постельным бельём."]
+	quest.646F1FC62CE874A5.title: "Свои картины (Immersive Paintings)"
+	quest.646F1FC62CE874A5.quest_desc: ["{image:immersive_paintings:textures/item/painting.png width:48 height:48 align:center}", "", "Вешай любые картинки по &bURL&r, скриншоты или &aфотографии прямо из фотоаппарата Exposure&r на стены базы, вокзала и цехов!"]
+	quest.6CBC6BECDCDB407A.title: "Светящиеся постеры"
+	quest.6CBC6BECDCDB407A.quest_desc: ["{image:immersive_paintings:textures/item/glow_painting.png width:48 height:48 align:center}", "", "Отлично смотрятся как неоновые вывески, схемы завода и табло в тёмных цехах."]
+	quest.7D846581DAC9E3AA.title: "Граффити без рамки"
+	quest.7D846581DAC9E3AA.quest_desc: ["{image:immersive_paintings:textures/item/graffiti.png width:48 height:48 align:center}", "", "Прозрачная картинка прямо поверх стены — удобно для логотипов, разметки и уличного декора."]
+	quest.3EF4636144B2C18A.title: "Промзона и Вокзалы"
+	quest.3EF4636144B2C18A.quest_desc: ["&eDesign n' Decor&r + &eBells & Whistles&r — два идеальных аддона к Create для оформления заводов, депо, перронов и самих поездов."]
+	quest.7B23C3DCBE5E1AE6.title: "Промышленные мостики"
+	quest.7B23C3DCBE5E1AE6.quest_desc: ["Тонкие металлические настилы для обслуживания линий Create, труб и станций."]
+	quest.3D358AC4B6BA9586.title: "Грузовые контейнеры"
+	quest.3D358AC4B6BA9586.quest_desc: ["Декоративные и практичные морские/ж-д контейнеры для оформления грузовых станций и складов."]
+	quest.697DA9959F5B35EC.title: "Вентиляция цехов"
+	quest.697DA9959F5B35EC.quest_desc: ["Огромные промышленные вентиляторы для фасадов заводов и шахтных стволов."]
+	quest.4435F535EE0BA9D7.title: "Метельник поезда (Bells & Whistles)"
+	quest.4435F535EE0BA9D7.quest_desc: ["Классический передний отбойник/метельник на локомотив + латунные поручни в награду!"]
+	quest.335CBB392979705A.title: "Прожектор локомотива"
+	quest.335CBB392979705A.quest_desc: ["{image:bellsandwhistles:textures/block/headlight.png width:48 height:48 align:center}", "", "Яркая фара на нос поезда и освещение подъездных путей."]
+	quest.2ECFE2C0D912323D.title: "Двери метро и вагонов"
+	quest.2ECFE2C0D912323D.quest_desc: ["{image:bellsandwhistles:textures/item/folding_metro_door.png width:48 height:48 align:center}", "", "Складные двери для современных поездов, метро и переходов на станциях."]
 }
