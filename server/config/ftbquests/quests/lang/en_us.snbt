@@ -8396,4 +8396,68 @@
 	quest.335CBB392979705A.quest_desc: ["{image:bellsandwhistles:textures/block/headlight.png width:48 height:48 align:center}", "", "Bright front headlight for trains and depots."]
 	quest.2ECFE2C0D912323D.title: "Folding Metro Door"
 	quest.2ECFE2C0D912323D.quest_desc: ["{image:bellsandwhistles:textures/item/folding_metro_door.png width:48 height:48 align:center}", "", "Modern folding doors for subway cars and train stations."]
+	chapter.5DE4F708192A3B4C.chapter_subtitle: ["Crop Cultivation & Create Processing Chains"]
+	chapter.5DE4F708192A3B4C.title: "&aCreate: Addictives"
+	quest.66B0F13B94F1F187.title: "Create: Addictives"
+	quest.66B0F13B94F1F187.quest_desc: ["{image:addictives:textures/item/caffeine.png width:48 height:48 align:center}", "", "Create addon with full crop cultivation and chemical processing chains. Wild plants spawn in new chunks; search &b#lacing&r in JEI and keep &aNarcan&r handy!"]
+	quest.1FB0672FED3D5E20.title: "Tobacco Line"
+	quest.1FB0672FED3D5E20.quest_desc: ["{image:addictives:textures/item/dried_tobacco.png width:48 height:48 align:center}", "", "Dry tobacco leaves over a campfire or smoker as the base for extracts and cigars."]
+	quest.746C9A0213E4D4A3.title: "Botanical Line"
+	quest.746C9A0213E4D4A3.quest_desc: ["{image:addictives:textures/item/weed.png width:48 height:48 align:center}", "", "Process harvested buds in a millstone, press, or mixer for oils and edibles."]
+	quest.5E9BC9D53FB44DFD.title: "Mushrooms & Wild Crops"
+	quest.5E9BC9D53FB44DFD.quest_desc: ["{image:addictives:textures/item/shrooms.png width:48 height:48 align:center}", "", "Find wild mushroom colonies, coca, and poppy plants in new chunks for basin recipes."]
+	quest.7D39F5B49E338E2A.title: "Superheated Synthesis"
+	quest.7D39F5B49E338E2A.quest_desc: ["{image:addictives:textures/item/unstable_mix.png width:48 height:48 align:center}", "", "Compacted intermediate used for superheated Create mixer chains."]
+	quest.3D810B839F505066.title: "Narcan Antidote"
+	quest.3D810B839F505066.quest_desc: ["{image:addictives:textures/item/narcan.png width:48 height:48 align:center}", "", "Instantly reverses overdoses and clears screen distortion effects."]
+	quest.7946EAB540966D63.title: "Coffee"
+	quest.7946EAB540966D63.quest_desc: ["{image:addictives:textures/item/coffee.png width:48 height:48 align:center}", "", "Simple energy boost with no harsh side effects."]
+	quest.7AE36F84D83185A3.title: "Energy Drink"
+	quest.7AE36F84D83185A3.quest_desc: ["{image:addictives:textures/item/energydrink.png width:48 height:48 align:center}", "", "Stronger caffeine boost for long expeditions."]
+	quest.7CD174ED70F14FD7.title: "Caffeine Pill"
+	quest.7CD174ED70F14FD7.quest_desc: ["{image:addictives:textures/item/caffeine_pill.png width:48 height:48 align:center}", "", "Milled concentrate pressed from cocoa beans."]
+	quest.4FD6A80A9F545487.title: "Baggie"
+	quest.4FD6A80A9F545487.quest_desc: ["{image:addictives:textures/item/baggie.png width:48 height:48 align:center}", "", "Standard packaging used across crafting chains."]
+	quest.2DA86B5DB3C40B4A.title: "Cigarette Pack"
+	quest.2DA86B5DB3C40B4A.quest_desc: ["{image:addictives:textures/item/cigarette_pack.png width:48 height:48 align:center}", "", "Automated via Create Deployers on a belt."]
+	quest.1B6463C89BAADAAF.title: "Cigar"
+	quest.1B6463C89BAADAAF.quest_desc: ["{image:addictives:textures/item/cigar.png width:48 height:48 align:center}", "", "Compacted cured tobacco roll."]
+	quest.12DF1E1BA326CA1E.title: "Crude Extract"
+	quest.12DF1E1BA326CA1E.quest_desc: ["{image:addictives:textures/item/crude_extract.png width:48 height:48 align:center}", "", "Milled from dried tobacco; base for nicotine liquid."]
+	quest.3E7D912C70A96C05.title: "Nicotine Liquid"
+	quest.3E7D912C70A96C05.quest_desc: ["{image:addictives:textures/item/nicotine_liquid_bucket.png width:48 height:48 align:center}", "", "Piped with Create fluid logistics to fill vaporizers."]
+	quest.75C211C4B51291A3.title: "Small Vape"
+	quest.75C211C4B51291A3.quest_desc: ["{image:addictives:textures/item/small_vape.png width:48 height:48 align:center}", "", "Starter refillable device for nicotine liquid."]
+	quest.758C7494AD86F7A7.title: "Big Vape"
+	quest.758C7494AD86F7A7.quest_desc: ["{image:addictives:textures/item/big_vape.png width:48 height:48 align:center}", "", "Upgraded high-capacity vaporizer tier."]
+	quest.17CE39AC8A4FE77F.title: "Kief"
+	quest.17CE39AC8A4FE77F.quest_desc: ["{image:addictives:textures/item/kief.png width:48 height:48 align:center}", "", "Byproduct from milling harvested buds in a Millstone."]
+	quest.5F52378DD6E23D15.title: "Hash"
+	quest.5F52378DD6E23D15.quest_desc: ["{image:addictives:textures/item/hash.png width:48 height:48 align:center}", "", "Compacted concentrate made in a Create Basin."]
+	quest.18CFCEB4DD6DB6AB.title: "THC Cookie"
+	quest.18CFCEB4DD6DB6AB.quest_desc: ["Mixed edible treat crafted in a Create Basin."]
+	quest.73CB3417F0ED3FB3.title: "THC Oil"
+	quest.73CB3417F0ED3FB3.quest_desc: ["{image:addictives:textures/item/thc_oil_bucket.png width:48 height:48 align:center}", "", "Fluid extract compatible with Create tanks and spouts."]
+	quest.3A94B24F52E34DF9.title: "Dab Pen"
+	quest.3A94B24F52E34DF9.quest_desc: ["Compact quartz vaporizer built for oil extracts."]
+	quest.1C901D3EEA93D2C7.title: "Coca Leaf"
+	quest.1C901D3EEA93D2C7.quest_desc: ["{image:addictives:textures/item/coca_leaf.png width:48 height:48 align:center}", "", "Harvested from Wild Hydroxylon plants in newly generated chunks."]
+	quest.27632B40F98D4E14.title: "Poppy Pod"
+	quest.27632B40F98D4E14.quest_desc: ["{image:addictives:textures/item/poppy_pod.png width:48 height:48 align:center}", "", "From wild poppy plants or milling vanilla poppies."]
+	quest.1EAED1CD1FA9B8CD.title: "LSD"
+	quest.1EAED1CD1FA9B8CD.quest_desc: ["{image:addictives:textures/item/lsd.png width:48 height:48 align:center}", "", "Basin-mixed item with intense visual shader effects. Keep Narcan ready."]
+	quest.5930932499334CE9.title: "DMT Oil"
+	quest.5930932499334CE9.quest_desc: ["{image:addictives:textures/item/dmt_oil_bucket.png width:48 height:48 align:center}", "", "Late-tier processed fluid for Create piping."]
+	quest.3C633200C185E2AE.title: "Crystal Shards"
+	quest.3C633200C185E2AE.quest_desc: ["{image:addictives:textures/item/crystal_shards.png width:48 height:48 align:center}", "", "Superheated mixing chain requiring a Blaze Cake burner."]
+	quest.5DDDCD84B63091C7.title: "MDMA"
+	quest.5DDDCD84B63091C7.quest_desc: ["{image:addictives:textures/item/mdma.png width:48 height:48 align:center}", "", "Late-game Create processing chain product."]
+	quest.3A0F387D1BB1129A.title: "Benzos"
+	quest.3A0F387D1BB1129A.quest_desc: ["{image:addictives:textures/item/benzos.png width:48 height:48 align:center}", "", "Synthetic basin-mixed branch."]
+	quest.328947A0BF381138.title: "Adderall"
+	quest.328947A0BF381138.quest_desc: ["{image:addictives:textures/item/adderall.png width:48 height:48 align:center}", "", "Requires Create Crushing Wheels for final processing."]
+	quest.75B042DF6FF10F6F.title: "Narcan Powder"
+	quest.75B042DF6FF10F6F.quest_desc: ["Key ingredient for crafting Narcan antidotes for your whole team."]
+	quest.260D52685D5E0794.title: "Styrofoam Cup"
+	quest.260D52685D5E0794.quest_desc: ["{image:addictives:textures/item/cup.png width:48 height:48 align:center}", "", "Used for drink mixing recipes — check JEI for combinations."]
 }

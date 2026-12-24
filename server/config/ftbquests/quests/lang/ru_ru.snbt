@@ -8432,4 +8432,68 @@
 	quest.335CBB392979705A.quest_desc: ["{image:bellsandwhistles:textures/block/headlight.png width:48 height:48 align:center}", "", "Яркая фара на нос поезда и освещение подъездных путей."]
 	quest.2ECFE2C0D912323D.title: "Двери метро и вагонов"
 	quest.2ECFE2C0D912323D.quest_desc: ["{image:bellsandwhistles:textures/item/folding_metro_door.png width:48 height:48 align:center}", "", "Складные двери для современных поездов, метро и переходов на станциях."]
+	chapter.5DE4F708192A3B4C.chapter_subtitle: ["Выращивание и переработка на линиях Create"]
+	chapter.5DE4F708192A3B4C.title: "&aCreate: Addictives"
+	quest.66B0F13B94F1F187.title: "Create: Addictives"
+	quest.66B0F13B94F1F187.quest_desc: ["{image:addictives:textures/item/caffeine.png width:48 height:48 align:center}", "", "Аддон к &eCreate&r с полными цепочками выращивания, сушки, прессования и переработки в миксере.", "", "• Дикие растения появляются в &aновых чанках&r.", "• В JEI ищи тег &b#lacing&r для смешивания.", "• Всегда держи под рукой &aNarcan&r на случай передоза!"]
+	quest.1FB0672FED3D5E20.title: "Линия табака"
+	quest.1FB0672FED3D5E20.quest_desc: ["{image:addictives:textures/item/dried_tobacco.png width:48 height:48 align:center}", "", "Собери &aлистья табака&r с диких кустов (или фермы) и высуши их на костре/коптильне — это база для экстрактов и сигар."]
+	quest.746C9A0213E4D4A3.title: "Ботаническая линия"
+	quest.746C9A0213E4D4A3.quest_desc: ["{image:addictives:textures/item/weed.png width:48 height:48 align:center}", "", "Следующая ступень фермы Create: соцветия отправляются в &eмельницу&r, &eпресс&r или &eмиксер&r для получения масел и выпечки."]
+	quest.5E9BC9D53FB44DFD.title: "Грибы и дикоросы"
+	quest.5E9BC9D53FB44DFD.quest_desc: ["{image:addictives:textures/item/shrooms.png width:48 height:48 align:center}", "", "Ищи &aколонии грибов&r, &aдикую коку&r и &aмак&r в новых биомах — они открывают продвинутые рецепты в чашах Create."]
+	quest.7D39F5B49E338E2A.title: "Сверхгорячий синтез"
+	quest.7D39F5B49E338E2A.quest_desc: ["{image:addictives:textures/item/unstable_mix.png width:48 height:48 align:center}", "", "Пресс + базовые реагенты дают &aUnstable Mix&r. Дальше понадобится &cперегретый миксер Create&r (Blaze Cake)."]
+	quest.3D810B839F505066.title: "Антидот Narcan"
+	quest.3D810B839F505066.quest_desc: ["{image:addictives:textures/item/narcan.png width:48 height:48 align:center}", "", "Главная страховка в моде: мгновенно &aснимает передоз&r, негативные эффекты и визуальные шейдеры с экрана."]
+	quest.7946EAB540966D63.title: "Кофе"
+	quest.7946EAB540966D63.quest_desc: ["{image:addictives:textures/item/coffee.png width:48 height:48 align:center}", "", "Бодрящий напиток без жёстких побочек — удобно брать в шахту и на ночную стройку."]
+	quest.7AE36F84D83185A3.title: "Энергетик"
+	quest.7AE36F84D83185A3.quest_desc: ["{image:addictives:textures/item/energydrink.png width:48 height:48 align:center}", "", "Усиленный вариант кофеина для длинных вылазок по миру."]
+	quest.7CD174ED70F14FD7.title: "Кофеиновые таблетки"
+	quest.7CD174ED70F14FD7.quest_desc: ["{image:addictives:textures/item/caffeine_pill.png width:48 height:48 align:center}", "", "Перемолотый концентрат из спрессованных какао-бобов."]
+	quest.4FD6A80A9F545487.title: "Фасовка (Baggie)"
+	quest.4FD6A80A9F545487.quest_desc: ["{image:addictives:textures/item/baggie.png width:48 height:48 align:center}", "", "Расходная упаковка для хранения и рецептов по всему моду."]
+	quest.2DA86B5DB3C40B4A.title: "Пачка сигарет"
+	quest.2DA86B5DB3C40B4A.quest_desc: ["{image:addictives:textures/item/cigarette_pack.png width:48 height:48 align:center}", "", "Собирается с помощью &eDeployer&r Create на конвейере — можно наполнять сигаретами, сигарами и самокрутками."]
+	quest.1B6463C89BAADAAF.title: "Сигара"
+	quest.1B6463C89BAADAAF.quest_desc: ["{image:addictives:textures/item/cigar.png width:48 height:48 align:center}", "", "Прессованный высушенный табак в плотном формате."]
+	quest.12DF1E1BA326CA1E.title: "Сырой экстракт"
+	quest.12DF1E1BA326CA1E.quest_desc: ["{image:addictives:textures/item/crude_extract.png width:48 height:48 align:center}", "", "Получается в &eМельнице Create&r из высушенного табака — основа жидкого никотина."]
+	quest.3E7D912C70A96C05.title: "Жидкий никотин"
+	quest.3E7D912C70A96C05.quest_desc: ["{image:addictives:textures/item/nicotine_liquid_bucket.png width:48 height:48 align:center}", "", "Перекачивается обычными &eтрубами Create&r и заливается через дозатор (Spout) в испарители."]
+	quest.75C211C4B51291A3.title: "Малый испаритель"
+	quest.75C211C4B51291A3.quest_desc: ["{image:addictives:textures/item/small_vape.png width:48 height:48 align:center}", "", "Базовый многоразовый девайс под жидкий никотин."]
+	quest.758C7494AD86F7A7.title: "Большой испаритель"
+	quest.758C7494AD86F7A7.quest_desc: ["{image:addictives:textures/item/big_vape.png width:48 height:48 align:center}", "", "Старший тир с увеличенным ресурсом использования."]
+	quest.17CE39AC8A4FE77F.title: "Просеивание (Kief)"
+	quest.17CE39AC8A4FE77F.quest_desc: ["{image:addictives:textures/item/kief.png width:48 height:48 align:center}", "", "Шансовый продукт помола в &eМельнице Create&r."]
+	quest.5F52378DD6E23D15.title: "Прессование (Hash)"
+	quest.5F52378DD6E23D15.quest_desc: ["{image:addictives:textures/item/hash.png width:48 height:48 align:center}", "", "Компактный концентрат из механического пресса в чаше."]
+	quest.18CFCEB4DD6DB6AB.title: "Особое печенье"
+	quest.18CFCEB4DD6DB6AB.quest_desc: ["Смешивается в чаше Create — альтернативный вариант выпечки."]
+	quest.73CB3417F0ED3FB3.title: "Масло в чаше"
+	quest.73CB3417F0ED3FB3.quest_desc: ["{image:addictives:textures/item/thc_oil_bucket.png width:48 height:48 align:center}", "", "Жидкостная ветка — можно хранить в &eцистернах Create&r и заливать дозатором."]
+	quest.3A94B24F52E34DF9.title: "Dab Pen"
+	quest.3A94B24F52E34DF9.quest_desc: ["Компактный кварцевый испаритель для масел."]
+	quest.1C901D3EEA93D2C7.title: "Листья коки"
+	quest.1C901D3EEA93D2C7.quest_desc: ["{image:addictives:textures/item/coca_leaf.png width:48 height:48 align:center}", "", "Собирается с &aWild Hydroxylon Plant&r в новых чанках — можно высадить свою ферму."]
+	quest.27632B40F98D4E14.title: "Маковые коробочки"
+	quest.27632B40F98D4E14.quest_desc: ["{image:addictives:textures/item/poppy_pod.png width:48 height:48 align:center}", "", "Добывается из дикого мака (а также через переработку обычного мака в мельнице)."]
+	quest.1EAED1CD1FA9B8CD.title: "Синтез в миксере (LSD)"
+	quest.1EAED1CD1FA9B8CD.quest_desc: ["{image:addictives:textures/item/lsd.png width:48 height:48 align:center}", "", "Осторожно: даёт сильные визуальные эффекты и искажения камеры! Держи рядом &aNarcan&r."]
+	quest.5930932499334CE9.title: "Жидкий DMT"
+	quest.5930932499334CE9.quest_desc: ["{image:addictives:textures/item/dmt_oil_bucket.png width:48 height:48 align:center}", "", "Редкая жидкость для заправки специализированных испарителей."]
+	quest.3C633200C185E2AE.title: "Перегретый миксер"
+	quest.3C633200C185E2AE.quest_desc: ["{image:addictives:textures/item/crystal_shards.png width:48 height:48 align:center}", "", "Нужен &cBlaze Cake&r (синий огонь горелки): 2× &aUnstable Mix&r + вода → &aCrystal Shards&r."]
+	quest.5DDDCD84B63091C7.title: "Линия MDMA"
+	quest.5DDDCD84B63091C7.quest_desc: ["{image:addictives:textures/item/mdma.png width:48 height:48 align:center}", "", "Финальный продукт одной из веток хим-переработки Create."]
+	quest.3A0F387D1BB1129A.title: "Фарма-синтез (Benzos)"
+	quest.3A0F387D1BB1129A.quest_desc: ["{image:addictives:textures/item/benzos.png width:48 height:48 align:center}", "", "Ветка синтетических составов в чаше с механическим миксером."]
+	quest.328947A0BF381138.title: "Дробильные колёса"
+	quest.328947A0BF381138.quest_desc: ["{image:addictives:textures/item/adderall.png width:48 height:48 align:center}", "", "Использует &eCrushing Wheels&r Create для финишного измельчения."]
+	quest.75B042DF6FF10F6F.title: "Порошок антидота"
+	quest.75B042DF6FF10F6F.quest_desc: ["Компонент для массового крафта &aNarcan&r на всю команду."]
+	quest.260D52685D5E0794.title: "Стакан и напитки"
+	quest.260D52685D5E0794.quest_desc: ["{image:addictives:textures/item/cup.png width:48 height:48 align:center}", "", "Используется для смешивания напитков (`Lean` и др.) — проверь рецепты в JEI."]
 }

@@ -1393,6 +1393,10 @@ file = "config/ftbquests/quests/chapters/9__exodus.snbt"
 hash = "2c0c5f9d88263a0059d4ced918b7bbe204d0269501e842c88f86b2fc75dbb6c4"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/addictives.snbt"
+hash = "3f9d62b9c3a35b74373095dbf3ba6cf583042ad198c5747a3c405537caf9e073"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/apothic.snbt"
 hash = "42911edfc7da606f6536225bb65e009c4996ec5266bd750399c89d34d3b62708"
 
@@ -1454,11 +1458,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "4629f697d7da77f01b20f6dce922e59e0eac5199fcdb0dee8ab8584a194d6ea3"
+hash = "3ddf08cc62ed3adb7e27ffe033d68a1e6ace5038c15ec0f8d1e6975d86fcbb5e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "74e30f96a2f8b4d34193d079dc65e131dc117f8a3550e302f320a8842d6be61d"
+hash = "981c018cc2d163ec0a4d7a3162e2b7fa3867e5edbb36006327fc13a518bb9fa8"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
@@ -14239,6 +14243,10 @@ hash = "3965ee52e2ba5b19013d8a1d84da4eaef7be06f6a8d0c6219b06ddd24dc83a44"
 [[files]]
 file = "mods/adastraplanets-1.21.1-1.0.0.jar"
 hash = "ba302a2edf95dfdb87d8bb4ff211f8896c5a542fa3b2245eb193cbfbaa07ec81"
+
+[[files]]
+file = "mods/addictives-4.0.7-neoforge.jar"
+hash = "a524ce2f9f10d0b6e2dc63e47dea1f072fb7ead2d3810ee5a8c783f0bbbe4ae2"
 
 [[files]]
 file = "mods/ae2ct-1.21.1-1.1.1.jar"

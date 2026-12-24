@@ -1,0 +1,888 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "addictives"
+	group: "109C2F5A861C0A8B"
+	icon: {
+		id: "addictives:coffee"
+	}
+	id: "5DE4F708192A3B4C"
+	images: [ ]
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			id: "66B0F13B94F1F187"
+			rewards: [
+				{
+					count: 2
+					id: "5CB552ACCB92A283"
+					item: {
+						count: 1
+						id: "addictives:coffee"
+					}
+					type: "item"
+				}
+				{
+					id: "1522BC933C82AA1A"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "57BE77C12AB4029A"
+				item: { count: 1, id: "addictives:caffeine" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66B0F13B94F1F187"]
+			id: "1FB0672FED3D5E20"
+			rewards: [
+				{
+					count: 4
+					id: "355C91CA04FE3AD0"
+					item: {
+						count: 1
+						id: "addictives:tobacco_seeds"
+					}
+					type: "item"
+				}
+				{
+					id: "65D99A983568ED2E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "3B7C7F0F235DF354"
+				item: { count: 2, id: "addictives:dried_tobacco" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1FB0672FED3D5E20"]
+			id: "746C9A0213E4D4A3"
+			rewards: [
+				{
+					count: 4
+					id: "2A0337B8C5C5A357"
+					item: {
+						count: 1
+						id: "addictives:weed_seeds"
+					}
+					type: "item"
+				}
+				{
+					id: "4BFF8B9C6AED3C1F"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "73DDFA72542A259E"
+				item: { count: 2, id: "addictives:weed" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["746C9A0213E4D4A3"]
+			id: "5E9BC9D53FB44DFD"
+			rewards: [
+				{
+					count: 4
+					id: "45DFB7072527DD53"
+					item: {
+						count: 1
+						id: "addictives:shroom_spores"
+					}
+					type: "item"
+				}
+				{
+					id: "78614FEA32FFE189"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "19F434B7189FED65"
+				item: { count: 2, id: "addictives:shrooms" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5E9BC9D53FB44DFD"]
+			id: "7D39F5B49E338E2A"
+			rewards: [
+				{
+					count: 4
+					id: "58AE9D7CC0CE7EBC"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "13DE314A0E6912CD"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "170A1F5090501B2C"
+				item: { count: 2, id: "addictives:unstable_mix" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D39F5B49E338E2A"]
+			id: "3D810B839F505066"
+			rewards: [
+				{
+					count: 2
+					id: "207480C1231D21A7"
+					item: {
+						count: 1
+						id: "addictives:narcan"
+					}
+					type: "item"
+				}
+				{
+					id: "6FAC707FBB6F912D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.6d
+			tasks: [{
+				id: "3D6D1F4AA29F8464"
+				item: { count: 1, id: "addictives:narcan" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66B0F13B94F1F187"]
+			id: "7946EAB540966D63"
+			rewards: [
+				{
+					count: 4
+					id: "39C8C03C00AF75D2"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					id: "34405BD6A91846B4"
+					type: "xp"
+					xp: 15
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3A688CC590D917F0"
+				item: { count: 1, id: "addictives:coffee" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7946EAB540966D63"]
+			id: "7AE36F84D83185A3"
+			rewards: [
+				{
+					count: 2
+					id: "4EC1AB8A087F46A1"
+					item: {
+						count: 1
+						id: "addictives:energydrink"
+					}
+					type: "item"
+				}
+				{
+					id: "6F6BBE06A3C20BAB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "1EFEB4E2A481029D"
+				item: { count: 1, id: "addictives:energydrink" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["66B0F13B94F1F187"]
+			id: "7CD174ED70F14FD7"
+			rewards: [
+				{
+					count: 8
+					id: "12E03FC5A5C30DB7"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+				{
+					id: "32AD23C7D037AB29"
+					type: "xp"
+					xp: 15
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3A86F35385A52AAE"
+				item: { count: 1, id: "addictives:caffeine_pill" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7CD174ED70F14FD7"]
+			id: "4FD6A80A9F545487"
+			rewards: [
+				{
+					count: 8
+					id: "2BF9A2C4AE4F326C"
+					item: {
+						count: 1
+						id: "addictives:baggie"
+					}
+					type: "item"
+				}
+				{
+					id: "5002157D6290853C"
+					type: "xp"
+					xp: 15
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5002339691644132"
+				item: { count: 2, id: "addictives:baggie" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["1FB0672FED3D5E20"]
+			id: "2DA86B5DB3C40B4A"
+			rewards: [
+				{
+					count: 8
+					id: "4B3DF983DB0F3F29"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+				{
+					id: "29DAA1D3F1F98D38"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "60E3E325D4F2813D"
+				item: { count: 1, id: "addictives:cigarette_pack" }
+				type: "item"
+			}]
+			x: 2.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1FB0672FED3D5E20"]
+			id: "1B6463C89BAADAAF"
+			rewards: [
+				{
+					count: 4
+					id: "4F3AA3C4BCA9CABB"
+					item: {
+						count: 1
+						id: "addictives:dried_tobacco"
+					}
+					type: "item"
+				}
+				{
+					id: "679C9778D514310D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "295E6C706FC42D73"
+				item: { count: 1, id: "addictives:cigar" }
+				type: "item"
+			}]
+			x: 3.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1FB0672FED3D5E20"]
+			id: "12DF1E1BA326CA1E"
+			rewards: [
+				{
+					count: 4
+					id: "26345306D633022B"
+					item: {
+						count: 1
+						id: "create:cogwheel"
+					}
+					type: "item"
+				}
+				{
+					id: "2D66FBEC4A16B65D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "52826EC78300A9F4"
+				item: { count: 1, id: "addictives:crude_extract" }
+				type: "item"
+			}]
+			x: 2.2d
+			y: 2.0d
+		}
+		{
+			dependencies: ["12DF1E1BA326CA1E"]
+			id: "3E7D912C70A96C05"
+			rewards: [
+				{
+					count: 8
+					id: "14593DA7F5930E9D"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "41D9E8DCE6EC2209"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "260AA5F3ED6232CE"
+				item: { count: 1, id: "addictives:nicotine_liquid_bucket" }
+				type: "item"
+			}]
+			x: 2.2d
+			y: 3.5d
+		}
+		{
+			dependencies: ["1FB0672FED3D5E20"]
+			id: "75C211C4B51291A3"
+			rewards: [
+				{
+					count: 4
+					id: "2BEA1BC998A79DDE"
+					item: {
+						count: 1
+						id: "minecraft:glass_pane"
+					}
+					type: "item"
+				}
+				{
+					id: "482AA5B80CA40C28"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "2C5E7E1C9025BA48"
+				item: { count: 1, id: "addictives:small_vape" }
+				type: "item"
+			}]
+			x: 3.8d
+			y: 2.0d
+		}
+		{
+			dependencies: ["75C211C4B51291A3"]
+			id: "758C7494AD86F7A7"
+			rewards: [
+				{
+					count: 4
+					id: "6A90A390D5FC13A7"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					id: "6617E6B9F5BF325E"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "1FB060F55B978971"
+				item: { count: 1, id: "addictives:big_vape" }
+				type: "item"
+			}]
+			x: 3.8d
+			y: 3.5d
+		}
+		{
+			dependencies: ["746C9A0213E4D4A3"]
+			id: "17CE39AC8A4FE77F"
+			rewards: [
+				{
+					count: 4
+					id: "540F710FB34D11DE"
+					item: {
+						count: 1
+						id: "create:shaft"
+					}
+					type: "item"
+				}
+				{
+					id: "54647AC51EB6679D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "7B0C496EE67BEA57"
+				item: { count: 1, id: "addictives:kief" }
+				type: "item"
+			}]
+			x: 5.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["746C9A0213E4D4A3"]
+			id: "5F52378DD6E23D15"
+			rewards: [
+				{
+					count: 2
+					id: "7A20D8A28CBCDC9E"
+					item: {
+						count: 1
+						id: "addictives:baggie"
+					}
+					type: "item"
+				}
+				{
+					id: "3660C754E16DB466"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5B39CD90D0037C1A"
+				item: { count: 1, id: "addictives:hash" }
+				type: "item"
+			}]
+			x: 6.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["746C9A0213E4D4A3"]
+			id: "18CFCEB4DD6DB6AB"
+			rewards: [
+				{
+					count: 4
+					id: "3E5966E958E81D12"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+				{
+					id: "7BE1A2C7B2BD285F"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "382B938B81974504"
+				item: { count: 1, id: "addictives:thc_cookie" }
+				type: "item"
+			}]
+			x: 5.2d
+			y: 2.0d
+		}
+		{
+			dependencies: ["746C9A0213E4D4A3"]
+			id: "73CB3417F0ED3FB3"
+			rewards: [
+				{
+					count: 4
+					id: "68E962AC37D93858"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					type: "item"
+				}
+				{
+					id: "2C9AF7A1A4A36A0E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "1402382595CB88F7"
+				item: { count: 1, id: "addictives:thc_oil_bucket" }
+				type: "item"
+			}]
+			x: 6.8d
+			y: 2.0d
+		}
+		{
+			dependencies: ["73CB3417F0ED3FB3"]
+			id: "3A94B24F52E34DF9"
+			rewards: [
+				{
+					count: 8
+					id: "4EBA73E8D2110B55"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+				}
+				{
+					id: "31B7FABDA95E0348"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "2629EF3FC090F1D4"
+				item: { count: 1, id: "addictives:dab_pen" }
+				type: "item"
+			}]
+			x: 6.8d
+			y: 3.5d
+		}
+		{
+			dependencies: ["5E9BC9D53FB44DFD"]
+			id: "1C901D3EEA93D2C7"
+			rewards: [
+				{
+					count: 4
+					id: "3045A94441A2B8BB"
+					item: {
+						count: 1
+						id: "addictives:coca_seeds"
+					}
+					type: "item"
+				}
+				{
+					id: "31BE419FEF2665A7"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "2B99D7B8DCCFA356"
+				item: { count: 2, id: "addictives:coca_leaf" }
+				type: "item"
+			}]
+			x: 8.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5E9BC9D53FB44DFD"]
+			id: "27632B40F98D4E14"
+			rewards: [
+				{
+					count: 4
+					id: "4B224D8CEBF9BCCF"
+					item: {
+						count: 1
+						id: "addictives:poppy_seeds"
+					}
+					type: "item"
+				}
+				{
+					id: "2F33ED3CCE23CD76"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "6B16006DB78FAE64"
+				item: { count: 2, id: "addictives:poppy_pod" }
+				type: "item"
+			}]
+			x: 9.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5E9BC9D53FB44DFD"]
+			id: "1EAED1CD1FA9B8CD"
+			rewards: [
+				{
+					count: 8
+					id: "254E6CF7F29910E8"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+				{
+					id: "3E09029D3DDE70E1"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "247EEE253FDFDF16"
+				item: { count: 1, id: "addictives:lsd" }
+				type: "item"
+			}]
+			x: 8.2d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5E9BC9D53FB44DFD"]
+			id: "5930932499334CE9"
+			rewards: [
+				{
+					count: 4
+					id: "746CE6B50ACF232F"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "3029E33A26FFAF5C"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "46703B2786B125D5"
+				item: { count: 1, id: "addictives:dmt_oil_bucket" }
+				type: "item"
+			}]
+			x: 9.8d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7D39F5B49E338E2A"]
+			id: "3C633200C185E2AE"
+			rewards: [
+				{
+					count: 2
+					id: "4B05532D4DA6B660"
+					item: {
+						count: 1
+						id: "create:blaze_cake"
+					}
+					type: "item"
+				}
+				{
+					id: "14512D257E6AEB47"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "4A5987F212C8FA7A"
+				item: { count: 1, id: "addictives:crystal_shards" }
+				type: "item"
+			}]
+			x: 11.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7D39F5B49E338E2A"]
+			id: "5DDDCD84B63091C7"
+			rewards: [
+				{
+					count: 4
+					id: "491DD350F42FD34D"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "7CA3974D7B3E3D73"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "7AEDBCD20E12D605"
+				item: { count: 1, id: "addictives:mdma" }
+				type: "item"
+			}]
+			x: 12.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7D39F5B49E338E2A"]
+			id: "3A0F387D1BB1129A"
+			rewards: [
+				{
+					count: 4
+					id: "1BD4771500479AFF"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					id: "47DCF88FAFB49166"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "40BBC57A3AA8B25E"
+				item: { count: 1, id: "addictives:benzos" }
+				type: "item"
+			}]
+			x: 11.2d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7D39F5B49E338E2A"]
+			id: "328947A0BF381138"
+			rewards: [
+				{
+					count: 4
+					id: "78A67A9442338AA7"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+				{
+					id: "33524B5BC91ECA13"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "459D84BAFD165C6B"
+				item: { count: 1, id: "addictives:adderall" }
+				type: "item"
+			}]
+			x: 12.8d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3D810B839F505066"]
+			id: "75B042DF6FF10F6F"
+			rewards: [
+				{
+					count: 4
+					id: "226FE31989AC9C37"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "36694193DF032D70"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "6ED50F6A5DC44805"
+				item: { count: 1, id: "addictives:narcan_powder" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3D810B839F505066"]
+			id: "260D52685D5E0794"
+			rewards: [
+				{
+					count: 4
+					id: "2387E37CB240F886"
+					item: {
+						count: 1
+						id: "addictives:cup"
+					}
+					type: "item"
+				}
+				{
+					id: "13E83AA26449953E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "51721E5D5EDBB08D"
+				item: { count: 2, id: "addictives:cup" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 2.0d
+		}
+	]
+}
