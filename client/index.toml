@@ -13353,6 +13353,10 @@ file = "kubejs/server_scripts/mods/little_big_redstone.js"
 hash = "e488bad4e5bc9ef613e3d9e9f7e3b44238f41b8ecc9253c95a3ff830bba52ed0"
 
 [[files]]
+file = "kubejs/server_scripts/mods/lrtactical.js"
+hash = "b5c4de218a1a11e80a72d5d26527a359e66f3dd0302fed3afe10d4b80ef252e6"
+
+[[files]]
 file = "kubejs/server_scripts/mods/megacells.js"
 hash = "5191b258496b0aacbce16bf82480523f1da72ef28ed991e98b31a77354c57fe3"
 
@@ -13847,6 +13851,18 @@ hash = "c122efa4dec563c05d1e3a2052c879498ec5c171594f5466678a5d652d3b1944"
 [[files]]
 file = "kubejs/startup_scripts/statech/platform_rename.js"
 hash = "77ac83f6bfa7236bdfa4ea55d326b78090323a18068fdd28655e3b2cfe289e3a"
+
+[[files]]
+file = "mcpskins/Collection_One.zip"
+hash = "db0caf2a13c3e1d6f59de2e3db059e4b1edf5424f1b22e69b0aafb8d97296621"
+
+[[files]]
+file = "mcpskins/Pawn_Shop_TACZ_Collection.zip"
+hash = "72cbdbc059a378bb66a0389970150a3c8625a21636c50b4757cc4933c8dc43b6"
+
+[[files]]
+file = "mcpskins/Warehouse_24_Collection.zip"
+hash = "3af3ed38b98026e59d0cdecd4976c7c21db593695e6c72a828d2c7a7be9085f0"
 
 [[files]]
 file = "mods/AE2NetworkAnalyzer-1.21-2.1.5-neoforge.jar"
@@ -14755,6 +14771,10 @@ hash = "5c74de4709d1c13b25880fdd241a89d5d9f331346d20edc76f80ccd4d99dc66c"
 [[files]]
 file = "mods/luminax-1.3.1_neoforge_1.21.1.jar"
 hash = "a555688b559d38fa8c5f486480fde6ae1c033c1d1644b79c754d5f649838074b"
+
+[[files]]
+file = "mods/mcpskins-1.2.0-neoforge-1.21.1.jar"
+hash = "c6290b0b57c580d7651f165a321ff4cd51c1a1f54db832bdaa39454588a67c16"
 
 [[files]]
 file = "mods/mcw-bridges-3.1.2-mc1.21.1neoforge.jar"
