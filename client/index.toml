@@ -14625,6 +14625,10 @@ file = "mods/imfast-NEOFORGE-1.21.1-1.0.3.jar"
 hash = "59bef0451a2045cc357b601fb1ff88da60e761867b1fd6eeaff63fa215b51c8b"
 
 [[files]]
+file = "mods/immersive_paintings-neoforge-1.21.1-0.8.3.jar"
+hash = "bfdd714c2278f4a97fb2714e9ef7db43b03b734803be3e5ff51ebdb02aa1cfcb"
+
+[[files]]
 file = "mods/industrialization_overdrive-1.14.0+1.21.1.jar"
 hash = "8b0a920a49d43ef4ba884c478e9e64ebc700913cc6ba257d4e89c4d7131cb545"
 
