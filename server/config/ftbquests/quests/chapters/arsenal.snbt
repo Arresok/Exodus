@@ -1,0 +1,1484 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "arsenal"
+	group: "109C2F5A861C0A8B"
+	icon: {
+		components: {
+			"minecraft:custom_data": {
+				GunId: "tacz:ak47"
+			}
+		}
+		id: "tacz:modern_kinetic_gun"
+	}
+	id: "4CD3E6F708192A3B"
+	images: [ ]
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6535DE85D37B4135"
+			rewards: [
+				{
+					id: "6DFFF5F36C9F9E40"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_woodland" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "7082D0B49FE90B50"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "4E4F923312832AC7"
+				item: { count: 1, id: "tacz:gun_smith_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6535DE85D37B4135"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:glock_17" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "45457713FA222A1A"
+			rewards: [
+				{
+					id: "413AA4C4BDF6F97C"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_fde" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "12BA668F3277A264"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_night" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "5905D8BCED1C46C2"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "45286B2BCFBD3231"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:glock_17)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Glock 17"
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45457713FA222A1A"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:ump45" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "15396D53339A0ADD"
+			rewards: [
+				{
+					id: "5D24A84BADD82F03"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "ump45_straight_pipe" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "5A43D88076E1CC63"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_bubblegum" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "324575D31D69228D"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "6B346C44FE684AA3"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:ump45)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "UMP-45"
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15396D53339A0ADD"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:ak47" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "66922F563D5CDF22"
+			rewards: [
+				{
+					id: "374AD29F53CC75C4"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "ak47_blackout" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "6F10887F0EBCCA77"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "ak47_redline" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "604B59E3667200F4"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "20B9F004171EE402"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:ak47)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "AK-47"
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66922F563D5CDF22"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:m700" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "6B7F2EF188D73936"
+			rewards: [
+				{
+					id: "77CEE9719F7387BC"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m700_ghost" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "741CC8C54A6DBCDF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [{
+				id: "51F84E2AA2537E88"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:m700)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "M700"
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B7F2EF188D73936"]
+			icon: {
+				components: { "minecraft:custom_data": { BlockId: "suffuse:workbench" } }
+				id: "tacz:workbench_b"
+			}
+			id: "49E1848D048FDDE0"
+			rewards: [
+				{
+					exclude_from_claim_all: true
+					id: "3D0B153DAAD18DFF"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					id: "648E15239D39575C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [{
+				id: "72B9517C92E1498A"
+				item: { components: { "minecraft:custom_data": { BlockId: "suffuse:workbench" } }, count: 1, id: "tacz:workbench_b" }
+				type: "item"
+			}]
+			x: 15.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45457713FA222A1A"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:m1911" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "313F946889D0EF0D"
+			rewards: [
+				{
+					id: "612C83E864597D87"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m1911_classic" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "15537CB99CA45E15"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m1911_hazmat" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "6E45CAAF061C686F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "6602233B91DA6628"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:m1911)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "M1911"
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["45457713FA222A1A"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:p320" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "70964153A6CC075F"
+			rewards: [
+				{
+					id: "719FE05C459922D3"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "p320_alpine" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "7F0055AAA38A5325"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "p320_benjamin" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "64152C27B3920782"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "2B1699C74AB278A9"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:p320)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "SIG P320"
+				type: "item"
+			}]
+			x: 3.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["45457713FA222A1A"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:b93r" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "57DE47362C23B097"
+			rewards: [
+				{
+					id: "1C88B11405159BF8"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "b93r_night" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "729FDE955CD2DBB2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "205C69D00C4202DF"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:b93r)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Beretta 93R"
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["45457713FA222A1A"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:db_short" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "41E1CCB10C6A4826"
+			rewards: [
+				{
+					id: "2572CDB7F6935E8F"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "db_short_woodland" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "7FF348799583CC6D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "7E00193DB993C5F5"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:db_short)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Обрез DB Short"
+				type: "item"
+			}]
+			x: 2.2d
+			y: 2.0d
+		}
+		{
+			dependencies: ["41E1CCB10C6A4826"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:m870" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "79D0D7ABBF5F803B"
+			rewards: [
+				{
+					id: "41534A0FAFCEB5AB"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m870_blackout" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "647DA259A752EB31"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m870_thermal" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "634361923AFADE37"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "4729B85B599A3ED3"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:m870)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Remington M870"
+				type: "item"
+			}]
+			x: 2.2d
+			y: 3.6d
+		}
+		{
+			dependencies: ["41E1CCB10C6A4826"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:spas_12" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "20309AEED7F20104"
+			rewards: [
+				{
+					id: "47EB36F7B96AE6B2"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "spas_12_brassworks" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "1E90792B46235AB7"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "spas_12_oxidized" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "76C399EEE6CEA32F"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "43E96EAB83A563DA"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:spas_12)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "SPAS-12"
+				type: "item"
+			}]
+			x: 3.8d
+			y: 2.0d
+		}
+		{
+			dependencies: ["79D0D7ABBF5F803B"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:m1014" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "478EF358B114B8A1"
+			rewards: [
+				{
+					id: "7A13FE86B6ECA0DE"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m1014_chameleon" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "735746FF97E6D29C"
+					type: "xp"
+					xp: 45
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "680FF7ABD044ED96"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:m1014)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Benelli M1014"
+				type: "item"
+			}]
+			x: 3.8d
+			y: 3.6d
+		}
+		{
+			dependencies: ["15396D53339A0ADD"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:uzi" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "10076EE0939BC462"
+			rewards: [
+				{
+					id: "5B976889D6A6A3F6"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "uzi_oxidized" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "2DD72F0871FBBB7B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "66C84687D76D06A8"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:uzi)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "UZI"
+				type: "item"
+			}]
+			x: 5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["15396D53339A0ADD"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:sks_tactical" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "4C0E7284ED0CB279"
+			rewards: [
+				{
+					id: "3139BE30B7EABE69"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "sks_tactical_alpine" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "26A2A0EBB16552F6"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "6EBF7B3C87021330"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:sks_tactical)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "SKS Tactical"
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["15396D53339A0ADD"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:spr15hb" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "51AC9B0AB34A641C"
+			rewards: [
+				{
+					id: "60A1A2FA532CBCAF"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "spr15hb_flipped" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "7D3E925E1C6758CB"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5CBEF7BB9DB4B12C"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:spr15hb)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "SPR-15 HB"
+				type: "item"
+			}]
+			x: 7.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["15396D53339A0ADD"]
+			icon: {
+				components: { "minecraft:custom_data": { BlockId: "lrtactical:smith_table" } }
+				id: "tacz:workbench_b"
+			}
+			id: "12B6B38B1444A957"
+			rewards: [
+				{
+					id: "75D60A160A7A01EF"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 4
+					id: "212A40C3CC76CD50"
+					item: {
+						count: 1
+						id: "modern_industrialization:iron_plate"
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.1d
+			tasks: [{
+				id: "22C362E2C7E28229"
+				item: { components: { "minecraft:custom_data": { BlockId: "lrtactical:smith_table" } }, count: 1, id: "tacz:workbench_b" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["12B6B38B1444A957"]
+			icon: {
+				components: { "minecraft:custom_data": { ThrowableId: "lrtactical:m67" } }
+				id: "lrtactical:throwable"
+			}
+			id: "4106F6568AE5C873"
+			rewards: [
+				{
+					id: "7FA0D3FFCBA81F64"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_aperture" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "48C46F03AA3E80EC"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "577CA5B02821709D"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(lr_throwable/lrtactical:m67)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Граната M67"
+				type: "item"
+			}]
+			x: 5.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["12B6B38B1444A957"]
+			icon: {
+				components: { "minecraft:custom_data": { MeleeWeaponId: "lrtactical:karambit" } }
+				id: "lrtactical:melee"
+			}
+			id: "4260B849FE0A0E8C"
+			rewards: [
+				{
+					id: "18B444FDD09EC96D"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m870_hyperbeast" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "397D9B0297ECF7A7"
+					type: "xp"
+					xp: 45
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "47BC8A3A24500AA6"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(lr_melee/lrtactical:karambit)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Керамбит"
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["12B6B38B1444A957"]
+			id: "4F8F1967E60439F2"
+			rewards: [
+				{
+					id: "45E7A867A0606D75"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "p320_desert" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "13CA3A802ADDFCB7"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					id: "70ABF9DD59091BE8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "diamond"
+			tasks: [{
+				id: "593AA7A476E3672C"
+				item: { count: 1, id: "lrtactical:flash_shield" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["66922F563D5CDF22"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:m16a1" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "783F1CB15CEA0F59"
+			rewards: [
+				{
+					id: "701CBB64D104A430"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m16a1_navy" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "649981B8DA178C25"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m16a1_mirage" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "68B94A5E68C9102E"
+					type: "xp"
+					xp: 45
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "143404A5626DDF06"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:m16a1)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "M16A1"
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["66922F563D5CDF22"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:m4a1" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "7C46843E2856BA4E"
+			rewards: [
+				{
+					id: "4AE9C0CB9CBD0386"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m4a1_alpine" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "24D3248A4CF33B93"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m4a1_asiimov" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "32E124A6A27BD0CF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			size: 1.1d
+			tasks: [{
+				id: "71519956F09EE361"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:m4a1)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "M4A1"
+				type: "item"
+			}]
+			x: 9.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["66922F563D5CDF22"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:hk416d" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "7AA26B4DC93E363D"
+			rewards: [
+				{
+					id: "2FDEA84A4C08313C"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "hk416d_black_steel" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "68F2A434CA67BACF"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "hk416d_pearl" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "4551FD3C773ACEF8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "1776933B29CB5596"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:hk416d)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "HK416D"
+				type: "item"
+			}]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["66922F563D5CDF22"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:aug" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "344B9C248D5EB826"
+			rewards: [
+				{
+					id: "72F64FC6D93B5E15"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "aug_jade" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "16E28FD450BF1868"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "aug_heat_treated" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "195C048D24D889BB"
+					type: "xp"
+					xp: 45
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "67BE815FAE39DA18"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:aug)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Steyr AUG"
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["66922F563D5CDF22"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:fn_fal" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "48C50EB43EED9AB0"
+			rewards: [
+				{
+					id: "1D2127991B9EAE14"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "fn_fal_ivory" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "3C3ED098080CD33E"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "fn_fal_fossil" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "28C843D9CEB2CF99"
+					type: "xp"
+					xp: 45
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5F26B19BDBEE1501"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:fn_fal)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "FN FAL"
+				type: "item"
+			}]
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["66922F563D5CDF22"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:scar_h" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "1D8CB5EAFB71E74C"
+			rewards: [
+				{
+					id: "63548AF4A09E4963"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "scar_h_alpine" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "78DC7BDF0A54E925"
+					type: "xp"
+					xp: 45
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5ED6DFA6F116C5CB"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:scar_h)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "SCAR-H"
+				type: "item"
+			}]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B7F2EF188D73936"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:kar98" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "2DBA9FA6C7A72C79"
+			rewards: [
+				{
+					id: "1137F15A8E95582E"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "kar98_desert_camo" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "1B51A3841CE6CCDB"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "kar98_alpine" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "353992DA7F8676BE"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "468C80EA6AF37784"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:kar98)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "Kar98k"
+				type: "item"
+			}]
+			x: 11.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6B7F2EF188D73936"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:ai_awp" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "7D4448C732788A74"
+			rewards: [
+				{
+					id: "1DB6528EB6DC167C"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "awm_marble" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "2112C09970B4C356"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "awm_gilded" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "5423409C03D18A13"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "652B49CBD7DE6DBB"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:ai_awp)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "AWM / AI AWP"
+				type: "item"
+			}]
+			x: 12.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6B7F2EF188D73936"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "tacz:m249" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "2CF46140DEAE75DD"
+			rewards: [
+				{
+					id: "255F7608C534323D"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m249_fde" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "6F841D26392CA0F6"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m249_casino" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					id: "1D163648B18EF396"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "262FBC5E468B9478"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/tacz:m249)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "M249 SAW"
+				type: "item"
+			}]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["49E1848D048FDDE0"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:aks74u" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "165046D807CFE284"
+			rewards: [
+				{
+					id: "40A91C491972CAD0"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "ak47_desert" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "1E61661FFCC96A9B"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "68E2F652D953E2C3"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "4812FFF6DA89E997"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:aks74u)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "АКС-74У"
+				type: "item"
+			}]
+			x: 14.2d
+			y: -2.0d
+		}
+		{
+			dependencies: ["49E1848D048FDDE0"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:an94" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "1C33D7877E858A82"
+			rewards: [
+				{
+					id: "3E20424DD24A48B8"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "ak47_empire" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "56BE472BE6E06C77"
+					item: {
+						count: 1
+						id: "modern_industrialization:aluminum_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "6465B5CBBD82534D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5E50B9BCFD801F81"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:an94)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "АН-94 «Абакан»"
+				type: "item"
+			}]
+			x: 15.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["49E1848D048FDDE0"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:ash12" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "7CD9518688851792"
+			rewards: [
+				{
+					id: "72B3B93FA4830284"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m4a1_desert" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "262BBDCF68F1982B"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					id: "4E2C529901EF2919"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "54B09105B5B346EE"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:ash12)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "АШ-12"
+				type: "item"
+			}]
+			x: 16.8d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7CD9518688851792"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:xm7" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "12114E3E66D65012"
+			rewards: [
+				{
+					id: "16FF7F418AA01C0E"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "hk416d_flipped" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "69D7673F063D1939"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					id: "3DBDB6378C5E0016"
+					type: "xp"
+					xp: 65
+				}
+			]
+			shape: "diamond"
+			size: 1.1d
+			tasks: [{
+				id: "41CD992C59FDCA7F"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:xm7)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "SIG XM7"
+				type: "item"
+			}]
+			x: 18.1d
+			y: -2.0d
+		}
+		{
+			dependencies: ["49E1848D048FDDE0"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:usp45" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "7B11A9B253910F89"
+			rewards: [
+				{
+					id: "156B79790067BA0C"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "ak47_rusty" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "3160421E8276A9E1"
+					item: {
+						count: 1
+						id: "modern_industrialization:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "5862A8258A423125"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3DD82B00E8D9FB41"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:usp45)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "HK USP-45"
+				type: "item"
+			}]
+			x: 14.2d
+			y: 2.0d
+		}
+		{
+			dependencies: ["49E1848D048FDDE0"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:pp19" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "490D34CC13B6A284"
+			rewards: [
+				{
+					id: "1F983D7EB0261074"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m16a1_boreal" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "69E31D175E3012AB"
+					item: {
+						count: 1
+						id: "modern_industrialization:aluminum_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "40A9494C09941521"
+					type: "xp"
+					xp: 35
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5B38BBF8B274BA68"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:pp19)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "ПП-19 «Витязь»"
+				type: "item"
+			}]
+			x: 15.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["49E1848D048FDDE0"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:svd" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "706AD7FEF4AF113F"
+			rewards: [
+				{
+					id: "382B20109D3AFDB3"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m870_emerald" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "14E84E262D859F90"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					id: "193A17DDFECB00E7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "6B1976AD440C9A4B"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:svd)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "СВД"
+				type: "item"
+			}]
+			x: 16.8d
+			y: 2.0d
+		}
+		{
+			dependencies: ["706AD7FEF4AF113F"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:m200" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "4FC1C3E1016E5EF0"
+			rewards: [
+				{
+					id: "5814CA437545749F"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m870_fuscia" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2DF79D016088CF05"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					id: "27A92A899371756A"
+					type: "xp"
+					xp: 75
+				}
+			]
+			shape: "diamond"
+			size: 1.1d
+			tasks: [{
+				id: "1E69F3D7EB213114"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:m200)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "M200 Intervention"
+				type: "item"
+			}]
+			x: 18.1d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4FC1C3E1016E5EF0"]
+			icon: {
+				components: { "minecraft:custom_data": { GunId: "suffuse:pkp" } }
+				id: "tacz:modern_kinetic_gun"
+			}
+			id: "57FBAF6AB836F349"
+			rewards: [
+				{
+					id: "6834562069271865"
+					item: {
+						components: { "minecraft:custom_data": { SkinToUnlock: "m870_empire" } }
+						count: 1
+						id: "mcpskins:skin_unlock_item"
+					}
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1DA6F5B157098357"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "679B0EE83E8772EA"
+					table_id: 8956000694391758977L
+					type: "random"
+				}
+				{
+					id: "41E7BF00099FC51D"
+					type: "xp"
+					xp: 90
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "7DA6A1C1EDB0920E"
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:custom(tacz_gun/suffuse:pkp)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				title: "ПКП «Печенег»"
+				type: "item"
+			}]
+			x: 18.1d
+			y: 3.6d
+		}
+	]
+}

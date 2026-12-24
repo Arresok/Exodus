@@ -1397,6 +1397,10 @@ file = "config/ftbquests/quests/chapters/apothic.snbt"
 hash = "42911edfc7da606f6536225bb65e009c4996ec5266bd750399c89d34d3b62708"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/arsenal.snbt"
+hash = "ebfdba0794b3d96883be10b29addaad7264309bda79e5e4ae994896a54fc5fbe"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/artifacts.snbt"
 hash = "125a8fa6b439f45a39f3937edcf3fcf20cec1a5b681f9ebf691299c8ded88aa9"
 
@@ -1450,11 +1454,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "ebcf4d15a106ae7dfddc751d76ceed68e23a5c647910f9ec559adbeace168195"
+hash = "b875ebcb018aa09b1da79275a0eb4bdd895a7ee00632d1a02afe0bc656f36419"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "07d8f263216c9de2899b649bb16a8759e03267194cf7e1f2974cf1667f8fa3e0"
+hash = "17fb21840d37801ba8871d2f9277b97641fa492ff4cd54095f72971610d5c142"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
@@ -1539,6 +1543,10 @@ hash = "42251c0f6a9a18872b526748eb0d6243c4d35c0418560aa6d5dc48ab18044c87"
 [[files]]
 file = "config/ftbquests/quests/reward_tables/7b2cf4dbf160e6e2.snbt"
 hash = "77026e7bf61b5b471553d9f52f094c587810ce7017d3c7721cf0c53a4b318e42"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/7c4a1b2e3d5f6081.snbt"
+hash = "a7e1ae092f5b7fccb8efbd056733128c9dab764da0a9860ba446de7a1afa2d09"
 
 [[files]]
 file = "config/ftbranks-pack.snbt"
@@ -13207,6 +13215,10 @@ hash = "612d6f8a3a17082dfb384aa7fac706657a3ed898ce9aaf4196f2f1c2b10f4e4f"
 [[files]]
 file = "kubejs/server_scripts/mods/ae2.js"
 hash = "5f4ba8e67507977a3c19d29bbc1187a4892618ed27923980db1b29dc3d44f436"
+
+[[files]]
+file = "kubejs/server_scripts/mods/arsenal_quests.js"
+hash = "da9aa6441621fc83f9466facc20b7efd3d839b432f4ab3f5f06026d4b2d1c79f"
 
 [[files]]
 file = "kubejs/server_scripts/mods/bankandtankstorage.js"

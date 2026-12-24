@@ -1,0 +1,475 @@
+{
+	id: "7C4A1B2E3D5F6081"
+	loot_size: 1
+	order_index: 21
+	rewards: [
+		{
+			id: "6F50BEE0EF635703"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "ak47_blackout" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "40D8B47386A0D157"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "ak47_desert" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "546399BACB9387CD"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "ak47_empire" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "76D4D38A0BD36613"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "ak47_redline" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "6B6E67733E0A409B"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "ak47_rusty" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "770181BA4C951E22"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "aug_heat_treated" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "68F7335AE27B90ED"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "aug_jade" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "5C51AE4E2AEBBD71"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "awm_gilded" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "572913237B1EE701"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "awm_marble" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "495BF3339786571F"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "b93r_night" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "3C6D585EB16F29C1"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "db_short_woodland" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "6D478FED4225FA80"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "fn_fal_fossil" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "10D727565606EBA4"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "fn_fal_ivory" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "22C656086DFC53F4"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_aperture" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "50DCF40955FC2AB3"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_bubblegum" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "34885EAAD0C3F6A5"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_fde" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "18B69B7E565AE4BB"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_night" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "4C820AD8FC8F9467"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "glock_17_woodland" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "7EA5F5A9803E3EFB"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "hk416d_black_steel" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "5F6020D1ECEF5854"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "hk416d_flipped" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "4E279ED11CC8969C"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "hk416d_pearl" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "185FA50D64402875"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "kar98_alpine" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "71B2BD82F6E0D47E"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "kar98_desert_camo" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "6EB2EDD22D04042D"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m1014_chameleon" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "6E43CE3302056291"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m16a1_boreal" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "54D23292510F476C"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m16a1_mirage" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "14E4AC3AE0C57095"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m16a1_navy" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "623854752B7D95E6"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m1911_classic" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "19A39B4EB3C08899"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m1911_hazmat" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "1FD52B7BA1419249"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m249_casino" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "2B57AAED7D6D3C17"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m249_fde" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "722F9C3819D7B282"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m4a1_alpine" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "13FD72CE120A2AB0"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m4a1_asiimov" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "3D475E6A876B7BB4"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m4a1_desert" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "55AC88FDCAEFC5A3"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m700_ghost" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "52421834A71371BF"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m870_blackout" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "5021436AE5D2A630"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m870_desert" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "3E7C9CE6BB23537D"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m870_emerald" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "61C306F4DC2B13C2"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m870_empire" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "47F2B8A932215E28"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m870_fuscia" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "515DEF6213C521E8"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m870_hyperbeast" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 1.0f
+		}
+		{
+			id: "4119D6ECDEEC5F37"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "m870_thermal" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "7DF30B4AD700D7BB"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "p320_alpine" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "7407441828CBEFA9"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "p320_benjamin" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 2.0f
+		}
+		{
+			id: "50BCF9CBB1C1F964"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "p320_desert" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "7CD669101B5AE39B"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "scar_h_alpine" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "7AA4EE44561EDD1E"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "sks_tactical_alpine" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "63AD5CA936533AD3"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "spas_12_brassworks" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "1EC293754509DFEF"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "spas_12_oxidized" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "529E319F5DD524BC"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "spr15hb_flipped" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 3.0f
+		}
+		{
+			id: "4BBA7874B2D7577C"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "ump45_straight_pipe" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+		{
+			id: "5418B9CAB87A8CFB"
+			item: {
+				components: { "minecraft:custom_data": { SkinToUnlock: "uzi_oxidized" } }
+				count: 1
+				id: "mcpskins:skin_unlock_item"
+			}
+			weight: 4.0f
+		}
+	]
+}

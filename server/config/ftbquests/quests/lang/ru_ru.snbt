@@ -8313,4 +8313,83 @@
 	quest.57F79632C3D35B0C.quest_desc: ["{image:mcwdoors:textures/item/sliding_glass_door.png width:48 height:48 align:center}", "", "Стильные раздвижные двери для оранжерей и вокзалов."]
 	quest.6247268362568915.title: "Заборы и калитки"
 	quest.6247268362568915.quest_desc: ["Десятки стилей оград — от уютного штакетника до колючей проволоки."]
+	reward_table.7C4A1B2E3D5F6081.title: "&dСкин-кейс TaCZ"
+	chapter.4CD3E6F708192A3B.chapter_subtitle: ["TaCZ • Suffuse GunSmoke • LR Tactical • MCPSkins"]
+	chapter.4CD3E6F708192A3B.title: "&eАрсенал и Скины"
+	quest.6535DE85D37B4135.title: "Арсенал и Скины"
+	quest.6535DE85D37B4135.quest_desc: ["Добро пожаловать в оружейную коллекцию! Собирай стволы из &eTaCZ&r, &eSuffuse GunSmoke&r и &eLesRaisins Tactical&r — за каждый квест выдаётся &dжетон скина&r.", "", "&eКак работают скины (MCPSkins):&r", "• Нажми &bПКМ&r по жетону, чтобы навсегда открыть скин на аккаунте.", "• Нажми &bK&r (или &a/mcpskins armory&r), чтобы открыть 3D-Оружейную и примерить любой скин.", "• Выбор скина также есть прямо в меню тюнинга оружия TaCZ.", "• Жетоны можно &aдарить друзьям&r, а &bShift+ПКМ&r по стаку дубликатов повышает редкость!"]
+	quest.45457713FA222A1A.title: "Glock 17"
+	quest.45457713FA222A1A.quest_desc: ["Надёжный стартовый пистолет. Зачёт работает даже с патронами и обвесами.", "", "&dНаграда:&r скины &eSand Dune&r и &eNight Ops&r."]
+	quest.15396D53339A0ADD.title: "UMP-45"
+	quest.15396D53339A0ADD.quest_desc: ["Точный пистолет-пулемёт под .45 ACP — отличный выбор для зачистки пещер и первых орд.", "", "&dНаграда:&r &eUMP45 | Burner&r и &eGlock 17 | Bubblegum&r."]
+	quest.66922F563D5CDF22.title: "AK-47"
+	quest.66922F563D5CDF22.quest_desc: ["Классическая штурмовая винтовка с мощным патроном 7.62×39.", "", "&dНаграда:&r &eAKM | Blackout&r и &eAKM | Redline&r."]
+	quest.6B7F2EF188D73936.title: "M700"
+	quest.6B7F2EF188D73936.quest_desc: ["Точная болтовка для снятия элитных мобов и мини-боссов с дистанции.", "", "&dНаграда:&r &eM700 | Ghost&r."]
+	quest.49E1848D048FDDE0.title: "Suffuse GunSmoke"
+	quest.49E1848D048FDDE0.quest_desc: ["Отдельный верстак оружейника для пака &6Suffuse GunSmoke&r — &a66&r современных стволов, &a49&r обвесов и &a12&r калибров, сбалансированных под пластины &eMI&r.", "", "&dНаграда:&r случайный &dСкин-кейс TaCZ&r!"]
+	quest.313F946889D0EF0D.title: "M1911"
+	quest.313F946889D0EF0D.quest_desc: ["Вечная классика под крупный калибр.", "", "&dНаграда:&r &eClassic&r и эпический &dHazmat&r."]
+	quest.70964153A6CC075F.title: "SIG P320"
+	quest.70964153A6CC075F.quest_desc: ["Современный модульный пистолет с мягкой отдачей.", "", "&dНаграда:&r &eArctic Digicamo&r и редкий &9Benjamin&r."]
+	quest.57DE47362C23B097.title: "Beretta 93R"
+	quest.57DE47362C23B097.quest_desc: ["Скорострельный пистолет с отсечкой по 3 выстрела.", "", "&dНаграда:&r &eB93R | Night&r."]
+	quest.41E1CCB10C6A4826.title: "Обрез DB Short"
+	quest.41E1CCB10C6A4826.quest_desc: ["Короткая двустволка — страшный аргумент в упор.", "", "&dНаграда:&r &eWoodland Camo&r."]
+	quest.79D0D7ABBF5F803B.title: "Remington M870"
+	quest.79D0D7ABBF5F803B.quest_desc: ["Помповый дробовик, отлично держит коридоры и входы на базу.", "", "&dНаграда:&r &eBlackout&r и редкий &9Night Vision&r."]
+	quest.20309AEED7F20104.title: "SPAS-12"
+	quest.20309AEED7F20104.quest_desc: ["Легендарный тактический дробовик.", "", "&dНаграда:&r &eBrassworks&r и &eOxidized&r."]
+	quest.478EF358B114B8A1.title: "Benelli M1014"
+	quest.478EF358B114B8A1.quest_desc: ["Полуавтоматический дробовик с высоким темпом стрельбы против орд.", "", "&dНаграда:&r эпический скин &dM1014 | Chameleon&r!"]
+	quest.10076EE0939BC462.title: "UZI"
+	quest.10076EE0939BC462.quest_desc: ["Компактный ПП с бешеным темпом огня.", "", "&dНаграда:&r &eUzi | Oxidized&r."]
+	quest.4C0E7284ED0CB279.title: "SKS Tactical"
+	quest.4C0E7284ED0CB279.quest_desc: ["Точный полуавтоматический карабин под 7.62.", "", "&dНаграда:&r &eSKS | Arctic Digicamo&r."]
+	quest.51AC9B0AB34A641C.title: "SPR-15 HB"
+	quest.51AC9B0AB34A641C.quest_desc: ["Марксманский карабин для средних и дальних дистанций.", "", "&dНаграда:&r &eSPR-15 | Flipped&r."]
+	quest.12B6B38B1444A957.title: "Тактический верстак (LR)"
+	quest.12B6B38B1444A957.quest_desc: ["Верстак из &eLesRaisins Tactical Equipements&r — гранаты, дым, флешки, ножи и тактический щит (ребаланс под &eMI&r уже применён!)."]
+	quest.4106F6568AE5C873.title: "Граната M67"
+	quest.4106F6568AE5C873.quest_desc: ["Классическая осколочная — выносит плотную волну зомби за один бросок.", "", "&dНаграда:&r эпический скин &dGlock 17 | Aperture&r!"]
+	quest.4260B849FE0A0E8C.title: "Керамбит"
+	quest.4260B849FE0A0E8C.quest_desc: ["Быстрый тактический нож с крутой анимацией осмотра.", "", "&dНаграда:&r эпический скин &dM870 | Hyper Beast&r!"]
+	quest.4F8F1967E60439F2.title: "Щит со вспышкой"
+	quest.4F8F1967E60439F2.quest_desc: ["Сталь + аналоговые схемы: держит удар и ослепляет толпу перед тобой.", "", "&dНаграда:&r &eP320 | Desert&r + случайный &dСкин-кейс TaCZ&r!"]
+	quest.783F1CB15CEA0F59.title: "M16A1"
+	quest.783F1CB15CEA0F59.quest_desc: ["Длинная скорострельная классика с отличной кучностью.", "", "&dНаграда:&r &eNavy Camo&r и эпический &dFade&r!"]
+	quest.7C46843E2856BA4E.title: "M4A1"
+	quest.7C46843E2856BA4E.quest_desc: ["Один из самых универсальных стволов в сборке.", "", "&dНаграда:&r &eArctic Digicamo&r и легендарный &dM4A1 | Asiimov&r!"]
+	quest.7AA26B4DC93E363D.title: "HK416D"
+	quest.7AA26B4DC93E363D.quest_desc: ["Немецкий стандарт спецназа — мягкая отдача и море обвесов.", "", "&dНаграда:&r &eCharred&r и редкий &9Mother of Pearl&r."]
+	quest.344B9C248D5EB826.title: "Steyr AUG"
+	quest.344B9C248D5EB826.quest_desc: ["Булл-пап штурмовая винтовка с отличной эргономикой.", "", "&dНаграда:&r &eJade&r и редкий &9Heat Treated&r."]
+	quest.48C50EB43EED9AB0.title: "FN FAL"
+	quest.48C50EB43EED9AB0.quest_desc: ["Тяжёлая боевая винтовка под 7.62×51 с огромным уроном.", "", "&dНаграда:&r &eRoyal Blue&r и &eFossil&r."]
+	quest.1D8CB5EAFB71E74C.title: "SCAR-H"
+	quest.1D8CB5EAFB71E74C.quest_desc: ["Мощная современная боевая винтовка для тяжёлых целей и боссов.", "", "&dНаграда:&r &eSCAR-H | Arctic Digicamo&r."]
+	quest.2DBA9FA6C7A72C79.title: "Kar98k"
+	quest.2DBA9FA6C7A72C79.quest_desc: ["Точная классическая винтовка.", "", "&dНаграда:&r &eDesert Camo&r и &eArctic Digicamo&r."]
+	quest.7D4448C732788A74.title: "AWM / AI AWP"
+	quest.7D4448C732788A74.quest_desc: ["Королева снайперских винтовок — огромная пробивная мощь.", "", "&dНаграда:&r редкий &9Black Marble&r и эпический &dAWM | Gilded&r!"]
+	quest.2CF46140DEAE75DD.title: "M249 SAW"
+	quest.2CF46140DEAE75DD.quest_desc: ["Ленточный пулемёт на 100 патронов — идеальный аргумент на 10-й день орды.", "", "&dНаграда:&r &eFDE&r и эпический &dCasino Royale&r!"]
+	quest.165046D807CFE284.title: "АКС-74У"
+	quest.165046D807CFE284.quest_desc: ["Компактный автомат из &6Suffuse GunSmoke&r.", "", "&dНаграда:&r &eAKM | Desert Digicamo&r + сталь."]
+	quest.1C33D7877E858A82.title: "АН-94 «Абакан»"
+	quest.1C33D7877E858A82.quest_desc: ["Знаменитая отсечка по 2 пули почти в одну точку.", "", "&dНаграда:&r &eAKM | Empire&r + алюминий."]
+	quest.7CD9518688851792.title: "АШ-12"
+	quest.7CD9518688851792.quest_desc: ["Тяжёлый штурмовой булл-пап под калибр 12.7×55.", "", "&dНаграда:&r &eM4A1 | Desert&r + &dСкин-кейс TaCZ&r!"]
+	quest.12114E3E66D65012.title: "SIG XM7"
+	quest.12114E3E66D65012.quest_desc: ["Винтовка нового поколения из программы NGSW.", "", "&dНаграда:&r &eHK416a5 | FDE&r + &dСкин-кейс TaCZ&r!"]
+	quest.7B11A9B253910F89.title: "HK USP-45"
+	quest.7B11A9B253910F89.quest_desc: ["Классический тактический пистолет из &6Suffuse GunSmoke&r.", "", "&dНаграда:&r &eAKM | Rusty&r + сталь."]
+	quest.490D34CC13B6A284.title: "ПП-19 «Витязь»"
+	quest.490D34CC13B6A284.quest_desc: ["Удобный современный ПП с мягкой отдачей.", "", "&dНаграда:&r &eM16A1 | Boreal&r + алюминий."]
+	quest.706AD7FEF4AF113F.title: "СВД"
+	quest.706AD7FEF4AF113F.quest_desc: ["Культовая марксманская винтовка для дальнего боя.", "", "&dНаграда:&r &eM870 | Emerald&r + &dСкин-кейс TaCZ&r!"]
+	quest.4FC1C3E1016E5EF0.title: "M200 Intervention"
+	quest.4FC1C3E1016E5EF0.quest_desc: ["Дальнобойная снайперская система под .408 CheyTac.", "", "&dНаграда:&r редкий &9M870 | Fuscia&r + &dСкин-кейс TaCZ&r!"]
+	quest.57FBAF6AB836F349.title: "ПКП «Печенег»"
+	quest.57FBAF6AB836F349.quest_desc: ["Король подавляющего огня — останавливает любую волну нежити.", "", "&dНаграда:&r &eM870 | Empire&r + &d2× Скин-кейса TaCZ&r!"]
 }

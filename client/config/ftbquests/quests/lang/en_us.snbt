@@ -8277,4 +8277,83 @@
 	quest.57F79632C3D35B0C.quest_desc: ["{image:mcwdoors:textures/item/sliding_glass_door.png width:48 height:48 align:center}", "", "Sleek sliding glass doors for greenhouses and stations."]
 	quest.6247268362568915.title: "Decorative Fences"
 	quest.6247268362568915.quest_desc: ["Stylish fences ranging from cozy picket to barbed wire."]
+	reward_table.7C4A1B2E3D5F6081.title: "&dTaCZ Skin Case"
+	chapter.4CD3E6F708192A3B.chapter_subtitle: ["TaCZ • Suffuse GunSmoke • LR Tactical • MCPSkins"]
+	chapter.4CD3E6F708192A3B.title: "&eArsenal & Skins"
+	quest.6535DE85D37B4135.title: "Arsenal & Skins"
+	quest.6535DE85D37B4135.quest_desc: ["Collect guns from &eTaCZ&r, &eSuffuse GunSmoke&r, and &eLesRaisins Tactical&r to earn &dskin unlock tokens&r.", "Right-click a token to unlock it forever, press &bK&r to open the 3D Armory, trade extras with friends, or Shift+Right-Click duplicate stacks to fuse them higher!"]
+	quest.45457713FA222A1A.title: "Glock 17"
+	quest.45457713FA222A1A.quest_desc: ["Reliable starter pistol. Works even with ammo and attachments loaded."]
+	quest.15396D53339A0ADD.title: "UMP-45"
+	quest.15396D53339A0ADD.quest_desc: ["Punchy .45 ACP SMG for caves and early hordes."]
+	quest.66922F563D5CDF22.title: "AK-47"
+	quest.66922F563D5CDF22.quest_desc: ["Iconic 7.62x39 assault rifle. Rewards Blackout and Redline skins."]
+	quest.6B7F2EF188D73936.title: "M700"
+	quest.6B7F2EF188D73936.quest_desc: ["Precision bolt-action sniper rifle. Rewards the Ghost skin."]
+	quest.49E1848D048FDDE0.title: "Suffuse GunSmoke"
+	quest.49E1848D048FDDE0.quest_desc: ["Dedicated workbench for the 66-gun Suffuse GunSmoke pack, rebalanced for MI plates. Rewards a random Skin Case!"]
+	quest.313F946889D0EF0D.title: "M1911"
+	quest.313F946889D0EF0D.quest_desc: ["Timeless classic handgun. Rewards Classic and epic Hazmat skins."]
+	quest.70964153A6CC075F.title: "SIG P320"
+	quest.70964153A6CC075F.quest_desc: ["Modern modular pistol. Rewards Arctic Digicamo and Benjamin skins."]
+	quest.57DE47362C23B097.title: "Beretta 93R"
+	quest.57DE47362C23B097.quest_desc: ["Burst-fire machine pistol. Rewards the Night skin."]
+	quest.41E1CCB10C6A4826.title: "DB Short"
+	quest.41E1CCB10C6A4826.quest_desc: ["Devastating sawed-off double barrel. Rewards Woodland Camo."]
+	quest.79D0D7ABBF5F803B.title: "Remington M870"
+	quest.79D0D7ABBF5F803B.quest_desc: ["Workhorse pump-action shotgun. Rewards Blackout and Night Vision skins."]
+	quest.20309AEED7F20104.title: "SPAS-12"
+	quest.20309AEED7F20104.quest_desc: ["Iconic tactical shotgun. Rewards Brassworks and Oxidized skins."]
+	quest.478EF358B114B8A1.title: "Benelli M1014"
+	quest.478EF358B114B8A1.quest_desc: ["Rapid semi-auto shotgun. Rewards the epic Chameleon skin!"]
+	quest.10076EE0939BC462.title: "UZI"
+	quest.10076EE0939BC462.quest_desc: ["Compact high-ROF SMG. Rewards the Oxidized skin."]
+	quest.4C0E7284ED0CB279.title: "SKS Tactical"
+	quest.4C0E7284ED0CB279.quest_desc: ["Accurate semi-auto carbine. Rewards Arctic Digicamo."]
+	quest.51AC9B0AB34A641C.title: "SPR-15 HB"
+	quest.51AC9B0AB34A641C.quest_desc: ["Marksman rifle tuned for medium-to-long range. Rewards the Flipped skin."]
+	quest.12B6B38B1444A957.title: "LR Tactical Workbench"
+	quest.12B6B38B1444A957.quest_desc: ["Workbench for grenades, flashbangs, melee knives, and the flash shield (rebalanced for MI)."]
+	quest.4106F6568AE5C873.title: "M67 Frag Grenade"
+	quest.4106F6568AE5C873.quest_desc: ["Classic frag grenade against dense hordes. Rewards epic Glock 17 | Aperture!"]
+	quest.4260B849FE0A0E8C.title: "Karambit"
+	quest.4260B849FE0A0E8C.quest_desc: ["Swift tactical knife with crisp animations. Rewards epic M870 | Hyper Beast!"]
+	quest.4F8F1967E60439F2.title: "Flash Shield"
+	quest.4F8F1967E60439F2.quest_desc: ["Heavy tactical shield with a blinding flash. Rewards P320 Desert and a random Skin Case!"]
+	quest.783F1CB15CEA0F59.title: "M16A1"
+	quest.783F1CB15CEA0F59.quest_desc: ["Classic long-barrel rifle. Rewards Navy Camo and epic Fade!"]
+	quest.7C46843E2856BA4E.title: "M4A1"
+	quest.7C46843E2856BA4E.quest_desc: ["Ultra-versatile modern carbine. Rewards Arctic Digicamo and epic Asiimov!"]
+	quest.7AA26B4DC93E363D.title: "HK416D"
+	quest.7AA26B4DC93E363D.quest_desc: ["Special forces standard carbine. Rewards Charred and Mother of Pearl skins."]
+	quest.344B9C248D5EB826.title: "Steyr AUG"
+	quest.344B9C248D5EB826.quest_desc: ["Compact bullpup assault rifle. Rewards Jade and Heat Treated skins."]
+	quest.48C50EB43EED9AB0.title: "FN FAL"
+	quest.48C50EB43EED9AB0.quest_desc: ["Hard-hitting 7.62x51 battle rifle. Rewards Royal Blue and Fossil skins."]
+	quest.1D8CB5EAFB71E74C.title: "SCAR-H"
+	quest.1D8CB5EAFB71E74C.quest_desc: ["Heavy modern battle rifle for tough targets. Rewards Arctic Digicamo."]
+	quest.2DBA9FA6C7A72C79.title: "Kar98k"
+	quest.2DBA9FA6C7A72C79.quest_desc: ["Accurate classic bolt-action rifle. Rewards Desert and Arctic camos."]
+	quest.7D4448C732788A74.title: "AWM / AI AWP"
+	quest.7D4448C732788A74.quest_desc: ["High-caliber precision rifle. Rewards Black Marble and epic Gilded!"]
+	quest.2CF46140DEAE75DD.title: "M249 SAW"
+	quest.2CF46140DEAE75DD.quest_desc: ["Belt-fed LMG built for horde nights. Rewards FDE and epic Casino Royale!"]
+	quest.165046D807CFE284.title: "AKS-74U"
+	quest.165046D807CFE284.quest_desc: ["Compact rifle from Suffuse GunSmoke. Rewards AKM Desert Digicamo."]
+	quest.1C33D7877E858A82.title: "AN-94"
+	quest.1C33D7877E858A82.quest_desc: ["Hyper-burst rifle from Suffuse GunSmoke. Rewards AKM Empire."]
+	quest.7CD9518688851792.title: "ASh-12"
+	quest.7CD9518688851792.quest_desc: ["Heavy 12.7x55 bullpup rifle. Rewards M4A1 Desert and a Skin Case!"]
+	quest.12114E3E66D65012.title: "SIG XM7"
+	quest.12114E3E66D65012.quest_desc: ["Next-generation rifle from Suffuse GunSmoke. Rewards HK416 FDE and a Skin Case!"]
+	quest.7B11A9B253910F89.title: "HK USP-45"
+	quest.7B11A9B253910F89.quest_desc: ["Tactical .45 pistol from Suffuse GunSmoke. Rewards AKM Rusty."]
+	quest.490D34CC13B6A284.title: "PP-19 Vityaz"
+	quest.490D34CC13B6A284.quest_desc: ["Smooth modern SMG from Suffuse GunSmoke. Rewards M16A1 Boreal."]
+	quest.706AD7FEF4AF113F.title: "SVD Dragunov"
+	quest.706AD7FEF4AF113F.quest_desc: ["Iconic marksman rifle. Rewards M870 Emerald and a Skin Case!"]
+	quest.4FC1C3E1016E5EF0.title: "M200 Intervention"
+	quest.4FC1C3E1016E5EF0.quest_desc: ["Long-range .408 sniper rifle. Rewards M870 Fuscia and a Skin Case!"]
+	quest.57FBAF6AB836F349.title: "PKP Pecheneg"
+	quest.57FBAF6AB836F349.quest_desc: ["Heavy general-purpose machine gun. Rewards M870 Empire and 2x Skin Cases!"]
 }
