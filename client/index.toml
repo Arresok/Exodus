@@ -1402,7 +1402,7 @@ hash = "42911edfc7da606f6536225bb65e009c4996ec5266bd750399c89d34d3b62708"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/arsenal.snbt"
-hash = "ebfdba0794b3d96883be10b29addaad7264309bda79e5e4ae994896a54fc5fbe"
+hash = "deed7b3f26acc2865a703b4127d89bfc1f9f3646481354d206a55d1b5df19c63"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/artifacts.snbt"
@@ -13869,16 +13869,8 @@ file = "kubejs/startup_scripts/statech/platform_rename.js"
 hash = "77ac83f6bfa7236bdfa4ea55d326b78090323a18068fdd28655e3b2cfe289e3a"
 
 [[files]]
-file = "mcpskins/Collection_One.zip"
-hash = "db0caf2a13c3e1d6f59de2e3db059e4b1edf5424f1b22e69b0aafb8d97296621"
-
-[[files]]
-file = "mcpskins/Pawn_Shop_TACZ_Collection.zip"
-hash = "72cbdbc059a378bb66a0389970150a3c8625a21636c50b4757cc4933c8dc43b6"
-
-[[files]]
-file = "mcpskins/Warehouse_24_Collection.zip"
-hash = "3af3ed38b98026e59d0cdecd4976c7c21db593695e6c72a828d2c7a7be9085f0"
+file = "mcpskins/Exodus_Skins_Pack.zip"
+hash = "8a61bcccfe8c0b4bd67fbfa744cc9ec30a17ee9feffd91575dd987c08f71da10"
 
 [[files]]
 file = "mods/AE2NetworkAnalyzer-1.21-2.1.5-neoforge.jar"
