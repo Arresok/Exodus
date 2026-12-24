@@ -13965,6 +13965,10 @@ file = "mods/DecorativeBlocks-Reborn-neoforge-1.21.1-6.0.2.jar"
 hash = "b45af6e2cc1e1d6e78a4ef4a89d256d067c4f3711ce9153e048a2acd2db59dac"
 
 [[files]]
+file = "mods/Design-n-Decor-1.21.1-2.2b.jar"
+hash = "af0264e8ba44b77744d9a6173b79fcc39758c5b975fbb377d4000e85bfcd2c8f"
+
+[[files]]
 file = "mods/Dungeon And Village Ad Astra 1.21.1  1.1.1.jar"
 hash = "44d7dab81fac0a35a89a3a292a2d3edd42f450c48a9c0c07b4218f46e5c9523c"
 
@@ -14267,6 +14271,10 @@ hash = "6be660e1f6d169553bf44f66d4f78bb9e96a1d66ce108d9608819e3ce6bfba34"
 [[files]]
 file = "mods/bankstorage-1.7.0+1.21.jar"
 hash = "f08a939d331b0eda1b63e3ee38df26ecf38ef52f1d6ad87d46ce66acc2a9cc9d"
+
+[[files]]
+file = "mods/bellsandwhistles-0.4.7-1.21.1.jar"
+hash = "a438cf2ea3a05120e12342484f1e12ca11526fbf4195d259ce1d7df8a9b3ffca"
 
 [[files]]
 file = "mods/better-advanced-tooltips-2101.1.0-build.5.jar"
@@ -14745,8 +14753,24 @@ file = "mods/mcw-doors-1.1.5-mc1.21.1neoforge.jar"
 hash = "87261e309f5e10c9910169d5acbba613cab3a2d2270698b0bd47e657a45b0518"
 
 [[files]]
+file = "mods/mcw-lights-1.1.5-mc1.21.1neoforge.jar"
+hash = "b27cd68a7673874b0f6d765bdef2a022666cc07ca0e5057209a16d1a535da9e4"
+
+[[files]]
 file = "mods/mcw-mcwfences-1.2.1-mc1.21.1neoforge.jar"
 hash = "e4b0e5a5b67decc2285e71f017fb4f60284796fa0838de3edeaf6b7cb0395735"
+
+[[files]]
+file = "mods/mcw-mcwpaths-1.1.1-mc1.21.1neoforge.jar"
+hash = "f04b51518f75c8a7d5fe1be5589dbcb8a7b0d4f67373ca903578804d971b1286"
+
+[[files]]
+file = "mods/mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar"
+hash = "8970c40ec622edd34c9b055226b403af08ab441c77303a6dc625ae18005f8184"
+
+[[files]]
+file = "mods/mcw-roofs-2.3.2-mc1.21.1neoforge.jar"
+hash = "25c79def993a24b05b0f8494ee9417717d469bc000d5ed7c219b47dcc3b3e9c8"
 
 [[files]]
 file = "mods/megacells-4.11.0.jar"
