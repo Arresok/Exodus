@@ -20290,6 +20290,10 @@ file = "tacz/.export-state.json"
 hash = "430e29883090c37fa97baade076dedf0fbeb93f817c85aeb2fc68ca2f636bcc1"
 
 [[files]]
+file = "tacz/Suffuse-GunSmoke-Pack1.0.8-hotfix-1.21.1.zip"
+hash = "c0a9a8cf6d732ab5a6a2d4d98c696a926f86e64f981f073980edf9e40684287a"
+
+[[files]]
 file = "tacz/tacz_default_gun/README.txt"
 hash = "b85b11716835bacb38078d08f6ed42248f17a57aa43e59921e09b212404a1794"
 
