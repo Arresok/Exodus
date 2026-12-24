@@ -8219,4 +8219,62 @@
 	quest.644D4029512B7E62.quest_desc: ["{image:cataclysm:textures/item/void_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Ruined Citadel in the End). Watch the void rune attacks."]
 	quest.400C2E5DE0B7EA1A.title: "Ancient Remnant"
 	quest.400C2E5DE0B7EA1A.quest_desc: ["{image:cataclysm:textures/item/desert_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Cursed Pyramid in the desert)."]
+	chapter.75FBDC2B99F75D01.chapter_subtitle: ["Copycats+ • FramedBlocks • Chisel • Macaw's • Supplementaries"]
+	chapter.75FBDC2B99F75D01.title: "&bBuilding & Decor"
+	quest.29E61DC4C3587ED7.title: "Chisel"
+	quest.29E61DC4C3587ED7.quest_desc: ["{image:chisel:textures/item/chisel.png width:48 height:48 align:center}", "", "Turns ordinary stone, planks, bricks, concrete, and glass into dozens of stylish variants."]
+	quest.79730C14F8D086AA.title: "Copycats+"
+	quest.79730C14F8D086AA.quest_desc: ["Right-click any block onto a Copycat piece to cloak it in that texture."]
+	quest.688EA9F1F8338999.title: "FramedBlocks"
+	quest.688EA9F1F8338999.quest_desc: ["Hundreds of slopes, prisms, corners, and doors that accept any block texture."]
+	quest.49F7DA2D4D182797.title: "Architect's Palette"
+	quest.49F7DA2D4D182797.quest_desc: ["{image:architects_palette:textures/item/algal_brick.png width:48 height:48 align:center}", "", "Adds rich architectural sets like algal bricks, abyssaline, plating, and lamps."]
+	quest.556A939F80944F36.title: "Decorative Blocks"
+	quest.556A939F80944F36.quest_desc: ["{image:decorative_blocks:textures/item/brazier.png width:48 height:48 align:center}", "", "Braziers, chandeliers, bar panels, heavy chains, and wooden supports."]
+	quest.6F7864CD64787E76.title: "Supplementaries"
+	quest.6F7864CD64787E76.quest_desc: ["Sacks, jars, ropes, globes, blackboards, sign posts, and cages."]
+	quest.71D0794C5FAA8348.title: "Macaw's Bridges, Doors & Fences"
+	quest.71D0794C5FAA8348.quest_desc: ["Bridges, modern & barn doors, decorative fences, and gates."]
+	quest.4058F4773F826C22.title: "Construction Stick"
+	quest.4058F4773F826C22.quest_desc: ["{image:constructionstick:textures/item/iron_stick.png width:48 height:48 align:center}", "", "Places entire walls or floors in a single right-click."]
+	quest.223F53260059FCBA.title: "Diamond Stick"
+	quest.223F53260059FCBA.quest_desc: ["{image:constructionstick:textures/item/diamond_stick.png width:48 height:48 align:center}", "", "Bigger placement area and supports upgrade templates."]
+	quest.2AB5D41B4B77CBDF.title: "Effortless Building"
+	quest.2AB5D41B4B77CBDF.quest_desc: ["Mirror/line/circle building modes plus the randomizer bag for textured walls."]
+	quest.4470C6DAEE3F2B62.title: "Visual Workbench & Carry On"
+	quest.4470C6DAEE3F2B62.quest_desc: ["Items stay on crafting tables, and Shift+Right-Click with an empty hand carries chests."]
+	quest.613F7898975DDDB9.title: "Copycat Slabs"
+	quest.613F7898975DDDB9.quest_desc: ["Slabs in any block texture."]
+	quest.1D99321092589D5B.title: "Vertical Stairs"
+	quest.1D99321092589D5B.quest_desc: ["Great for pillars, arches, and detailed corners."]
+	quest.6ACA1EC74D824077.title: "Copycat Byte"
+	quest.6ACA1EC74D824077.quest_desc: ["1/8-block voxel pieces for fine detailing."]
+	quest.2FD39D2992870C0B.title: "Framed Slope"
+	quest.2FD39D2992870C0B.quest_desc: ["Smooth diagonal slopes for roofs and hangars."]
+	quest.7AE4401F043571B7.title: "Framed Hammer"
+	quest.7AE4401F043571B7.quest_desc: ["{image:framedblocks:textures/item/framed_hammer.png width:48 height:48 align:center}", "", "Removes the applied texture from a framed block without breaking it."]
+	quest.382BC7784F68448D.title: "Framed Blueprint"
+	quest.382BC7784F68448D.quest_desc: ["{image:framedblocks:textures/item/framed_blueprint.png width:48 height:48 align:center}", "", "Copies configured framed blocks including textures and rotation."]
+	quest.48152F5FDE3B0721.title: "Abyssaline Bricks"
+	quest.48152F5FDE3B0721.quest_desc: ["Dark sleek bricks ideal for underground factories."]
+	quest.4083C1172085C1E6.title: "Abyssaline Lamp"
+	quest.4083C1172085C1E6.quest_desc: ["Clean modern lamp for hallways and labs."]
+	quest.299AD23A3972CEA3.title: "Chandelier"
+	quest.299AD23A3972CEA3.quest_desc: ["Grand hanging chandelier for halls and taverns."]
+	quest.433CDD2FB24D7282.title: "Bar Panel"
+	quest.433CDD2FB24D7282.quest_desc: ["Clean iron bar panels for railings and industrial decor."]
+	quest.4032F218709004FB.title: "Rope"
+	quest.4032F218709004FB.quest_desc: ["{image:supplementaries:textures/item/rope.png width:48 height:48 align:center}", "", "Climbable ropes for shafts, cranes, and wells."]
+	quest.48E167A6BD19918D.title: "Jar"
+	quest.48E167A6BD19918D.quest_desc: ["Stores fluids, cookies, and even captured small mobs."]
+	quest.3D0F5EA7160DBBA4.title: "Globe"
+	quest.3D0F5EA7160DBBA4.quest_desc: ["{image:supplementaries:textures/item/globe.png width:48 height:48 align:center}", "", "Spinning globe generated from your actual world seed."]
+	quest.51FAFD3D04A18FE0.title: "Blackboard"
+	quest.51FAFD3D04A18FE0.quest_desc: ["{image:supplementaries:textures/block/blackboard.png width:48 height:48 align:center}", "", "Draw pixel art or factory notes directly on your wall."]
+	quest.3A23D00E678600E6.title: "Barn Doors"
+	quest.3A23D00E678600E6.quest_desc: ["{image:mcwdoors:textures/item/oak_barn_door.png width:48 height:48 align:center}", "", "Rustic barn doors for workshops and barns."]
+	quest.57F79632C3D35B0C.title: "Sliding Glass Door"
+	quest.57F79632C3D35B0C.quest_desc: ["{image:mcwdoors:textures/item/sliding_glass_door.png width:48 height:48 align:center}", "", "Sleek sliding glass doors for greenhouses and stations."]
+	quest.6247268362568915.title: "Decorative Fences"
+	quest.6247268362568915.quest_desc: ["Stylish fences ranging from cozy picket to barbed wire."]
 }

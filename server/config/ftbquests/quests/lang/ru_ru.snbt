@@ -8255,4 +8255,62 @@
 	quest.644D4029512B7E62.quest_desc: ["{image:cataclysm:textures/item/void_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Разрушенная цитадель в Энде). Очень мобильный бой с пустотными рунами."]
 	quest.400C2E5DE0B7EA1A.title: "Древний Остаток"
 	quest.400C2E5DE0B7EA1A.quest_desc: ["{image:cataclysm:textures/item/desert_eye.png width:48 height:48 align:center}", "", "&4Cataclysm&r (Проклятая пирамида в пустыне). Босс призывается ожерельем в гробнице."]
+	chapter.75FBDC2B99F75D01.chapter_subtitle: ["Copycats+ • FramedBlocks • Chisel • Macaw's • Supplementaries"]
+	chapter.75FBDC2B99F75D01.title: "&bСтроительство и Декор"
+	quest.29E61DC4C3587ED7.title: "Стамеска (Chisel)"
+	quest.29E61DC4C3587ED7.quest_desc: ["{image:chisel:textures/item/chisel.png width:48 height:48 align:center}", "", "&aСтамеска&r превращает обычные доски, камень, кирпичи, бетон и стекло в десятки стильных текстур — без новых руд и станков."]
+	quest.79730C14F8D086AA.title: "Copycats+ (маскировка)"
+	quest.79730C14F8D086AA.quest_desc: ["Кликни ПКМ любым блоком по &aCopycat-блоку&r, и он примет его текстуру! Можно красить стены, трубы и проходы в любой материал."]
+	quest.688EA9F1F8338999.title: "FramedBlocks (каркасы)"
+	quest.688EA9F1F8338999.quest_desc: ["Работает как &aCopycats+&r, но с огромным набором наклонных крыш, призм, углов и дверей под любую текстуру."]
+	quest.49F7DA2D4D182797.title: "Палитра архитектора"
+	quest.49F7DA2D4D182797.quest_desc: ["{image:architects_palette:textures/item/algal_brick.png width:48 height:48 align:center}", "", "&aArchitect's Palette&r добавляет атмосферные стройблоки: водорослевый кирпич, абиссалин, трубы, клетки и светящиеся панели."]
+	quest.556A939F80944F36.title: "Декоративные блоки"
+	quest.556A939F80944F36.quest_desc: ["{image:decorative_blocks:textures/item/brazier.png width:48 height:48 align:center}", "", "&aDecorative Blocks&r: жаровни, люстры, решётки, массивные цепи и деревянные опоры для средневековой или индустриальной базы."]
+	quest.6F7864CD64787E76.title: "Supplementaries (мелочи)"
+	quest.6F7864CD64787E76.quest_desc: ["Живой интерьер и утилиты: мешки, банки, верёвки, глобусы, доски для рисования, указатели и клетки."]
+	quest.71D0794C5FAA8348.title: "Мосты, двери и заборы Macaw"
+	quest.71D0794C5FAA8348.quest_desc: ["Серия &eMacaw's&r закрывает всё для экстерьера: мосты через реки, современные и японские двери, красивые заборы и ворота."]
+	quest.4058F4773F826C22.title: "Строительная палка"
+	quest.4058F4773F826C22.quest_desc: ["{image:constructionstick:textures/item/iron_stick.png width:48 height:48 align:center}", "", "&aConstruction Stick&r ставит сразу целую стену или пол одним кликом ПКМ — экономит часы ручной стройки."]
+	quest.223F53260059FCBA.title: "Алмазная палка"
+	quest.223F53260059FCBA.quest_desc: ["{image:constructionstick:textures/item/diamond_stick.png width:48 height:48 align:center}", "", "Увеличенный лимит блоков и прочность — можно даже ставить &aшаблоны&r (ангельский, разрушение)."]
+	quest.2AB5D41B4B77CBDF.title: "Effortless Building"
+	quest.2AB5D41B4B77CBDF.quest_desc: ["Строй стенами, кругами, зеркалом и линиями! А &aРандомайзер&r мешает несколько блоков для живой фактуры стен."]
+	quest.4470C6DAEE3F2B62.title: "Visual Workbench и Carry On"
+	quest.4470C6DAEE3F2B62.quest_desc: ["• Предметы теперь &aостаются лежать&r прямо на верстаке.&r", "• Зажми &bShift + ПКМ&r пустой рукой по сундуку, чтобы перенести его в руках (&eCarry On&r)."]
+	quest.613F7898975DDDB9.title: "Copycat-плиты"
+	quest.613F7898975DDDB9.quest_desc: ["Полублоки любой текстуры (даже с разной текстурой снизу и сверху!)."]
+	quest.1D99321092589D5B.title: "Вертикальные ступени"
+	quest.1D99321092589D5B.quest_desc: ["Идеально для закругления колонн, арок и фасадных углов."]
+	quest.6ACA1EC74D824077.title: "Микро-кубики (Byte)"
+	quest.6ACA1EC74D824077.quest_desc: ["Маленькие &a1/8 блока&r для тончайшей детализации интерьеров и механизмов."]
+	quest.2FD39D2992870C0B.title: "Наклонные крыши"
+	quest.2FD39D2992870C0B.quest_desc: ["Плавные скаты для крыш, мостов и промышленных ангаров."]
+	quest.7AE4401F043571B7.title: "Молоток каркасов"
+	quest.7AE4401F043571B7.quest_desc: ["{image:framedblocks:textures/item/framed_hammer.png width:48 height:48 align:center}", "", "Снимает наложенную текстуру с блока, не ломая саму форму."]
+	quest.382BC7784F68448D.title: "Чертёж каркасов"
+	quest.382BC7784F68448D.quest_desc: ["{image:framedblocks:textures/item/framed_blueprint.png width:48 height:48 align:center}", "", "Копирует готовый настроенный блок вместе со всеми текстурами и поворотом."]
+	quest.48152F5FDE3B0721.title: "Абиссалин"
+	quest.48152F5FDE3B0721.quest_desc: ["Тёмный стильный камень — отлично смотрится в техно-цехах и подземных базах."]
+	quest.4083C1172085C1E6.title: "Абиссалиновая лампа"
+	quest.4083C1172085C1E6.quest_desc: ["Аккуратный встроенный свет для коридоров и лабораторий."]
+	quest.299AD23A3972CEA3.title: "Люстра"
+	quest.299AD23A3972CEA3.quest_desc: ["Шикарная подвесная люстра для залов, таверны или главного холла."]
+	quest.433CDD2FB24D7282.title: "Решётки и опоры"
+	quest.433CDD2FB24D7282.quest_desc: ["Тонкие металлические решётки для ограждений, балконов и вентиляции."]
+	quest.4032F218709004FB.title: "Верёвки"
+	quest.4032F218709004FB.quest_desc: ["{image:supplementaries:textures/item/rope.png width:48 height:48 align:center}", "", "Работают как лестница, красиво висят над колодцами и цехами."]
+	quest.48E167A6BD19918D.title: "Банки"
+	quest.48E167A6BD19918D.quest_desc: ["Хранят жидкости, печеньки и даже пойманных светлячков/пчёл!"]
+	quest.3D0F5EA7160DBBA4.title: "Глобус"
+	quest.3D0F5EA7160DBBA4.quest_desc: ["{image:supplementaries:textures/item/globe.png width:48 height:48 align:center}", "", "Крутящийся глобус, который буквально показывает силуэт вашего мира!"]
+	quest.51FAFD3D04A18FE0.title: "Доска для рисования"
+	quest.51FAFD3D04A18FE0.quest_desc: ["{image:supplementaries:textures/block/blackboard.png width:48 height:48 align:center}", "", "Пиши схемы, пометки или рисуй пиксель-арт прямо на стене базы."]
+	quest.3A23D00E678600E6.title: "Амбарные двери"
+	quest.3A23D00E678600E6.quest_desc: ["{image:mcwdoors:textures/item/oak_barn_door.png width:48 height:48 align:center}", "", "Красивые двери для складов, мастерских и домов."]
+	quest.57F79632C3D35B0C.title: "Раздвижное стекло"
+	quest.57F79632C3D35B0C.quest_desc: ["{image:mcwdoors:textures/item/sliding_glass_door.png width:48 height:48 align:center}", "", "Стильные раздвижные двери для оранжерей и вокзалов."]
+	quest.6247268362568915.title: "Заборы и калитки"
+	quest.6247268362568915.quest_desc: ["Десятки стилей оград — от уютного штакетника до колючей проволоки."]
 }
