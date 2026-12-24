@@ -14613,6 +14613,10 @@ file = "mods/guideme-21.1.19.jar"
 hash = "2ce254edb931c3c3cf81d69abaf8f4ce5b871bf85e64984f366bf044173bd66a"
 
 [[files]]
+file = "mods/handcrafted-neoforge-1.21.1-4.0.3.jar"
+hash = "6f2a776fb28ed07d370899814e5e711fbeebe31396097d78a3b550439b364948"
+
+[[files]]
 file = "mods/iden_decor-beta-3.0.3.jar"
 hash = "6465d947c1102e939fd8bdd737056d16d5ef30c10554ba36c4717501e4f6718c"
 
