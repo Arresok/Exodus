@@ -985,6 +985,10 @@ file = "config/emi_ores-client.json"
 hash = "2a142816c58a75278aaf6fa283dc5e3b8e7fbaf8887d04fe29b200414d1aaa42"
 
 [[files]]
+file = "config/enchantinginfuser-server.toml"
+hash = "44c2dffc359f17b1a1a5a5109b6a2e6adf9d270f3158215d6224e7b7067c0e7e"
+
+[[files]]
 file = "config/enhancedai/server.toml"
 hash = "6dc77b2390aef2093df0811986cdd52eb99d1a25ab7ba245f36da807fb6526b7"
 
