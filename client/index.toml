@@ -2173,6 +2173,10 @@ file = "config/tacz-server.toml"
 hash = "75687a8525a1f77336861901c6f2d1814ab045c6d2d816e404d9bf8e9e766905"
 
 [[files]]
+file = "config/tacz_enchantments_overhaul.json5"
+hash = "a19b1302c33c8c11372093e1c7bb544a9bf5c98173751a7e640910f8e0fa3eaf"
+
+[[files]]
 file = "config/thaumaturge-client.toml"
 hash = "c195ffe1dd1e69651c7e383c005453856e67917c2edbc3e5f5cf8f19019f0d3f"
 

@@ -1,0 +1,27 @@
+{
+	// Show the enchantment glint on TaCZ guns. Jacaranda item styles control the glint color and visibility when active.
+	show_gun_enchantment_glint: false,
+	// A list of the enchantments that all guns can accept. This is checked before the blacklist
+	enchantments_list: [
+		"minecraft:looting",
+		"tacz_eo:bullseye",
+		"tacz_eo:deep_impact",
+		"tacz_eo:firepower",
+		"tacz_eo:precision",
+		"tacz_eo:punch_through",
+		"tacz_eo:capacity",
+		"tacz_eo:bullet_retention"
+	],
+	// A map of enchantment ids to a list of gun ids that the enchantment cannot be applied to.
+	// Empty by default, meaning all enchantments can be applied to all guns.
+	enchantments_blacklist: {
+		"minecraft:looting": [],
+		"tacz_eo:bullseye": [],
+		"tacz_eo:deep_impact": [],
+		"tacz_eo:firepower": [],
+		"tacz_eo:precision": [],
+		"tacz_eo:punch_through": [],
+		"tacz_eo:capacity": [],
+		"tacz_eo:bullet_retention": []
+	}
+}
