@@ -414,7 +414,7 @@ hash = "bafeaeef7b9d8fb1d96fd0d3300ea7d2019d4e185c9851ab8151f4e6801f9fea"
 
 [[files]]
 file = "config/apotheosis/enchantments.cfg"
-hash = "f9f974ef9d96ad797b9dd9a151e236c7105678cb74d9c3afa1cf6d91137728a1"
+hash = "61ac4ec0d0deb6f62daf592bf62df413ddf9426bf5a08656d93c7470ce7d6649"
 
 [[files]]
 file = "config/appleskin-client.toml"
