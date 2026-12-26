@@ -5213,6 +5213,10 @@ file = "kubejs/assets/kubejs/textures/particle/warp_ring_7.png"
 hash = "e27f051cbd12ad5a456825a46c6fa572686301a5c959ad9cc318c14126cbdf9f"
 
 [[files]]
+file = "kubejs/assets/lrtactical/lang/ru_ru.json"
+hash = "a9586738eeb7cce779b12807eed8e97b01044359835c1acf273c78ffe559fa01"
+
+[[files]]
 file = "kubejs/assets/megacells/ae2guide/index.md"
 hash = "af65241021319b2d9eb4d20de6ebf055799e0d720231af7ca665af3756cc5fee"
 
@@ -9771,6 +9775,10 @@ hash = "e54fb593feb7e308ffb190ff18512a371c3ddf9a061366e89d983a7a4cbd802f"
 [[files]]
 file = "kubejs/assets/supplementaries/albums/supplemetaries_ost.json"
 hash = "4c9728671648bdb45397f55c4e979134e421b1d63b83654adac70e0e02276ca0"
+
+[[files]]
+file = "kubejs/assets/tacz_eo/lang/ru_ru.json"
+hash = "5e4903c9c9425236f58f8bb709a8703079cb656381467000e6ddb664e1b5db32"
 
 [[files]]
 file = "kubejs/assets/tankstorage/textures/item/tank_1.png"
