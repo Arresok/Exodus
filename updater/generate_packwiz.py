@@ -43,6 +43,7 @@ skip_files = {
     'index.toml',
     MUSIC_REL_PATH,
     'tacz/.export-state.json',
+    'config/almostunified/debug.json',
 }
 skip_prefixes = (
     'saves/',
