@@ -735,5 +735,70 @@
 			x: 5.0d
 			y: -6.0d
 		}
+		{
+			icon: {
+				id: "gag:time_sand_pouch"
+			}
+			id: "5A4E7C119B2D3041"
+			rewards: [
+				{
+					id: "5A4E7C119B2D3047"
+					item: {
+						components: {
+							"gag:grains_of_time": 1200
+						}
+						count: 1
+						id: "gag:time_sand_pouch"
+					}
+					type: "item"
+				}
+				{
+					id: "5A4E7C119B2D3048"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					consume_items: true
+					count: 2L
+					id: "5A4E7C119B2D3042"
+					item: { count: 1, id: "minecraft:clock" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 64L
+					id: "5A4E7C119B2D3043"
+					item: { count: 1, id: "minecraft:sand" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 16L
+					id: "5A4E7C119B2D3044"
+					item: { count: 1, id: "minecraft:amethyst_shard" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 8L
+					id: "5A4E7C119B2D3045"
+					item: { count: 1, id: "minecraft:leather" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 2L
+					id: "5A4E7C119B2D3046"
+					item: { count: 1, id: "minecraft:diamond" }
+					type: "item"
+				}
+			]
+			x: 3.5d
+			y: 3.0d
+		}
 	]
 }

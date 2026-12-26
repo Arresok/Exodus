@@ -59,7 +59,7 @@
 	#Multiplier on how fast taps should fill up cauldrons with resin. Set to 0.0 to disable.
 	# Default: 1.0
 	# Range: 0.0 ~ 10.0
-	fillingSpeedMultiplier = 1.0
+	fillingSpeedMultiplier = 10.0
 
 [monster_anchor]
 	#The time between each resurrection from a monster anchor.

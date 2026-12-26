@@ -8460,4 +8460,7 @@
 	quest.75B042DF6FF10F6F.quest_desc: ["Key ingredient for crafting Narcan antidotes for your whole team."]
 	quest.260D52685D5E0794.title: "Styrofoam Cup"
 	quest.260D52685D5E0794.quest_desc: ["{image:addictives:textures/item/cup.png width:48 height:48 align:center}", "", "Used for drink mixing recipes — check JEI for combinations."]
+	quest.5A4E7C119B2D3041.title: "Master of Time"
+	quest.5A4E7C119B2D3041.quest_subtitle: "Why wait when you can accelerate?"
+	quest.5A4E7C119B2D3041.quest_desc: ["{image:gag:textures/item/time_sand_pouch.png width:48 height:48 align:center}", "", "The &aTemporal Pouch&r recipe is gated behind the &dSpectrum&r altar in this pack, but you can exchange symbolic time ingredients for one here.", "", "While in your inventory, the pouch passively stores &eGrains of Time&r. &bRight-click&r any ticking block (resin tap, furnace, MI machine, spawner) to speed it up &6×2 → ×4 → ×8 → ×16 → ×32&r!"]
 }

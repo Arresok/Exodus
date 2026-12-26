@@ -1442,7 +1442,7 @@ hash = "53c8e22dce757b4e137164ff7439cd06e78582e9d5f1fc0d9181454c3d1c9707"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/utilities.snbt"
-hash = "ec9d6f7b11197e8ac8cb3d10ff20b6e69766ada510cfc10cdc18de1c2b333701"
+hash = "6e71125ebc311c7b300be4a6d90cfe6c7b323edf2e426f2e60ff561a8956ad8c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/welcome.snbt"
@@ -1458,11 +1458,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "3ddf08cc62ed3adb7e27ffe033d68a1e6ace5038c15ec0f8d1e6975d86fcbb5e"
+hash = "8b83df99d09e6f1385bf6879aaddb4ce5382d613fabdb086cde2d1da4d8251b3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "981c018cc2d163ec0a4d7a3162e2b7fa3867e5edbb36006327fc13a518bb9fa8"
+hash = "93616269eec10a2f0a14bda84e7935446fd27b63f23d7587ecaf43bb4008570c"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
@@ -1922,7 +1922,7 @@ hash = "cfb0e78ca8cde99032f5f87c37a6d5c2cd186f64aaec6f45c05d3a03cfb8cc14"
 
 [[files]]
 file = "config/nomansland-common.toml"
-hash = "baa0462cb2dcdc7b801f8ec1d27b34687f29f60dbe0cef421fc79cfc3ffa54e7"
+hash = "f68d15965732005b9ef80a2b30aa6a543c0373362875afd3b02a8a10ee04a00a"
 
 [[files]]
 file = "config/nomansland-startup.toml"
