@@ -42,12 +42,14 @@ skip_files = {
     'pack.toml',
     'index.toml',
     MUSIC_REL_PATH,
+    'tacz/.export-state.json',
 }
 skip_prefixes = (
     'saves/',
     'logs/',
     'crash-reports/',
     'screenshots/',
+    'tacz/tacz_default_gun/',
 )
 
 entries = []
@@ -57,7 +59,7 @@ for root, _, files in os.walk(CLIENT):
         rel = os.path.relpath(fp, CLIENT).replace('\\', '/')
         if rel in skip_files or rel.startswith(skip_prefixes):
             continue
-        if fn in ('options.txt', 'servers.dat', '.exodus-version', '.exodus-keep.txt', 'packwiz.json'):
+        if fn in ('options.txt', 'servers.dat', '.exodus-version', '.exodus-keep.txt', 'packwiz.json') or fn.endswith('.bak'):
             continue
         h = sha256_file(fp)
         is_meta = rel.endswith('.pw.toml')
