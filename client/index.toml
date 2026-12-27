@@ -410,7 +410,7 @@ hash = "bafeaeef7b9d8fb1d96fd0d3300ea7d2019d4e185c9851ab8151f4e6801f9fea"
 
 [[files]]
 file = "config/apotheosis/enchantments.cfg"
-hash = "61ac4ec0d0deb6f62daf592bf62df413ddf9426bf5a08656d93c7470ce7d6649"
+hash = "6f77ed48e0a6ee63964da87d6ff283cb55fcea83275a4b813c684ecd8f7233e1"
 
 [[files]]
 file = "config/appleskin-client.toml"
@@ -2467,6 +2467,14 @@ hash = "cab4b05f1d7459e715e107d59bc729edf13525309f50b6535399e565eea9c116"
 [[files]]
 file = "kubejs/assets/capejs/textures/capes/supporter.png"
 hash = "8780bf05ef55ad9fa2c24b446301d04890a3c6754f71b4395f5a752c85b4459e"
+
+[[files]]
+file = "kubejs/assets/exodus/lang/en_us.json"
+hash = "2e7155a656feee0d5e01700cac287e6d862004cfa633c943ad440e1dfbbeeb97"
+
+[[files]]
+file = "kubejs/assets/exodus/lang/ru_ru.json"
+hash = "e89fd972f4e109f9cd7153fed07120197094b97bc4e0c54234b150042d2390a1"
 
 [[files]]
 file = "kubejs/assets/extended_industrialization/textures/block/casings/large_steel_crate.png"
@@ -10165,6 +10173,10 @@ file = "kubejs/data/curios/tags/item/necklace.json"
 hash = "585243f5007e0bc174b12beb0f1aafa787c1f4bb015d953c55df1a19b2145316"
 
 [[files]]
+file = "kubejs/data/exodus/enchantment/rybnadzor.json"
+hash = "0bf21c4ee4fbe98ad1d3dee20fb717c2aa0e691d4b124b95e414ab5ff345834e"
+
+[[files]]
 file = "kubejs/data/extended_industrialization/advancement/steam_chainsaw.json"
 hash = "146a7f797fa44af68cbbe2e14f31576d3437238b88d9d9ab223770bd83db1ac7"
 
@@ -10391,6 +10403,10 @@ hash = "9593fb11c21ec8d14569e471274cd6d0cecd6dca867618a20896017202e50799"
 [[files]]
 file = "kubejs/data/minecraft/tags/block/needs_stone_tool.json"
 hash = "277c781cfd4307bf248806b7d9b5f362ee9c60b3716dac932607782f66f7129f"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/enchantment/in_enchanting_table.json"
+hash = "d3eddfd51537daee8319d86887f4d752a684771babfdfe9b1b69a3e57769128f"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/disabled_configured_feature/ore_coal.json"
@@ -13583,6 +13599,10 @@ hash = "e68393c11917b0bb6671fd5ce5defc9016f691a596797ded1102793e1e68eb0b"
 [[files]]
 file = "kubejs/server_scripts/mods/pipe_connector.js"
 hash = "4e17f9d8c471d2cd860a5230cd744c54b006436bc532c5f8c0cfb8a5ef5c7b9c"
+
+[[files]]
+file = "kubejs/server_scripts/mods/rybnadzor_enchant.js"
+hash = "99b3cde31dda2aee4614058df60911c9213f40e6d77230480fe7f04dff7e048b"
 
 [[files]]
 file = "kubejs/server_scripts/mods/scannable.js"
