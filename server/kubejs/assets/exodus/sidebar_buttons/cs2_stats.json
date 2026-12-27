@@ -1,0 +1,15 @@
+{
+  "icon": "kubejs:textures/item/cs2_case.png",
+  "sort_index": 580,
+  "click": [
+    "command:/cs2"
+  ],
+  "required_mods": [
+    "kubejs"
+  ],
+  "tooltip": [
+    {
+      "translate": "sidebar_button.exodus.cs2_stats.tooltip"
+    }
+  ]
+}

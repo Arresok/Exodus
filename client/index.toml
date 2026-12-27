@@ -2474,11 +2474,15 @@ hash = "8780bf05ef55ad9fa2c24b446301d04890a3c6754f71b4395f5a752c85b4459e"
 
 [[files]]
 file = "kubejs/assets/exodus/lang/en_us.json"
-hash = "c41ea2279a8cc6af198bf651c15e1275130546b96088a29ded1cc2bc1e1662e3"
+hash = "a395d8107f17c9e3031482cd75390028eb23b81ece7e82e25636e2298067078e"
 
 [[files]]
 file = "kubejs/assets/exodus/lang/ru_ru.json"
-hash = "b7f923d3b0ba0fc1f3b85e44b4f2047fafe16260b722f3baa6e123a1a7472d7c"
+hash = "f8f86ddc35764f99e730ea5c829f0eca8ffa722d0200518573437f156cad0190"
+
+[[files]]
+file = "kubejs/assets/exodus/sidebar_buttons/cs2_stats.json"
+hash = "6775299b0bf99377db0c08ac56534cff10b5a85ef8ae6c43ee67ca5b52a644cd"
 
 [[files]]
 file = "kubejs/assets/extended_industrialization/textures/block/casings/large_steel_crate.png"
@@ -13370,7 +13374,7 @@ hash = "940b42c0d40b9687a193f0becd845927f652cf78b18c63daababbe8fc8181988"
 
 [[files]]
 file = "kubejs/server_scripts/mods/cs2_skins_progression.js"
-hash = "8032427c4d3e016630e690757d42c01865b5935bd0c60f4ce1dd30b7e7fb1231"
+hash = "c615f373c3c41dceba5ce7374226b05ac9b0ff7711ec603b3c1feba585f81e66"
 
 [[files]]
 file = "kubejs/server_scripts/mods/elevators.js"

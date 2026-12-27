@@ -2,5 +2,7 @@
   "enchantment.exodus.rybnadzor": "Рыбнадзор",
   "enchantment.exodus.rybnadzor.desc": "Защищает предметы в обеих руках от выбивания и кражи мобами.",
   "enchantment.exodus.incendiary": "Зажигательные",
-  "enchantment.exodus.incendiary.desc": "Пули поджигают цель (4 сек. на I ур., 8 сек. на II ур.)."
+  "enchantment.exodus.incendiary.desc": "Пули поджигают цель (4 сек. на I ур., 8 сек. на II ур.).",
+  "sidebar_button.exodus.cs2_stats": "Статистика CS2",
+  "sidebar_button.exodus.cs2_stats.tooltip": "Киллы с оружия и выбитые скины (/cs2)"
 }
