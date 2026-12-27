@@ -20,9 +20,18 @@ public final class ClientCS2Cache {
     public static int casesFromStats = 0;
     public static int totalGunKills = 0;
     public static int totalHeadshots = 0;
+
+    // Physical coins currently in player inventory
     public static int coinCommon = 0;
     public static int coinRare = 0;
     public static int coinLegendary = 0;
+    public static int coinMythic = 0;
+
+    // Virtual coins stored in CS2 wallet
+    public static int vCoinCommon = 0;
+    public static int vCoinRare = 0;
+    public static int vCoinLegendary = 0;
+    public static int vCoinMythic = 0;
 
     public static final Map<String, Integer> gunKills = new HashMap<>();
     public static final Map<String, Integer> statValues = new HashMap<>();
@@ -31,6 +40,10 @@ public final class ClientCS2Cache {
     public static final Set<String> unlockedSkins = new HashSet<>();
 
     private ClientCS2Cache() {}
+
+    public static int totalInventoryCoins() {
+        return coinCommon + coinRare + coinLegendary + coinMythic;
+    }
 
     public static void updateFromJson(String json) {
         if (json == null || json.isBlank()) return;
@@ -81,6 +94,15 @@ public final class ClientCS2Cache {
                 coinCommon = getInt(c, "common");
                 coinRare = getInt(c, "rare");
                 coinLegendary = getInt(c, "legendary");
+                coinMythic = getInt(c, "mythic");
+            }
+
+            if (root.has("vCoins") && root.get("vCoins").isJsonObject()) {
+                JsonObject vc = root.getAsJsonObject("vCoins");
+                vCoinCommon = getInt(vc, "common");
+                vCoinRare = getInt(vc, "rare");
+                vCoinLegendary = getInt(vc, "legendary");
+                vCoinMythic = getInt(vc, "mythic");
             }
         } catch (Throwable ignored) {
         }

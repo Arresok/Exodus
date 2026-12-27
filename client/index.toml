@@ -9953,10 +9953,6 @@ file = "kubejs/client_scripts/tooltips.js"
 hash = "d3092d75195c619e22615562d966ae07afed29279a1ded76de9b6d176e9cea4b"
 
 [[files]]
-file = "kubejs/client_scripts/travel_staff_range.js"
-hash = "7411a6f63ea47b7b29d7a7b741cfff1d9e2f0b0acf2a322d652a433abb4298e1"
-
-[[files]]
 file = "kubejs/config/client.json"
 hash = "bd91540a4ba4d4f8dca9bedc499ecbf79413f22c8361c4a864d59d08c2b1fdd2"
 
@@ -13658,7 +13654,7 @@ hash = "596c058b9769493d019bb4a0572ce1339d62c829c81bee94842c77529f6b2b28"
 
 [[files]]
 file = "kubejs/server_scripts/mods/staff_of_traveling.js"
-hash = "7a1f7c9aae7c01f10d1f58e402fe10f6c12d66ad6d6af42b9958e674f9dde1bd"
+hash = "98d7afb2fffdaebcd7c1040a1ab18e85ee74261d043c002e44365f6e4a07161e"
 
 [[files]]
 file = "kubejs/server_scripts/mods/strider_shoes_enenee.js"
@@ -14634,7 +14630,7 @@ hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
 
 [[files]]
 file = "mods/exodus_cs2_ui-1.0.0.jar"
-hash = "9b8205b1660fab11009e6eb9174ca0e977ebf92ceb7dd09b69d99306ad8319e4"
+hash = "e81e78591cae8798416815527ffa52026af33cd6556a01fb7e08a7052f17cf85"
 
 [[files]]
 file = "mods/exposure-neoforge-1.21.1-1.9.19.jar"

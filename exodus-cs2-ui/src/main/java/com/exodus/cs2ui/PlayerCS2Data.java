@@ -31,6 +31,11 @@ public final class PlayerCS2Data {
     public static final String COIN_LEGENDARY = "kubejs:coin_legendary";
     public static final String COIN_MYTHIC = "kubejs:coin_mythic";
 
+    public static final String VCOIN_COMMON = "vCoinCommon";
+    public static final String VCOIN_RARE = "vCoinRare";
+    public static final String VCOIN_LEGENDARY = "vCoinLegendary";
+    public static final String VCOIN_MYTHIC = "vCoinMythic";
+
     private PlayerCS2Data() {}
 
     public static CompoundTag getOrCreate(ServerPlayer player) {
@@ -83,6 +88,39 @@ public final class PlayerCS2Data {
         return true;
     }
 
+    public static int getVirtualCoin(ServerPlayer player, String key) {
+        return getOrCreate(player).getInt(key);
+    }
+
+    public static void addVirtualCoin(ServerPlayer player, String key, int amount) {
+        if (amount <= 0) return;
+        CompoundTag data = getOrCreate(player);
+        data.putInt(key, data.getInt(key) + amount);
+    }
+
+    public static boolean consumeVirtualCoin(ServerPlayer player, String key, int amount) {
+        if (amount <= 0) return false;
+        CompoundTag data = getOrCreate(player);
+        int cur = data.getInt(key);
+        if (cur < amount) return false;
+        data.putInt(key, cur - amount);
+        return true;
+    }
+
+    public static int[] depositAllPhysicalCoins(ServerPlayer player) {
+        String[] itemIds = {COIN_COMMON, COIN_RARE, COIN_LEGENDARY, COIN_MYTHIC};
+        String[] vKeys = {VCOIN_COMMON, VCOIN_RARE, VCOIN_LEGENDARY, VCOIN_MYTHIC};
+        int[] deposited = new int[4];
+        for (int i = 0; i < 4; i++) {
+            int cnt = countItem(player, itemIds[i]);
+            if (cnt > 0 && consumeItem(player, itemIds[i], cnt)) {
+                addVirtualCoin(player, vKeys[i], cnt);
+                deposited[i] = cnt;
+            }
+        }
+        return deposited;
+    }
+
     public static void recordRecentDrop(ServerPlayer player, String skinId) {
         CompoundTag data = getOrCreate(player);
         ListTag list = data.contains("recentDrops", Tag.TAG_LIST)
@@ -120,7 +158,6 @@ public final class PlayerCS2Data {
         ServerStatsCounter stats = player.getStats();
         Set<String> claimed = getClaimedMilestones(player);
         int gainedTotal = 0;
-        String lastLabel = null;
 
         for (StatMilestones.Category cat : StatMilestones.CATEGORIES) {
             int val = stats.getValue(Stats.CUSTOM.get(cat.stat()));
@@ -128,10 +165,9 @@ public final class PlayerCS2Data {
                 if (val >= tier.target() && !claimed.contains(tier.key())) {
                     claimed.add(tier.key());
                     gainedTotal += tier.rewardCases();
-                    lastLabel = cat.titleRu() + ": " + tier.shortLabel();
                     player.sendSystemMessage(Component.literal(
-                            "§6★ [Статистика] §aДостижение «" + cat.titleRu() + " — " + tier.shortLabel()
-                                    + "»! §fНачислено §d+" + tier.rewardCases() + " " + pluralCases(tier.rewardCases())
+                            "§a★ [Статистика] §fДостижение «" + cat.titleRu() + " — " + tier.shortLabel()
+                                    + "»! Начислено §a+" + tier.rewardCases() + " " + pluralCases(tier.rewardCases())
                                     + " §7(открой на [K])"
                     ));
                 }
@@ -211,7 +247,6 @@ public final class PlayerCS2Data {
                 sumKills += k;
             }
         }
-        // Also check any legacy root keys not currently in registry
         int totalKills = Math.max(data.getInt("totalGunKills"), sumKills);
         root.addProperty("totalGunKills", totalKills);
         root.add("gunKills", gunKills);
@@ -241,7 +276,15 @@ public final class PlayerCS2Data {
         coins.addProperty("common", countItem(player, COIN_COMMON));
         coins.addProperty("rare", countItem(player, COIN_RARE));
         coins.addProperty("legendary", countItem(player, COIN_LEGENDARY));
+        coins.addProperty("mythic", countItem(player, COIN_MYTHIC));
         root.add("coins", coins);
+
+        JsonObject vCoins = new JsonObject();
+        vCoins.addProperty("common", data.getInt(VCOIN_COMMON));
+        vCoins.addProperty("rare", data.getInt(VCOIN_RARE));
+        vCoins.addProperty("legendary", data.getInt(VCOIN_LEGENDARY));
+        vCoins.addProperty("mythic", data.getInt(VCOIN_MYTHIC));
+        root.add("vCoins", vCoins);
 
         JsonArray unlockedArr = new JsonArray();
         for (SkinCatalog.SkinInfo s : catalog.allWeaponSkins()) {

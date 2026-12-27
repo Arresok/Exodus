@@ -30,6 +30,7 @@ def build_classpath():
         LIBS_ROOT / "com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
         SRV_MODS / "mcpskins-1.2.0-neoforge-1.21.1.jar",
         SRV_MODS / "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+        SRV_MODS / "travelanchors-1.1.1.jar",
     ]
     cp = [str(p) for p in exact_jars if p.exists()]
 

@@ -1,7 +1,6 @@
 package com.exodus.cs2ui;
 
 import com.exodus.cs2ui.client.ExodusCS2Client;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -11,8 +10,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -105,6 +102,18 @@ public final class ModNetworking {
         }
     }
 
+    public record C2SDepositCoinsPayload() implements CustomPacketPayload {
+        public static final Type<C2SDepositCoinsPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "deposit_coins"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SDepositCoinsPayload> CODEC =
+                StreamCodec.unit(new C2SDepositCoinsPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar reg = event.registrar("1");
         reg.playToServer(C2SRequestSyncPayload.TYPE, C2SRequestSyncPayload.CODEC, ModNetworking::handleRequestSync);
@@ -112,6 +121,7 @@ public final class ModNetworking {
         reg.playToServer(C2SOpenCasePayload.TYPE, C2SOpenCasePayload.CODEC, ModNetworking::handleOpenCase);
         reg.playToClient(S2CCaseResultPayload.TYPE, S2CCaseResultPayload.CODEC, ModNetworking::handleCaseResultClient);
         reg.playToServer(C2SExchangeCoinsPayload.TYPE, C2SExchangeCoinsPayload.CODEC, ModNetworking::handleExchangeCoins);
+        reg.playToServer(C2SDepositCoinsPayload.TYPE, C2SDepositCoinsPayload.CODEC, ModNetworking::handleDepositCoins);
     }
 
     public static void sendSync(ServerPlayer player, boolean openScreen, String openTab) {
@@ -169,17 +179,11 @@ public final class ModNetworking {
 
             if (pool.isEmpty()) {
                 sp.giveExperiencePoints(1000);
-                Item mythic = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(PlayerCS2Data.COIN_MYTHIC)).orElse(null);
-                if (mythic != null) {
-                    ItemStack st = new ItemStack(mythic, 1);
-                    if (!sp.getInventory().add(st)) {
-                        sp.drop(st, false);
-                    }
-                }
+                PlayerCS2Data.addVirtualCoin(sp, PlayerCS2Data.VCOIN_MYTHIC, 1);
                 sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                         SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.0f, 1.2f);
                 PacketDistributor.sendToPlayer(sp, new S2CCaseResultPayload(
-                        "", true, "Все 179 скинов открыты! Компенсация: +1000 XP и Мифическая монета"
+                        "", true, "Все 179 скинов открыты! +1000 XP и +1 виртуальная мифическая монета"
                 ));
                 sendSync(sp, false, "");
                 return;
@@ -200,20 +204,37 @@ public final class ModNetworking {
         });
     }
 
+    private static void handleDepositCoins(C2SDepositCoinsPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            int[] dep = PlayerCS2Data.depositAllPhysicalCoins(sp);
+            int total = dep[0] + dep[1] + dep[2] + dep[3];
+            if (total > 0) {
+                sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
+                        SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.25f);
+                sp.sendSystemMessage(Component.literal(
+                        "§a[CS2] §fВнесено в виртуальный кошелёк: §a+" + total + " монет"
+                ));
+            }
+            sendSync(sp, false, "");
+        });
+    }
+
     private static void handleExchangeCoins(C2SExchangeCoinsPayload payload, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp)) return;
-            String coinId;
+            String vKey;
             int cost;
             int reward;
             switch (payload.tier()) {
-                case 0 -> { coinId = PlayerCS2Data.COIN_COMMON; cost = 4; reward = 1; }
-                case 1 -> { coinId = PlayerCS2Data.COIN_RARE; cost = 2; reward = 3; }
-                case 2 -> { coinId = PlayerCS2Data.COIN_LEGENDARY; cost = 1; reward = 5; }
+                case 0 -> { vKey = PlayerCS2Data.VCOIN_COMMON; cost = 4; reward = 1; }
+                case 1 -> { vKey = PlayerCS2Data.VCOIN_RARE; cost = 2; reward = 3; }
+                case 2 -> { vKey = PlayerCS2Data.VCOIN_LEGENDARY; cost = 1; reward = 5; }
+                case 3 -> { vKey = PlayerCS2Data.VCOIN_MYTHIC; cost = 1; reward = 10; }
                 default -> { return; }
             }
-            if (!PlayerCS2Data.consumeItem(sp, coinId, cost)) {
-                sp.sendSystemMessage(Component.literal("§cНедостаточно монет для обмена."));
+            if (!PlayerCS2Data.consumeVirtualCoin(sp, vKey, cost)) {
+                sp.sendSystemMessage(Component.literal("§cНедостаточно виртуальных монет для обмена."));
                 sendSync(sp, false, "");
                 return;
             }
@@ -221,7 +242,7 @@ public final class ModNetworking {
             sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                     SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.25f);
             sp.sendSystemMessage(Component.literal(
-                    "§6★ [CS2] §aОбмен выполнен: §d+" + reward + " " + PlayerCS2Data.pluralCases(reward) + " §aна баланс!"
+                    "§a[CS2] §fОбмен выполнен: §a+" + reward + " " + PlayerCS2Data.pluralCases(reward) + " §fна баланс!"
             ));
             sendSync(sp, false, "");
         });

@@ -3,6 +3,7 @@ package com.exodus.cs2ui;
 import com.exodus.cs2ui.client.ExodusCS2Client;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -14,6 +15,9 @@ public final class ExodusCS2Mod {
     public ExodusCS2Mod(IEventBus modBus, ModContainer container) {
         modBus.addListener(ModNetworking::register);
         ServerEventsHandler.register(NeoForge.EVENT_BUS);
+        if (ModList.get().isLoaded("travelanchors")) {
+            TravelStaffFix.register(NeoForge.EVENT_BUS);
+        }
         if (FMLEnvironment.dist.isClient()) {
             ExodusCS2Client.init(modBus);
         }
