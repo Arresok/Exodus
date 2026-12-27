@@ -17,6 +17,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.minechestplate.mcpskins.api.RevokeSource;
 import org.minechestplate.mcpskins.skin.SkinAttachment;
 
 import java.util.ArrayList;
@@ -119,6 +120,35 @@ public final class PlayerCS2Data {
             }
         }
         return deposited;
+    }
+
+    public static int revokeAllCs2Skins(ServerPlayer player) {
+        int removed = 0;
+        SkinCatalog.Snapshot catalog = SkinCatalog.snapshot();
+        for (SkinCatalog.SkinInfo s : catalog.allCs2Skins()) {
+            if (SkinAttachment.hasSkin(player, s.id())) {
+                if (SkinAttachment.revokeSkin(player, s.id(), RevokeSource.API)) {
+                    removed++;
+                }
+            }
+        }
+        CompoundTag data = getOrCreate(player);
+        data.put("recentDrops", new ListTag());
+        data.putInt("casesOpened", 0);
+        return removed;
+    }
+
+    public static void applyOneTimeCs2Reset(ServerPlayer player) {
+        CompoundTag data = getOrCreate(player);
+        if (data.getBoolean("cs2ResetV1")) return;
+        int removed = revokeAllCs2Skins(player);
+        data.putBoolean("cs2ResetV1", true);
+        if (removed > 0) {
+            player.sendSystemMessage(Component.literal(
+                    "§a[CS2] §fВаши старые CS2-скины сброшены (§e" + removed
+                            + " шт.§f) из-за перехода на личную систему кейсов. Кейсы за вашу статистику начислены заново — откройте на §a[K]§f!"
+            ));
+        }
     }
 
     public static void recordRecentDrop(ServerPlayer player, String skinId) {

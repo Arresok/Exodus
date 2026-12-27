@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.tacz.guns.api.event.common.EntityKillByGunEvent;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -189,6 +190,7 @@ public final class ServerEventsHandler {
 
     private static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
+            PlayerCS2Data.applyOneTimeCs2Reset(sp);
             ModNetworking.sendSync(sp, false, "");
         }
     }
@@ -231,7 +233,20 @@ public final class ServerEventsHandler {
                 .then(Commands.literal("skins").executes(ctx -> openTab(ctx.getSource(), "skins")))
                 .then(Commands.literal("cases").executes(ctx -> openTab(ctx.getSource(), "cases")))
                 .then(Commands.literal("stats").executes(ctx -> openTab(ctx.getSource(), "stats")))
-                .then(Commands.literal("overview").executes(ctx -> openTab(ctx.getSource(), "stats"))));
+                .then(Commands.literal("overview").executes(ctx -> openTab(ctx.getSource(), "stats")))
+                .then(Commands.literal("reset")
+                        .requires(src -> src.hasPermission(2))
+                        .then(Commands.argument("target", EntityArgument.player())
+                                .executes(ctx -> {
+                                    ServerPlayer target = EntityArgument.getPlayer(ctx, "target");
+                                    int removed = PlayerCS2Data.revokeAllCs2Skins(target);
+                                    ModNetworking.sendSync(target, false, "");
+                                    ctx.getSource().sendSuccess(() -> Component.literal(
+                                            "§a[CS2] §fСброшено CS2-скинов у §e" + target.getGameProfile().getName()
+                                                    + "§f: §c" + removed
+                                    ), true);
+                                    return removed;
+                                }))));
         d.register(Commands.literal("cs2stats")
                 .executes(ctx -> openTab(ctx.getSource(), "stats")));
     }
