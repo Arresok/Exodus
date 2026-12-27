@@ -14982,6 +14982,10 @@ file = "mods/notenoughanimations-neoforge-1.12.6-mc1.21.1.jar"
 hash = "e70609c5638d9f02edfb2c8ec448a7d567345323d7386937c174526aac56cb8f"
 
 [[files]]
+file = "mods/obbcrashfix-1.0.0.jar"
+hash = "ccb00eb42dedb332bec06642cd6677fdb10fd90adc9a122aec7ca2996f0d2310"
+
+[[files]]
 file = "mods/observable-5.4.4.jar"
 hash = "f344b47b58f4fd48d1aa95ee4d5c16252b5e5bd39f829fabc96b27097202d2e5"
 
