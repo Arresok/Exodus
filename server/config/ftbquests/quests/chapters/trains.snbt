@@ -607,6 +607,9 @@
 		}
 		{
 			dependencies: ["192B669A325F062F"]
+			icon: {
+				id: "railways:blue_conductor_cap"
+			}
 			id: "204BB46DD7450029"
 			rewards: [
 				{
@@ -619,7 +622,7 @@
 					id: "15872DB2CA4F7959"
 					item: {
 						count: 1
-						id: "railways:conductor_cap"
+						id: "railways:blue_conductor_cap"
 					}
 					type: "item"
 				}
@@ -627,7 +630,7 @@
 			shape: "square"
 			tasks: [{
 				id: "35C90AF735C77270"
-				item: { count: 1, id: "railways:conductor_cap" }
+				item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(railways:conductor_caps)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
 				type: "item"
 			}]
 			x: 8.2d
