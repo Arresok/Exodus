@@ -10373,6 +10373,10 @@ file = "kubejs/data/minecraft/loot_table/blocks/tall_grass.json"
 hash = "3d08d8b63962544a233bf87926481df1a21ebc2b7cc184613c5adf02511062b1"
 
 [[files]]
+file = "kubejs/data/minecraft/loot_table/chests/shater.json"
+hash = "0471fad58f4e14015a016fbf70c32dce8ed3dd0c6797fbfcd9b5a87b2f413fe5"
+
+[[files]]
 file = "kubejs/data/minecraft/loot_table/entities/glow_squid.json"
 hash = "72f3ff70a3a070c38dabd85c660226bc437f507bfa4ca268dfb0e47dec46f3c3"
 
