@@ -333,5 +333,8 @@
     "stcm.guide_name": "StaTech Industry Guidebook",
     "item.kubejs.anomaly_location_telemetry": "Anomaly Location Telemetry",
     "item.kubejs.exodus_key": "Exodus Ignition Key",
-    "item.kubejs.meteorite_fragment": "Meteorite Fragment"
+    "item.kubejs.meteorite_fragment": "Meteorite Fragment",
+    "item.kubejs.portable_void_portal": "Portable Void Portal",
+    "tooltip.kubejs.portable_void_portal.use": "Right-Click: Teleport to The Void / Return back",
+    "tooltip.kubejs.portable_void_portal.bind": "Shift + Right-Click in The Void: Set arrival point"
 }

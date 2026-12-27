@@ -3162,7 +3162,11 @@ hash = "49800b3eb77b84b4b5baacdb6f56f6b5253af41dd63e5ce1ae4ad974633b7956"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "a7390ceb4deb4699cae4c9adc5c8230c7d04bf8bba92daef50fdf50678f8c68f"
+hash = "e854e51a904f2593199a29f014051adfb712267244e104dc7be37b89f5e5f487"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/ru_ru.json"
+hash = "354f9adab2ca72921fd3ddea1c533b872390ab91739f86862dee9cdea72ade67"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ark_thruster_emissive.json"
@@ -4711,6 +4715,10 @@ hash = "5eacacba6f5223a53ce26590efc74ce58e108a74f9f7b25e4d005987dd203d9c"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/planetary_location_telemetry_glow.png.mcmeta"
 hash = "df7afecf16dc7434598d73f0f86b87582598f83a8e7adcdcad2e3c3e85b2a67c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/portable_void_portal.png"
+hash = "57ac9c0a738126d6a957407483f9c0a3ad352e908a7661fe0ec1d461661b271d"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/poutine_basket.png"
@@ -9917,6 +9925,10 @@ file = "kubejs/client_scripts/main.js"
 hash = "1ff142c92559168e560175483554e54263c65d185adb6fc9749659147dc6578b"
 
 [[files]]
+file = "kubejs/client_scripts/portable_void_portal_tooltip.js"
+hash = "42b18e9fffb67c0c283f11b165492e5f28c7fb483d1a7902dbca1c779c632842"
+
+[[files]]
 file = "kubejs/client_scripts/statech_fx.js"
 hash = "6a3cf505778ecc0cb52b1c8a241af4e1a3d1b4bd7fcf9568f9ff5b9f4f28ac3a"
 
@@ -13601,6 +13613,10 @@ file = "kubejs/server_scripts/mods/pipe_connector.js"
 hash = "4e17f9d8c471d2cd860a5230cd744c54b006436bc532c5f8c0cfb8a5ef5c7b9c"
 
 [[files]]
+file = "kubejs/server_scripts/mods/portable_void_portal.js"
+hash = "95771a72ad12c2bfcdf3bf31d0a5b80efdccef9453788f1c449902de6d88f9b7"
+
+[[files]]
 file = "kubejs/server_scripts/mods/rybnadzor_enchant.js"
 hash = "99b3cde31dda2aee4614058df60911c9213f40e6d77230480fe7f04dff7e048b"
 
@@ -13903,6 +13919,10 @@ hash = "c122efa4dec563c05d1e3a2052c879498ec5c171594f5466678a5d652d3b1944"
 [[files]]
 file = "kubejs/startup_scripts/statech/platform_rename.js"
 hash = "77ac83f6bfa7236bdfa4ea55d326b78090323a18068fdd28655e3b2cfe289e3a"
+
+[[files]]
+file = "kubejs/startup_scripts/statech/portable_void_portal.js"
+hash = "aef38f05f408876914460ce4504d3330042e16100611edd8df8c8cf0379588d0"
 
 [[files]]
 file = "mcpskins/Exodus_Skins_Pack.zip"
