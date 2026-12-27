@@ -9945,6 +9945,10 @@ file = "kubejs/client_scripts/tooltips.js"
 hash = "d3092d75195c619e22615562d966ae07afed29279a1ded76de9b6d176e9cea4b"
 
 [[files]]
+file = "kubejs/client_scripts/travel_staff_range.js"
+hash = "7411a6f63ea47b7b29d7a7b741cfff1d9e2f0b0acf2a322d652a433abb4298e1"
+
+[[files]]
 file = "kubejs/config/client.json"
 hash = "bd91540a4ba4d4f8dca9bedc499ecbf79413f22c8361c4a864d59d08c2b1fdd2"
 
@@ -10418,7 +10422,7 @@ hash = "277c781cfd4307bf248806b7d9b5f362ee9c60b3716dac932607782f66f7129f"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/enchantment/in_enchanting_table.json"
-hash = "d3eddfd51537daee8319d86887f4d752a684771babfdfe9b1b69a3e57769128f"
+hash = "d4133c4a563aa55ae20b21bbb215192670685e4c8a46fef1a92c9566e6cda2ea"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/disabled_configured_feature/ore_coal.json"
@@ -13614,7 +13618,7 @@ hash = "4e17f9d8c471d2cd860a5230cd744c54b006436bc532c5f8c0cfb8a5ef5c7b9c"
 
 [[files]]
 file = "kubejs/server_scripts/mods/portable_void_portal.js"
-hash = "95771a72ad12c2bfcdf3bf31d0a5b80efdccef9453788f1c449902de6d88f9b7"
+hash = "b9a93747e882968346761eb2f4c92556db27e257822428c4cc592b18334bdf38"
 
 [[files]]
 file = "kubejs/server_scripts/mods/rybnadzor_enchant.js"
@@ -13642,7 +13646,7 @@ hash = "596c058b9769493d019bb4a0572ce1339d62c829c81bee94842c77529f6b2b28"
 
 [[files]]
 file = "kubejs/server_scripts/mods/staff_of_traveling.js"
-hash = "98d7afb2fffdaebcd7c1040a1ab18e85ee74261d043c002e44365f6e4a07161e"
+hash = "7a1f7c9aae7c01f10d1f58e402fe10f6c12d66ad6d6af42b9958e674f9dde1bd"
 
 [[files]]
 file = "kubejs/server_scripts/mods/strider_shoes_enenee.js"

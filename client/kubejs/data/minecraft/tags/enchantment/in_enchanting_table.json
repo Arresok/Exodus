@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exodus:rybnadzor"
+    "exodus:rybnadzor",
+    "travelanchors:teleportation_range"
   ]
 }
