@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "exodus:rybnadzor",
-    "travelanchors:teleportation_range"
+    "travelanchors:teleportation_range",
+    "exodus:incendiary"
   ]
 }

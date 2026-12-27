@@ -10,7 +10,8 @@
 		"tacz_eo:precision",
 		"tacz_eo:punch_through",
 		"tacz_eo:capacity",
-		"tacz_eo:bullet_retention"
+		"tacz_eo:bullet_retention",
+		"exodus:incendiary"
 	],
 	// A map of enchantment ids to a list of gun ids that the enchantment cannot be applied to.
 	// Empty by default, meaning all enchantments can be applied to all guns.
@@ -22,6 +23,7 @@
 		"tacz_eo:precision": [],
 		"tacz_eo:punch_through": [],
 		"tacz_eo:capacity": [],
-		"tacz_eo:bullet_retention": []
+		"tacz_eo:bullet_retention": [],
+		"exodus:incendiary": []
 	}
 }

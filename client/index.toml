@@ -410,7 +410,7 @@ hash = "bafeaeef7b9d8fb1d96fd0d3300ea7d2019d4e185c9851ab8151f4e6801f9fea"
 
 [[files]]
 file = "config/apotheosis/enchantments.cfg"
-hash = "6f77ed48e0a6ee63964da87d6ff283cb55fcea83275a4b813c684ecd8f7233e1"
+hash = "e411eeb6a6222f50d62ba11b49439e9bfa1a1d418558512b36c3cf06c4c000d2"
 
 [[files]]
 file = "config/appleskin-client.toml"
@@ -2166,7 +2166,7 @@ hash = "75687a8525a1f77336861901c6f2d1814ab045c6d2d816e404d9bf8e9e766905"
 
 [[files]]
 file = "config/tacz_enchantments_overhaul.json5"
-hash = "a19b1302c33c8c11372093e1c7bb544a9bf5c98173751a7e640910f8e0fa3eaf"
+hash = "089c8d0bfce7f3b3106e2669b31b4e4266d1e5a5ea93acc6371c665d2067cdc4"
 
 [[files]]
 file = "config/thaumaturge-client.toml"
@@ -2470,11 +2470,11 @@ hash = "8780bf05ef55ad9fa2c24b446301d04890a3c6754f71b4395f5a752c85b4459e"
 
 [[files]]
 file = "kubejs/assets/exodus/lang/en_us.json"
-hash = "2e7155a656feee0d5e01700cac287e6d862004cfa633c943ad440e1dfbbeeb97"
+hash = "c41ea2279a8cc6af198bf651c15e1275130546b96088a29ded1cc2bc1e1662e3"
 
 [[files]]
 file = "kubejs/assets/exodus/lang/ru_ru.json"
-hash = "e89fd972f4e109f9cd7153fed07120197094b97bc4e0c54234b150042d2390a1"
+hash = "b7f923d3b0ba0fc1f3b85e44b4f2047fafe16260b722f3baa6e123a1a7472d7c"
 
 [[files]]
 file = "kubejs/assets/extended_industrialization/textures/block/casings/large_steel_crate.png"
@@ -10189,6 +10189,10 @@ file = "kubejs/data/curios/tags/item/necklace.json"
 hash = "585243f5007e0bc174b12beb0f1aafa787c1f4bb015d953c55df1a19b2145316"
 
 [[files]]
+file = "kubejs/data/exodus/enchantment/incendiary.json"
+hash = "50eb956679702b76b55bea761f163a4649fbb01902907b04765ea77b2d6c415f"
+
+[[files]]
 file = "kubejs/data/exodus/enchantment/rybnadzor.json"
 hash = "0bf21c4ee4fbe98ad1d3dee20fb717c2aa0e691d4b124b95e414ab5ff345834e"
 
@@ -10422,7 +10426,7 @@ hash = "277c781cfd4307bf248806b7d9b5f362ee9c60b3716dac932607782f66f7129f"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/enchantment/in_enchanting_table.json"
-hash = "d4133c4a563aa55ae20b21bbb215192670685e4c8a46fef1a92c9566e6cda2ea"
+hash = "7b7d1d5227891d6b0386df5acbbf2f912c3bbc7ae70cf24139fc3fef4389df9d"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/disabled_configured_feature/ore_coal.json"
@@ -13655,6 +13659,10 @@ hash = "396015ae11df961f8d35897099c921cb09b1094752d7c49a6a0a4e4ec7b64faa"
 [[files]]
 file = "kubejs/server_scripts/mods/tacz.js"
 hash = "9f908119e330a0f5309e676ad84094643803e784adc3e2510bb33041ede886c5"
+
+[[files]]
+file = "kubejs/server_scripts/mods/tacz_incendiary_enchant.js"
+hash = "b1472e9873ba1aed0ab7cf229c12fefe3840e1a7e1048b4138699460dcd32e0e"
 
 [[files]]
 file = "kubejs/server_scripts/mods/tacz_turrets.js"

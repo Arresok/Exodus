@@ -1,4 +1,6 @@
 {
   "enchantment.exodus.rybnadzor": "Рыбнадзор",
-  "enchantment.exodus.rybnadzor.desc": "Защищает предметы в обеих руках от выбивания и кражи мобами."
+  "enchantment.exodus.rybnadzor.desc": "Защищает предметы в обеих руках от выбивания и кражи мобами.",
+  "enchantment.exodus.incendiary": "Зажигательные",
+  "enchantment.exodus.incendiary.desc": "Пули поджигают цель (4 сек. на I ур., 8 сек. на II ур.)."
 }
