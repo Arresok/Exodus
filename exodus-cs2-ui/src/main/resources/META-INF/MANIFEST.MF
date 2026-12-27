@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+Implementation-Title: exodus_cs2_ui
+Implementation-Version: 1.0.0

@@ -1,8 +1,8 @@
 {
-  "enchantment.exodus.rybnadzor": "Rybnadzor",
-  "enchantment.exodus.rybnadzor.desc": "Prevents mobs from stealing or knocking items out of your hands.",
-  "enchantment.exodus.incendiary": "Incendiary",
-  "enchantment.exodus.incendiary.desc": "Bullets ignite targets (4s at I, 8s at II).",
-  "sidebar_button.exodus.cs2_stats": "CS2 Statistics",
-  "sidebar_button.exodus.cs2_stats.tooltip": "Gun kills & unlocked CS2 skins (/cs2)"
+    "enchantment.exodus.rybnadzor": "Rybnadzor",
+    "enchantment.exodus.rybnadzor.desc": "Prevents mobs from stealing or knocking items out of your hands.",
+    "enchantment.exodus.incendiary": "Incendiary",
+    "enchantment.exodus.incendiary.desc": "Bullets ignite targets (4s at I, 8s at II).",
+    "sidebar_button.exodus.cs2_stats": "CS2 Armory",
+    "sidebar_button.exodus.cs2_stats.tooltip": "Skins, case roulette & personal stats (K / /cs2)"
 }

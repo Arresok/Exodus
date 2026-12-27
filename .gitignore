@@ -27,6 +27,9 @@ client/servers.dat
 # Local SFTP deploy script (contains server host/login - keep out of public repo)
 deploy-server.ps1
 
+# Local build outputs
+exodus-cs2-ui/build/
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

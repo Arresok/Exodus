@@ -1,9 +1,5 @@
 {
   "item.kubejs.portable_void_portal": "Карманный портал Пустоты",
   "tooltip.kubejs.portable_void_portal.use": "ПКМ: телепорт в Пустоту и обратно",
-  "tooltip.kubejs.portable_void_portal.bind": "Shift + ПКМ в Пустоте: задать точку прибытия",
-  "item.kubejs.cs2_case": "Кейс Exodus CS2",
-  "tooltip.kubejs.cs2_case.use": "ПКМ: открыть кейс со скином «Тайное» (CS2)",
-  "tooltip.kubejs.cs2_case.dupe": "Защита от дубликатов — выпадают только неоткрытые скины",
-  "tooltip.kubejs.cs2_case.sources": "Добыча: боссы, киллы с оружия (1.5%), квесты статистики"
+  "tooltip.kubejs.portable_void_portal.bind": "Shift + ПКМ в Пустоте: задать точку прибытия"
 }

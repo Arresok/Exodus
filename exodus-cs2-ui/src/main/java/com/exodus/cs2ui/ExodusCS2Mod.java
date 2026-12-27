@@ -1,0 +1,21 @@
+package com.exodus.cs2ui;
+
+import com.exodus.cs2ui.client.ExodusCS2Client;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
+
+@Mod(ExodusCS2Mod.MOD_ID)
+public final class ExodusCS2Mod {
+    public static final String MOD_ID = "exodus_cs2_ui";
+
+    public ExodusCS2Mod(IEventBus modBus, ModContainer container) {
+        modBus.addListener(ModNetworking::register);
+        ServerEventsHandler.register(NeoForge.EVENT_BUS);
+        if (FMLEnvironment.dist.isClient()) {
+            ExodusCS2Client.init(modBus);
+        }
+    }
+}

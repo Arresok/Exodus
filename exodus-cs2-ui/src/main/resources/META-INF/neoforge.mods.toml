@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "exodus_cs2_ui"
+version = "1.0.0"
+displayName = "Exodus CS2 Armory & Stats"
+authors = "Exodus Studio"
+description = '''
+Native CS2 Armory, 3D weapon skin preview, in-window case roulette,
+gun kill progression, virtual case balance, and personal stat milestones.
+'''
+
+[[dependencies.exodus_cs2_ui]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.exodus_cs2_ui]]
+modId = "mcpskins"
+type = "required"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.exodus_cs2_ui]]
+modId = "tacz"
+type = "required"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"

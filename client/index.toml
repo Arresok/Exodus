@@ -1433,10 +1433,6 @@ file = "config/ftbquests/quests/chapters/spectrum.snbt"
 hash = "8b652ee4d3ca66497c43c979fb9f4d3b522ead6fff91353a0cddbdc0aeb5c5f3"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/statistics.snbt"
-hash = "c07fbe34fdcb2d536ee27e9b94390ccf7526cd11ae662d75a5a0521457ce2392"
-
-[[files]]
 file = "config/ftbquests/quests/chapters/thaumaturge.snbt"
 hash = "998005fa68830a1c492c86b07261fefaf1d55c215aadd08f197937ae5a43bcb2"
 
@@ -1462,11 +1458,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "2bd848d441d51d9a0e6a64818319d9e6b3b73de7e33dfd9ff891c511880727e1"
+hash = "a852a15ca77711f46b4f5407b0c04669c3d005729ec8ee5ba11ccf68a97df242"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "3dfb3f93648f759799ff9826aaa4813ce611f71516c1715333e6f046877a0ee5"
+hash = "a28b2ea800e80483b6d9b47629696c4b697ef2b698d268f91fc1006170f9e600"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
@@ -2474,11 +2470,11 @@ hash = "8780bf05ef55ad9fa2c24b446301d04890a3c6754f71b4395f5a752c85b4459e"
 
 [[files]]
 file = "kubejs/assets/exodus/lang/en_us.json"
-hash = "a395d8107f17c9e3031482cd75390028eb23b81ece7e82e25636e2298067078e"
+hash = "821822b9b519a730e78027af428cd3d4f96baf074f6fe9ca667ab874e9736c7c"
 
 [[files]]
 file = "kubejs/assets/exodus/lang/ru_ru.json"
-hash = "f8f86ddc35764f99e730ea5c829f0eca8ffa722d0200518573437f156cad0190"
+hash = "911fe7ef8047cb3bdb146d5703ecc9038c372bde48694041f03c132aba608529"
 
 [[files]]
 file = "kubejs/assets/exodus/sidebar_buttons/cs2_stats.json"
@@ -3170,11 +3166,11 @@ hash = "49800b3eb77b84b4b5baacdb6f56f6b5253af41dd63e5ce1ae4ad974633b7956"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "1b9c4d682768ba6bbd3ec29c73869e37eb72a09ef8861802ccf297b58950abad"
+hash = "5a0ad6ad64c12c662259d2a31e7dfaaf61f651a2d76113452c0f5b237803904b"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ru_ru.json"
-hash = "bc147ec052899aad47780cd2f2a01879736d7aa7167f1d78bd9ab2574a301c47"
+hash = "822be8b5bbacdb37b226d108799ee370b515e112dc6f09ae2b895ac25ed7f5c1"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ark_thruster_emissive.json"
@@ -9925,10 +9921,6 @@ file = "kubejs/client_scripts/capes.js"
 hash = "7e6a745926881a3257df50abf048f3008df003f48827032bbd02769e2f45f73e"
 
 [[files]]
-file = "kubejs/client_scripts/cs2_case_tooltip.js"
-hash = "f51ed3ab33ec31c8de976ef7b53ca7f00553684808dac925cb25e9636f4e82c9"
-
-[[files]]
 file = "kubejs/client_scripts/deposit_tooltips.js"
 hash = "7a8c6ee62452dea81bbfb5470536836a0393ae57b079f2edc03e091fd03ee431"
 
@@ -13373,10 +13365,6 @@ file = "kubejs/server_scripts/mods/createoreexcavation.js"
 hash = "940b42c0d40b9687a193f0becd845927f652cf78b18c63daababbe8fc8181988"
 
 [[files]]
-file = "kubejs/server_scripts/mods/cs2_skins_progression.js"
-hash = "c615f373c3c41dceba5ce7374226b05ac9b0ff7711ec603b3c1feba585f81e66"
-
-[[files]]
 file = "kubejs/server_scripts/mods/elevators.js"
 hash = "18f31c9e68d51e6da1af400da33b8aac11a48fe261f547e5010b5f11a84e7e75"
 
@@ -13919,10 +13907,6 @@ hash = "e7210cdbeaee40a7bd02c94ab63f3f54a4b994c05d6709cfc947f2b3f3af0432"
 [[files]]
 file = "kubejs/startup_scripts/statech/collapse.js"
 hash = "38edda48bf06e0d9f0c0d5db1ba3fd38a270c1203133590527983e92211e3df3"
-
-[[files]]
-file = "kubejs/startup_scripts/statech/cs2_case.js"
-hash = "7ff4798a7399b8060d38026808b1c5e4b1f3f7ef3613addf69cc4aaa8bb1bef8"
 
 [[files]]
 file = "kubejs/startup_scripts/statech/exodus.js"
@@ -14647,6 +14631,10 @@ hash = "fa73ac70a3766568203b730a1573b4b54d88fb48dff4a33d8c4a80be9b8d17d5"
 [[files]]
 file = "mods/eval-neoforge-1.21.x-1.1.0.jar"
 hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
+
+[[files]]
+file = "mods/exodus_cs2_ui-1.0.0.jar"
+hash = "9b8205b1660fab11009e6eb9174ca0e977ebf92ceb7dd09b69d99306ad8319e4"
 
 [[files]]
 file = "mods/exposure-neoforge-1.21.1-1.9.19.jar"
