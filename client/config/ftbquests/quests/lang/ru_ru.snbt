@@ -8499,4 +8499,72 @@
 	quest.5A4E7C119B2D3041.title: "Повелитель времени"
 	quest.5A4E7C119B2D3041.quest_subtitle: "Зачем ждать, если можно ускорить?"
 	quest.5A4E7C119B2D3041.quest_desc: ["{image:gag:textures/item/time_sand_pouch.png width:48 height:48 align:center}", "", "В сборке крафт &aВременного мешочка&r заперт за алтарём &dSpectrum&r, но ты можешь собрать его здесь из символических компонентов времени.", "", "Пока мешочек лежит в инвентаре, он пассивно копит &eЗёрна времени&r. Нажми &bПКМ&r по любому тикающему блоку (кранику смолы, печи, станку MI, спавнеру) — он ускорится в &6×2 → ×4 → ×8 → ×16 → ×32&r!"]
+	chapter.6C2FFD4477D6108B.chapter_subtitle: ["Время игры • Бой • Движение • Кейсы CS2"]
+	chapter.6C2FFD4477D6108B.title: "&6Статистика и достижения"
+	quest.3404675A0E424144.title: "&6Система скинов CS2"
+	quest.3404675A0E424144.quest_subtitle: "Комбо: киллы + кейсы + статистика"
+	quest.3404675A0E424144.quest_desc: ["В паке &e179 скинов CS2&r на 83 пушки из &bTaCZ&r и &bSuffuse GunSmoke&r.", "", "&b90 скинов (Rare / Epic)&r открываются автоматически за убийства из конкретной пушки (&f50&r и &f100&r киллов).", "", "&c89 скинов «Тайное» (Covert)&r падают из &dКейса Exodus CS2&r с рулеткой и &aзащитой от дубликатов&r!", "", "&6Где брать кейсы:&r боссы (Cataclysm, Mowzie's, Born in Chaos, Дракон, Иссушитель, Хранитель), &f1.5%&r с врагов из оружия, квесты статистики и обмен монет справа."]
+	quest.309C71DA695E7095.title: "&dОбмен: 1 кейс"
+	quest.309C71DA695E7095.quest_subtitle: "4 обычные монеты StaTech"
+	quest.309C71DA695E7095.quest_desc: ["Повторяемый обмен: отдай &e4×&r монет и получи &d1× Кейс Exodus CS2&r."]
+	quest.16128A7A5F3F6961.title: "&dОбмен: 3 кейса"
+	quest.16128A7A5F3F6961.quest_subtitle: "2 редкие монеты StaTech"
+	quest.16128A7A5F3F6961.quest_desc: ["Повторяемый обмен: отдай &e2×&r монет и получи &d3× Кейс Exodus CS2&r."]
+	quest.32DC890757C17CBB.title: "&dОбмен: 5 кейсов"
+	quest.32DC890757C17CBB.quest_subtitle: "1 легендарная монета StaTech"
+	quest.32DC890757C17CBB.quest_desc: ["Повторяемый обмен: отдай &e1×&r монет и получи &d5× Кейс Exodus CS2&r."]
+	quest.5C1DB10243C72C16.title: "1 час в игре"
+	quest.5C1DB10243C72C16.quest_desc: ["Проведи 1 час в мире."]
+	quest.39535F4576679CD1.title: "5 часов в игре"
+	quest.39535F4576679CD1.quest_desc: ["Проведи 5 часов в мире."]
+	quest.5A0143959D08D81E.title: "15 часов в игре"
+	quest.5A0143959D08D81E.quest_desc: ["Проведи 15 часов в мире."]
+	quest.50D97D5AD50ADAD3.title: "30 часов в игре"
+	quest.50D97D5AD50ADAD3.quest_desc: ["Проведи 30 часов в мире."]
+	quest.10FD9924FC50E731.title: "60 часов в игре"
+	quest.10FD9924FC50E731.quest_desc: ["Проведи 60 часов в мире."]
+	quest.310DA7A7EBA20C1F.title: "100 часов — Легенда!"
+	quest.310DA7A7EBA20C1F.quest_desc: ["Проведи 100 часов в мире Exodus!"]
+	quest.667B266CF381469B.title: "Охотник: 100 мобов"
+	quest.667B266CF381469B.quest_desc: ["Убей 100 мобов."]
+	quest.4B4C479E9EA58590.title: "Охотник: 500 мобов"
+	quest.4B4C479E9EA58590.quest_desc: ["Убей 500 мобов."]
+	quest.2ACA22AA692C4ECB.title: "Истребитель: 1 500 мобов"
+	quest.2ACA22AA692C4ECB.quest_desc: ["Убей 1 500 мобов."]
+	quest.110922E9D424306B.title: "Палач: 5 000 мобов"
+	quest.110922E9D424306B.quest_desc: ["Убей 5 000 мобов."]
+	quest.4D308ACEFD3E34F7.title: "Машина смерти: 10 000 мобов"
+	quest.4D308ACEFD3E34F7.quest_desc: ["Убей 10 000 мобов!"]
+	quest.1718DDF785D16A21.title: "1 000 урона"
+	quest.1718DDF785D16A21.quest_desc: ["Нанеси 1 000 HP урона (10 000 в статистике)."]
+	quest.736D084C92720E32.title: "5 000 урона"
+	quest.736D084C92720E32.quest_desc: ["Нанеси 5 000 HP урона (50 000 в статистике)."]
+	quest.5AF9CAE7B6004FF0.title: "25 000 урона"
+	quest.5AF9CAE7B6004FF0.quest_desc: ["Нанеси 25 000 HP урона (250 000 в статистике)."]
+	quest.7F7C8BD4D8ECBF37.title: "100 000 урона"
+	quest.7F7C8BD4D8ECBF37.quest_desc: ["Нанеси 100 000 HP урона (1 000 000 в статистике)!"]
+	quest.21E8BC34DBA4A548.title: "Прогулка: 5 км"
+	quest.21E8BC34DBA4A548.quest_desc: ["Пройди пешком 5 000 блоков."]
+	quest.27BAB6EF7D7912DF.title: "Поход: 25 км"
+	quest.27BAB6EF7D7912DF.quest_desc: ["Пройди пешком 25 000 блоков."]
+	quest.60E255BAE1F80EFD.title: "Пилигрим: 100 км"
+	quest.60E255BAE1F80EFD.quest_desc: ["Пройди пешком 100 000 блоков!"]
+	quest.1595E6B95CC148D8.title: "Спринт: 5 км"
+	quest.1595E6B95CC148D8.quest_desc: ["Пробеги 5 000 блоков."]
+	quest.3C2A8E49EF3A0643.title: "Марафон: 25 км"
+	quest.3C2A8E49EF3A0643.quest_desc: ["Пробеги 25 000 блоков."]
+	quest.7C6D3CB36C850CBD.title: "Ультрамарафон: 100 км"
+	quest.7C6D3CB36C850CBD.quest_desc: ["Пробеги 100 000 блоков!"]
+	quest.2821C4747BA40947.title: "Попрыгун: 1 000"
+	quest.2821C4747BA40947.quest_desc: ["Подпрыгни 1 000 раз."]
+	quest.0DAD5CF34671BE4C.title: "Кролик: 10 000"
+	quest.0DAD5CF34671BE4C.quest_desc: ["Подпрыгни 10 000 раз."]
+	quest.4655F26D1FEF4DA0.title: "Пружина: 50 000"
+	quest.4655F26D1FEF4DA0.quest_desc: ["Подпрыгни 50 000 раз!"]
+	quest.5A8E83C45C5E707A.title: "Живучесть: 1 смерть"
+	quest.5A8E83C45C5E707A.quest_desc: ["Первое знакомство со смертью. Держи кейс в утешение."]
+	quest.218B4434BCD5AE21.title: "Живучесть: 10 смертей"
+	quest.218B4434BCD5AE21.quest_desc: ["Десять раз уже было. Главное — не сдаваться!"]
+	quest.7789937002A3A069.title: "Бессмертный? 50 смертей"
+	quest.7789937002A3A069.quest_desc: ["Полсотни смертей — настоящая преданность делу."]
 }

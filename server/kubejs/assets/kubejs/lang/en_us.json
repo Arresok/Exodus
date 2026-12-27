@@ -336,5 +336,9 @@
     "item.kubejs.meteorite_fragment": "Meteorite Fragment",
     "item.kubejs.portable_void_portal": "Portable Void Portal",
     "tooltip.kubejs.portable_void_portal.use": "Right-Click: Teleport to The Void / Return back",
-    "tooltip.kubejs.portable_void_portal.bind": "Shift + Right-Click in The Void: Set arrival point"
+    "tooltip.kubejs.portable_void_portal.bind": "Shift + Right-Click in The Void: Set arrival point",
+    "item.kubejs.cs2_case": "Exodus CS2 Case",
+    "tooltip.kubejs.cs2_case.use": "Right-Click: Open for a Covert CS2 skin",
+    "tooltip.kubejs.cs2_case.dupe": "Duplicate protection — always drops an unowned skin",
+    "tooltip.kubejs.cs2_case.sources": "Sources: Bosses, gun kills (1.5%), Statistics quests"
 }

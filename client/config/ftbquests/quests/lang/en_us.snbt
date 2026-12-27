@@ -8463,4 +8463,72 @@
 	quest.5A4E7C119B2D3041.title: "Master of Time"
 	quest.5A4E7C119B2D3041.quest_subtitle: "Why wait when you can accelerate?"
 	quest.5A4E7C119B2D3041.quest_desc: ["{image:gag:textures/item/time_sand_pouch.png width:48 height:48 align:center}", "", "The &aTemporal Pouch&r recipe is gated behind the &dSpectrum&r altar in this pack, but you can exchange symbolic time ingredients for one here.", "", "While in your inventory, the pouch passively stores &eGrains of Time&r. &bRight-click&r any ticking block (resin tap, furnace, MI machine, spawner) to speed it up &6×2 → ×4 → ×8 → ×16 → ×32&r!"]
+	chapter.6C2FFD4477D6108B.chapter_subtitle: ["Playtime • Combat • Movement • CS2 Cases"]
+	chapter.6C2FFD4477D6108B.title: "&6Statistics & Achievements"
+	quest.3404675A0E424144.title: "&6CS2 Skin System"
+	quest.3404675A0E424144.quest_subtitle: "Combo: kills + cases + stats"
+	quest.3404675A0E424144.quest_desc: ["There are &e179 CS2 skins&r across 83 guns from &bTaCZ&r and &bSuffuse GunSmoke&r.", "", "&b90 skins (Rare / Epic)&r unlock automatically via kills with that gun (&f50&r and &f100&r kills).", "", "&c89 Covert skins&r drop from the &dExodus CS2 Case&r with an animated roulette and &aduplicate protection&r!", "", "&6Case sources:&r bosses (Cataclysm, Mowzie's, Born in Chaos, Ender Dragon, Wither, Warden), &f1.5%&r gun-kill drops, statistics quests, and coin exchanges to the right."]
+	quest.309C71DA695E7095.title: "&dExchange: 1 Case"
+	quest.309C71DA695E7095.quest_subtitle: "4 Common StaTech Coins"
+	quest.309C71DA695E7095.quest_desc: ["Repeatable exchange: trade &e4×&r coins for &d1× Exodus CS2 Case&r."]
+	quest.16128A7A5F3F6961.title: "&dExchange: 3 Cases"
+	quest.16128A7A5F3F6961.quest_subtitle: "2 Rare StaTech Coins"
+	quest.16128A7A5F3F6961.quest_desc: ["Repeatable exchange: trade &e2×&r coins for &d3× Exodus CS2 Case&r."]
+	quest.32DC890757C17CBB.title: "&dExchange: 5 Cases"
+	quest.32DC890757C17CBB.quest_subtitle: "1 Legendary StaTech Coin"
+	quest.32DC890757C17CBB.quest_desc: ["Repeatable exchange: trade &e1×&r coins for &d5× Exodus CS2 Case&r."]
+	quest.5C1DB10243C72C16.title: "1 Hour Played"
+	quest.5C1DB10243C72C16.quest_desc: ["Spend 1 hour in-game."]
+	quest.39535F4576679CD1.title: "5 Hours Played"
+	quest.39535F4576679CD1.quest_desc: ["Spend 5 hours in-game."]
+	quest.5A0143959D08D81E.title: "15 Hours Played"
+	quest.5A0143959D08D81E.quest_desc: ["Spend 15 hours in-game."]
+	quest.50D97D5AD50ADAD3.title: "30 Hours Played"
+	quest.50D97D5AD50ADAD3.quest_desc: ["Spend 30 hours in-game."]
+	quest.10FD9924FC50E731.title: "60 Hours Played"
+	quest.10FD9924FC50E731.quest_desc: ["Spend 60 hours in-game."]
+	quest.310DA7A7EBA20C1F.title: "100 Hours — Legend!"
+	quest.310DA7A7EBA20C1F.quest_desc: ["Spend 100 hours in Exodus!"]
+	quest.667B266CF381469B.title: "Hunter: 100 Mobs"
+	quest.667B266CF381469B.quest_desc: ["Kill 100 mobs."]
+	quest.4B4C479E9EA58590.title: "Hunter: 500 Mobs"
+	quest.4B4C479E9EA58590.quest_desc: ["Kill 500 mobs."]
+	quest.2ACA22AA692C4ECB.title: "Slayer: 1,500 Mobs"
+	quest.2ACA22AA692C4ECB.quest_desc: ["Kill 1,500 mobs."]
+	quest.110922E9D424306B.title: "Executioner: 5,000 Mobs"
+	quest.110922E9D424306B.quest_desc: ["Kill 5,000 mobs."]
+	quest.4D308ACEFD3E34F7.title: "War Machine: 10,000 Mobs"
+	quest.4D308ACEFD3E34F7.quest_desc: ["Kill 10,000 mobs!"]
+	quest.1718DDF785D16A21.title: "1,000 Damage Dealt"
+	quest.1718DDF785D16A21.quest_desc: ["Deal 1,000 HP damage (10,000 raw stat)."]
+	quest.736D084C92720E32.title: "5,000 Damage Dealt"
+	quest.736D084C92720E32.quest_desc: ["Deal 5,000 HP damage (50,000 raw stat)."]
+	quest.5AF9CAE7B6004FF0.title: "25,000 Damage Dealt"
+	quest.5AF9CAE7B6004FF0.quest_desc: ["Deal 25,000 HP damage (250,000 raw stat)."]
+	quest.7F7C8BD4D8ECBF37.title: "100,000 Damage Dealt"
+	quest.7F7C8BD4D8ECBF37.quest_desc: ["Deal 100,000 HP damage (1,000,000 raw stat)!"]
+	quest.21E8BC34DBA4A548.title: "Walk: 5 km"
+	quest.21E8BC34DBA4A548.quest_desc: ["Walk 5,000 blocks."]
+	quest.27BAB6EF7D7912DF.title: "Hike: 25 km"
+	quest.27BAB6EF7D7912DF.quest_desc: ["Walk 25,000 blocks."]
+	quest.60E255BAE1F80EFD.title: "Pilgrim: 100 km"
+	quest.60E255BAE1F80EFD.quest_desc: ["Walk 100,000 blocks!"]
+	quest.1595E6B95CC148D8.title: "Sprint: 5 km"
+	quest.1595E6B95CC148D8.quest_desc: ["Sprint 5,000 blocks."]
+	quest.3C2A8E49EF3A0643.title: "Marathon: 25 km"
+	quest.3C2A8E49EF3A0643.quest_desc: ["Sprint 25,000 blocks."]
+	quest.7C6D3CB36C850CBD.title: "Ultramarathon: 100 km"
+	quest.7C6D3CB36C850CBD.quest_desc: ["Sprint 100,000 blocks!"]
+	quest.2821C4747BA40947.title: "Jumper: 1,000"
+	quest.2821C4747BA40947.quest_desc: ["Jump 1,000 times."]
+	quest.0DAD5CF34671BE4C.title: "Rabbit: 10,000"
+	quest.0DAD5CF34671BE4C.quest_desc: ["Jump 10,000 times."]
+	quest.4655F26D1FEF4DA0.title: "Bouncer: 50,000"
+	quest.4655F26D1FEF4DA0.quest_desc: ["Jump 50,000 times!"]
+	quest.5A8E83C45C5E707A.title: "Toughness: 1 Death"
+	quest.5A8E83C45C5E707A.quest_desc: ["Your first death. Have a consolation case."]
+	quest.218B4434BCD5AE21.title: "Toughness: 10 Deaths"
+	quest.218B4434BCD5AE21.quest_desc: ["Ten down. Keep pushing forward!"]
+	quest.7789937002A3A069.title: "Immortal? 50 Deaths"
+	quest.7789937002A3A069.quest_desc: ["Fifty deaths — true dedication."]
 }

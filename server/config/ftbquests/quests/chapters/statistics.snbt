@@ -1,0 +1,1026 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "statistics"
+	group: "109C2F5A861C0A8B"
+	icon: {
+		id: "kubejs:cs2_case"
+	}
+	id: "6C2FFD4477D6108B"
+	images: [ ]
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "kubejs:cs2_case"
+			}
+			id: "3404675A0E424144"
+			rewards: [
+				{
+					count: 1
+					id: "29A58D76EC4D75AB"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "165818E8508E8E67"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			can_repeat: true
+			icon: {
+				id: "kubejs:cs2_case"
+			}
+			id: "309C71DA695E7095"
+			rewards: [
+				{
+					count: 1
+					id: "69EBB4A04B898B84"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				consume_items: true
+				id: "6AD79DBD13E68094"
+				item: { count: 4, id: "kubejs:coin_common" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			can_repeat: true
+			icon: {
+				id: "kubejs:cs2_case"
+			}
+			id: "16128A7A5F3F6961"
+			rewards: [
+				{
+					count: 3
+					id: "6331561D096F3D41"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				consume_items: true
+				id: "0136E526D9853C8E"
+				item: { count: 2, id: "kubejs:coin_rare" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.5d
+		}
+		{
+			can_repeat: true
+			icon: {
+				id: "kubejs:cs2_case"
+			}
+			id: "32DC890757C17CBB"
+			rewards: [
+				{
+					count: 5
+					id: "64ABA2FB0D26746C"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.2d
+			tasks: [{
+				consume_items: true
+				id: "23284AFE736C64F3"
+				item: { count: 1, id: "kubejs:coin_legendary" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "5C1DB10243C72C16"
+			rewards: [
+				{
+					count: 1
+					id: "7C94B923FD544D6F"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "51816EB969DC915B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "70BF338BD09D5FA4"
+				stat: "minecraft:play_time"
+				type: "stat"
+				value: 72000
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C1DB10243C72C16"]
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "39535F4576679CD1"
+			rewards: [
+				{
+					count: 1
+					id: "30D85A00356367CA"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "541F615602226472"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "762DF35814B4C1C3"
+				stat: "minecraft:play_time"
+				type: "stat"
+				value: 360000
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39535F4576679CD1"]
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "5A0143959D08D81E"
+			rewards: [
+				{
+					count: 2
+					id: "5B279C28B83646B7"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "1A13D4FA70F36581"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "3AD8B73CADF62D59"
+				stat: "minecraft:play_time"
+				type: "stat"
+				value: 1080000
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5A0143959D08D81E"]
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "50D97D5AD50ADAD3"
+			rewards: [
+				{
+					count: 2
+					id: "488E7A3A4F8D26EB"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "10A82D57A3BB205A"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "040CC6BD36286500"
+				stat: "minecraft:play_time"
+				type: "stat"
+				value: 2160000
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["50D97D5AD50ADAD3"]
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "10FD9924FC50E731"
+			rewards: [
+				{
+					count: 3
+					id: "084440146610481E"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "472D72CA52F551D8"
+					type: "xp"
+					xp: 750
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "1F98FF5D7AC256CC"
+				stat: "minecraft:play_time"
+				type: "stat"
+				value: 4320000
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["10FD9924FC50E731"]
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "310DA7A7EBA20C1F"
+			rewards: [
+				{
+					count: 5
+					id: "30E219B487C28324"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "130BCA35C5277C50"
+					item: {
+						count: 1
+						id: "kubejs:coin_mythic"
+					}
+					type: "item"
+				}
+				{
+					id: "475526A7DA8FC618"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "502179910DB2D292"
+				stat: "minecraft:play_time"
+				type: "stat"
+				value: 7200000
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			icon: {
+				id: "minecraft:netherite_sword"
+			}
+			id: "667B266CF381469B"
+			rewards: [
+				{
+					count: 1
+					id: "00E0A1C864452271"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "6BB29D981DD3A919"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "58BD11C2BA61CA99"
+				stat: "minecraft:mob_kills"
+				type: "stat"
+				value: 100
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["667B266CF381469B"]
+			icon: {
+				id: "minecraft:netherite_sword"
+			}
+			id: "4B4C479E9EA58590"
+			rewards: [
+				{
+					count: 1
+					id: "46FA00DF84CF22CB"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "3EDB674A97AEED17"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "65616311C2158492"
+				stat: "minecraft:mob_kills"
+				type: "stat"
+				value: 500
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4B4C479E9EA58590"]
+			icon: {
+				id: "minecraft:netherite_sword"
+			}
+			id: "2ACA22AA692C4ECB"
+			rewards: [
+				{
+					count: 2
+					id: "60E7C2CC3ECD5D1D"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "33B387ED6115EABD"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "7A5168587BDBCC8F"
+				stat: "minecraft:mob_kills"
+				type: "stat"
+				value: 1500
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2ACA22AA692C4ECB"]
+			icon: {
+				id: "minecraft:netherite_sword"
+			}
+			id: "110922E9D424306B"
+			rewards: [
+				{
+					count: 3
+					id: "63A3E0E14762AEE6"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "3A0E6B5FD523CB07"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "34052F58C2DADA5A"
+				stat: "minecraft:mob_kills"
+				type: "stat"
+				value: 5000
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["110922E9D424306B"]
+			icon: {
+				id: "minecraft:netherite_sword"
+			}
+			id: "4D308ACEFD3E34F7"
+			rewards: [
+				{
+					count: 5
+					id: "348B7BCB37BC5FA1"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "2B97439711506CF1"
+					item: {
+						count: 1
+						id: "kubejs:coin_mythic"
+					}
+					type: "item"
+				}
+				{
+					id: "0518FC9B2884F1A4"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "318DFE838E10EFEF"
+				stat: "minecraft:mob_kills"
+				type: "stat"
+				value: 10000
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			icon: {
+				id: "minecraft:diamond_axe"
+			}
+			id: "1718DDF785D16A21"
+			rewards: [
+				{
+					count: 1
+					id: "5EB70C2E917D3AF8"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "6657772A1BA73724"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "0B34BA56FA570FF5"
+				stat: "minecraft:damage_dealt"
+				type: "stat"
+				value: 10000
+			}]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1718DDF785D16A21"]
+			icon: {
+				id: "minecraft:diamond_axe"
+			}
+			id: "736D084C92720E32"
+			rewards: [
+				{
+					count: 1
+					id: "7AA50DB0ABB38D7E"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "7C6C1D70656E373E"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "2118940A63E13809"
+				stat: "minecraft:damage_dealt"
+				type: "stat"
+				value: 50000
+			}]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["736D084C92720E32"]
+			icon: {
+				id: "minecraft:diamond_axe"
+			}
+			id: "5AF9CAE7B6004FF0"
+			rewards: [
+				{
+					count: 2
+					id: "2364EE94542A4C34"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "5CCABB62E3E970D0"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "6841CFF9B7321AFF"
+				stat: "minecraft:damage_dealt"
+				type: "stat"
+				value: 250000
+			}]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5AF9CAE7B6004FF0"]
+			icon: {
+				id: "minecraft:diamond_axe"
+			}
+			id: "7F7C8BD4D8ECBF37"
+			rewards: [
+				{
+					count: 4
+					id: "2E1E22C3D772603B"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "0266004A719E8C9B"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "67055E79EF2D14ED"
+				stat: "minecraft:damage_dealt"
+				type: "stat"
+				value: 1000000
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			icon: {
+				id: "minecraft:leather_boots"
+			}
+			id: "21E8BC34DBA4A548"
+			rewards: [
+				{
+					count: 1
+					id: "496464D9FDC7D529"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "12A06CFB17645390"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "6E57272DAFCD618C"
+				stat: "minecraft:walk_one_cm"
+				type: "stat"
+				value: 500000
+			}]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["21E8BC34DBA4A548"]
+			icon: {
+				id: "minecraft:leather_boots"
+			}
+			id: "27BAB6EF7D7912DF"
+			rewards: [
+				{
+					count: 2
+					id: "54971FCA4F6388C8"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "07EA3B9E263DE6D9"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "071563625E6405B4"
+				stat: "minecraft:walk_one_cm"
+				type: "stat"
+				value: 2500000
+			}]
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["27BAB6EF7D7912DF"]
+			icon: {
+				id: "minecraft:leather_boots"
+			}
+			id: "60E255BAE1F80EFD"
+			rewards: [
+				{
+					count: 3
+					id: "7F9B9256BDA7F383"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "7ED45A4AE4362278"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "1CA469A962720A12"
+				stat: "minecraft:walk_one_cm"
+				type: "stat"
+				value: 10000000
+			}]
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			icon: {
+				id: "minecraft:golden_boots"
+			}
+			id: "1595E6B95CC148D8"
+			rewards: [
+				{
+					count: 1
+					id: "4006FC94B7FE9982"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "4DDEC3057A2DD06B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "3008D316D7BC4308"
+				stat: "minecraft:sprint_one_cm"
+				type: "stat"
+				value: 500000
+			}]
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["1595E6B95CC148D8"]
+			icon: {
+				id: "minecraft:golden_boots"
+			}
+			id: "3C2A8E49EF3A0643"
+			rewards: [
+				{
+					count: 2
+					id: "68561981690D64E6"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "628EB4AA540DF773"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "276084622362D487"
+				stat: "minecraft:sprint_one_cm"
+				type: "stat"
+				value: 2500000
+			}]
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C2A8E49EF3A0643"]
+			icon: {
+				id: "minecraft:golden_boots"
+			}
+			id: "7C6D3CB36C850CBD"
+			rewards: [
+				{
+					count: 3
+					id: "164B0C0F106B7C01"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "232582815F0F5881"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "36C12E26F3E5B810"
+				stat: "minecraft:sprint_one_cm"
+				type: "stat"
+				value: 10000000
+			}]
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			icon: {
+				id: "minecraft:rabbit_foot"
+			}
+			id: "2821C4747BA40947"
+			rewards: [
+				{
+					count: 1
+					id: "1134246A3477B09C"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "081D85F780E210EE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "4F6D592AED566FA9"
+				stat: "minecraft:jump"
+				type: "stat"
+				value: 1000
+			}]
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["2821C4747BA40947"]
+			icon: {
+				id: "minecraft:rabbit_foot"
+			}
+			id: "0DAD5CF34671BE4C"
+			rewards: [
+				{
+					count: 1
+					id: "497648AD07348ABF"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "249FFF7841EC9B5B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "07D4CC6A524BEE07"
+				stat: "minecraft:jump"
+				type: "stat"
+				value: 10000
+			}]
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["0DAD5CF34671BE4C"]
+			icon: {
+				id: "minecraft:rabbit_foot"
+			}
+			id: "4655F26D1FEF4DA0"
+			rewards: [
+				{
+					count: 3
+					id: "1191CEB05BA609EB"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "6297E99310E5B7C1"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "39A9310D71EA76F6"
+				stat: "minecraft:jump"
+				type: "stat"
+				value: 50000
+			}]
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			icon: {
+				id: "minecraft:skeleton_skull"
+			}
+			id: "5A8E83C45C5E707A"
+			rewards: [
+				{
+					count: 1
+					id: "603A71901DBC3F8E"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "7490A9D67B130A71"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "12FE6AF2A6F1C815"
+				stat: "minecraft:deaths"
+				type: "stat"
+				value: 1
+			}]
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5A8E83C45C5E707A"]
+			icon: {
+				id: "minecraft:skeleton_skull"
+			}
+			id: "218B4434BCD5AE21"
+			rewards: [
+				{
+					count: 1
+					id: "67B01EC5C759EE8A"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "603050D49B4E427B"
+					type: "xp"
+					xp: 75
+				}
+			]
+			shape: "rsquare"
+			size: 1.0d
+			tasks: [{
+				id: "0CDC1CFE06EAAA92"
+				stat: "minecraft:deaths"
+				type: "stat"
+				value: 10
+			}]
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["218B4434BCD5AE21"]
+			icon: {
+				id: "minecraft:skeleton_skull"
+			}
+			id: "7789937002A3A069"
+			rewards: [
+				{
+					count: 2
+					id: "26C151E011CCC1B0"
+					item: {
+						count: 1
+						id: "kubejs:cs2_case"
+					}
+					type: "item"
+				}
+				{
+					id: "6DFABF724FB0B0A3"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "6810A91F599BB31D"
+				stat: "minecraft:deaths"
+				type: "stat"
+				value: 50
+			}]
+			x: 4.0d
+			y: 12.0d
+		}
+	]
+}

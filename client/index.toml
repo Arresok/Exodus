@@ -1433,6 +1433,10 @@ file = "config/ftbquests/quests/chapters/spectrum.snbt"
 hash = "8b652ee4d3ca66497c43c979fb9f4d3b522ead6fff91353a0cddbdc0aeb5c5f3"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/statistics.snbt"
+hash = "c07fbe34fdcb2d536ee27e9b94390ccf7526cd11ae662d75a5a0521457ce2392"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/thaumaturge.snbt"
 hash = "998005fa68830a1c492c86b07261fefaf1d55c215aadd08f197937ae5a43bcb2"
 
@@ -1458,11 +1462,11 @@ hash = "4277dad772f46bbf6797cba579fa926c72da98e1a7ddfe51fb1cae1a0ef409d9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "8b83df99d09e6f1385bf6879aaddb4ce5382d613fabdb086cde2d1da4d8251b3"
+hash = "2bd848d441d51d9a0e6a64818319d9e6b3b73de7e33dfd9ff891c511880727e1"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "93616269eec10a2f0a14bda84e7935446fd27b63f23d7587ecaf43bb4008570c"
+hash = "3dfb3f93648f759799ff9826aaa4813ce611f71516c1715333e6f046877a0ee5"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/03bb29b3440fae7d.snbt"
@@ -3162,11 +3166,11 @@ hash = "49800b3eb77b84b4b5baacdb6f56f6b5253af41dd63e5ce1ae4ad974633b7956"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "e854e51a904f2593199a29f014051adfb712267244e104dc7be37b89f5e5f487"
+hash = "1b9c4d682768ba6bbd3ec29c73869e37eb72a09ef8861802ccf297b58950abad"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ru_ru.json"
-hash = "354f9adab2ca72921fd3ddea1c533b872390ab91739f86862dee9cdea72ade67"
+hash = "bc147ec052899aad47780cd2f2a01879736d7aa7167f1d78bd9ab2574a301c47"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ark_thruster_emissive.json"
@@ -4475,6 +4479,10 @@ hash = "48486cf72bd505743f8949dac816d5d5dd5352f323d803bbcdd97a1cdd8b80ec"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/cryostasis_module_glow.png.mcmeta"
 hash = "df7afecf16dc7434598d73f0f86b87582598f83a8e7adcdcad2e3c3e85b2a67c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/cs2_case.png"
+hash = "5caba607c588740d658e73fe62526862faea6c47f8ff77e3aeb7abfbd4a765c7"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/dark_matter.png"
@@ -9913,6 +9921,10 @@ file = "kubejs/client_scripts/capes.js"
 hash = "7e6a745926881a3257df50abf048f3008df003f48827032bbd02769e2f45f73e"
 
 [[files]]
+file = "kubejs/client_scripts/cs2_case_tooltip.js"
+hash = "f51ed3ab33ec31c8de976ef7b53ca7f00553684808dac925cb25e9636f4e82c9"
+
+[[files]]
 file = "kubejs/client_scripts/deposit_tooltips.js"
 hash = "7a8c6ee62452dea81bbfb5470536836a0393ae57b079f2edc03e091fd03ee431"
 
@@ -13357,6 +13369,10 @@ file = "kubejs/server_scripts/mods/createoreexcavation.js"
 hash = "940b42c0d40b9687a193f0becd845927f652cf78b18c63daababbe8fc8181988"
 
 [[files]]
+file = "kubejs/server_scripts/mods/cs2_skins_progression.js"
+hash = "8032427c4d3e016630e690757d42c01865b5935bd0c60f4ce1dd30b7e7fb1231"
+
+[[files]]
 file = "kubejs/server_scripts/mods/elevators.js"
 hash = "18f31c9e68d51e6da1af400da33b8aac11a48fe261f547e5010b5f11a84e7e75"
 
@@ -13901,6 +13917,10 @@ file = "kubejs/startup_scripts/statech/collapse.js"
 hash = "38edda48bf06e0d9f0c0d5db1ba3fd38a270c1203133590527983e92211e3df3"
 
 [[files]]
+file = "kubejs/startup_scripts/statech/cs2_case.js"
+hash = "7ff4798a7399b8060d38026808b1c5e4b1f3f7ef3613addf69cc4aaa8bb1bef8"
+
+[[files]]
 file = "kubejs/startup_scripts/statech/exodus.js"
 hash = "c58802e374279673f08fa7d99a7e1efa6ebd9183ca3ad7ba05babeb0a07354a0"
 
@@ -13938,7 +13958,7 @@ hash = "aef38f05f408876914460ce4504d3330042e16100611edd8df8c8cf0379588d0"
 
 [[files]]
 file = "mcpskins/Exodus_CS2_Skins_Pack.zip"
-hash = "d734cc835cff60bb49de8204c6f759044cf20b6ac53122338ff37408feff8877"
+hash = "109a54689183f85e1410490791522a9e62c988694db5b0e48ded950373b10679"
 
 [[files]]
 file = "mcpskins/Exodus_Skins_Pack.zip"
