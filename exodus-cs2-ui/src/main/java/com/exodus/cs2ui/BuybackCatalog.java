@@ -30,7 +30,7 @@ public final class BuybackCatalog {
     ) {}
 
     public static final List<BuybackOffer> DEFAULT_OFFERS = List.of(
-            // ==================== COMMON (10) ====================
+            // ==================== COMMON (16) ====================
             new BuybackOffer("bb_iron", "minecraft:iron_ingot", 64, "Железный слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
             new BuybackOffer("bb_copper", "minecraft:copper_ingot", 64, "Медный слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
             new BuybackOffer("bb_coal", "minecraft:coal", 64, "Уголь", PlayerCS2Data.VCOIN_COMMON, 1, 0),
@@ -41,6 +41,12 @@ public final class BuybackCatalog {
             new BuybackOffer("bb_amethyst", "minecraft:amethyst_shard", 48, "Осколок аметиста", PlayerCS2Data.VCOIN_COMMON, 1, 0),
             new BuybackOffer("bb_steel", "modern_industrialization:steel_ingot", 32, "Стальной слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
             new BuybackOffer("bb_certus", "ae2:certus_quartz_crystal", 32, "Истинный кварц", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            new BuybackOffer("bb_rotten_flesh", "minecraft:rotten_flesh", 64, "Гнилая плоть", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            new BuybackOffer("bb_gunpowder", "minecraft:gunpowder", 32, "Порох", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            new BuybackOffer("bb_corpse_maggot", "born_in_chaos_v1:corpse_maggot", 4, "Трупный опарыш", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            new BuybackOffer("bb_creepy_gift", "born_in_chaos_v1:creepy_gift", 4, "Жуткий подарок", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            new BuybackOffer("bb_creepy_nutcracker", "born_in_chaos_v1:creepy_nutcracker", 1, "Жуткий щелкунчик", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            new BuybackOffer("bb_spooky_snowman_head", "born_in_chaos_v1:spooky_snowman_head", 1, "Жуткая голова снеговика", PlayerCS2Data.VCOIN_COMMON, 1, 0),
 
             // ==================== RARE (10) ====================
             new BuybackOffer("bb_fluix", "ae2:fluix_crystal", 32, "Флюисовый кристалл", PlayerCS2Data.VCOIN_COMMON, 2, 0),
