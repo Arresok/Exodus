@@ -175,7 +175,13 @@ let collapseMeteorTick = (server) => {
         if (grief) collapseCommand(server, `execute in minecraft:overworld positioned ${meteor.x + 0.5} ${meteor.y + 0.5} ${meteor.z + 0.5} run kill @e[type=minecraft:item,distance=..10,nbt={Age:0s}]`);
         if (grief) {
             let crater = collapseColumn(level, meteor.x, meteor.z);
-            if (crater && !collapseWet(level, crater)) level.getBlock(meteor.x, crater.y - 1, meteor.z).set('minecraft:magma_block');
+            if (crater && !collapseWet(level, crater)) {
+                let impactBlock = level.getBlock(meteor.x, crater.y - 1, meteor.z);
+                let impactId = String(impactBlock.id || '');
+                if (!/(^|:|_)(glass|window)($|_)/.test(impactId) && !impactBlock.hasTag('c:glass_blocks') && !impactBlock.hasTag('c:glass_panes')) {
+                    impactBlock.set('minecraft:magma_block');
+                }
+            }
             // scorched ground around a lone meteor's crater
             if (!meteor.small) for (let i = 0; i < 14; i++) {
                 let a = Math.random() * Math.PI * 2, r = 2 + Math.random() * 3;

@@ -13334,7 +13334,7 @@ hash = "244d01b3523b21e37d82aea1c14ee8e7e6f78a013e46d4f6bd3e47d4c36abe1a"
 
 [[files]]
 file = "kubejs/server_scripts/collapse.js"
-hash = "f6f7c3a7b9999fe048e144a0a535f53a22059a33f0a4634ad62a5dc484ad12a5"
+hash = "a09892a4a739ff198cf62a3b2aa35a2f832d40f0cac965e0646d38036b64275d"
 
 [[files]]
 file = "kubejs/server_scripts/dev.js"
@@ -13995,6 +13995,10 @@ hash = "472fafe4a447622eb6be0d7e1c100af90b7402e6b008f4d8fd8eda18c53ed599"
 [[files]]
 file = "kubejs/startup_scripts/modern_industrialization/multiblocks/telescope.js"
 hash = "a330788f24425ab77c78e505ad66c5cf7c68880e1e277d360876c49bc04aef1c"
+
+[[files]]
+file = "kubejs/startup_scripts/statech/blastproof_glass.js"
+hash = "e33ca3cae04bceb2434199ca455b8e94f9c8e2326a255ed94ef65f4b7a3e839c"
 
 [[files]]
 file = "kubejs/startup_scripts/statech/blocks.js"
