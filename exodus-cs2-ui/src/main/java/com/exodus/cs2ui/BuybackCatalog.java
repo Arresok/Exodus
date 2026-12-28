@@ -30,40 +30,40 @@ public final class BuybackCatalog {
     ) {}
 
     public static final List<BuybackOffer> DEFAULT_OFFERS = List.of(
-            // ==================== COMMON (16) ====================
-            new BuybackOffer("bb_iron", "minecraft:iron_ingot", 64, "Железный слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_copper", "minecraft:copper_ingot", 64, "Медный слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_coal", "minecraft:coal", 64, "Уголь", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_redstone", "minecraft:redstone", 64, "Редстоун", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_lapis", "minecraft:lapis_lazuli", 64, "Лазурит", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_gold", "minecraft:gold_ingot", 32, "Золотой слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_quartz", "minecraft:quartz", 48, "Кварц Незера", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_amethyst", "minecraft:amethyst_shard", 48, "Осколок аметиста", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_steel", "modern_industrialization:steel_ingot", 32, "Стальной слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_certus", "ae2:certus_quartz_crystal", 32, "Истинный кварц", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_rotten_flesh", "minecraft:rotten_flesh", 64, "Гнилая плоть", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_gunpowder", "minecraft:gunpowder", 32, "Порох", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_corpse_maggot", "born_in_chaos_v1:corpse_maggot", 4, "Трупный опарыш", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_creepy_gift", "born_in_chaos_v1:creepy_gift", 4, "Жуткий подарок", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_creepy_nutcracker", "born_in_chaos_v1:creepy_nutcracker", 1, "Жуткий щелкунчик", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new BuybackOffer("bb_spooky_snowman_head", "born_in_chaos_v1:spooky_snowman_head", 1, "Жуткая голова снеговика", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            // ==================== COMMON (17) ====================
+            new BuybackOffer("bb_iron", "minecraft:iron_ingot", 64, "Железный слиток", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_copper", "minecraft:copper_ingot", 64, "Медный слиток", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_coal", "minecraft:coal", 64, "Уголь", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_redstone", "minecraft:redstone", 64, "Редстоун", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_lapis", "minecraft:lapis_lazuli", 64, "Лазурит", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_gold", "minecraft:gold_ingot", 32, "Золотой слиток", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_quartz", "minecraft:quartz", 48, "Кварц Незера", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_amethyst", "minecraft:amethyst_shard", 48, "Осколок аметиста", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_steel", "modern_industrialization:steel_ingot", 32, "Стальной слиток", PlayerCS2Data.VCOIN_COMMON, 5, 0),
+            new BuybackOffer("bb_certus", "ae2:certus_quartz_crystal", 32, "Истинный кварц", PlayerCS2Data.VCOIN_COMMON, 5, 0),
+            new BuybackOffer("bb_fluix", "ae2:fluix_crystal", 32, "Флюисовый кристалл", PlayerCS2Data.VCOIN_COMMON, 6, 0),
+            new BuybackOffer("bb_rotten_flesh", "minecraft:rotten_flesh", 64, "Гнилая плоть", PlayerCS2Data.VCOIN_COMMON, 3, 0),
+            new BuybackOffer("bb_gunpowder", "minecraft:gunpowder", 32, "Порох", PlayerCS2Data.VCOIN_COMMON, 3, 0),
+            new BuybackOffer("bb_corpse_maggot", "born_in_chaos_v1:corpse_maggot", 4, "Трупный опарыш", PlayerCS2Data.VCOIN_COMMON, 2, 0),
+            new BuybackOffer("bb_creepy_gift", "born_in_chaos_v1:creepy_gift", 4, "Жуткий подарок", PlayerCS2Data.VCOIN_COMMON, 3, 0),
+            new BuybackOffer("bb_creepy_nutcracker", "born_in_chaos_v1:creepy_nutcracker", 1, "Жуткий щелкунчик", PlayerCS2Data.VCOIN_COMMON, 3, 0),
+            new BuybackOffer("bb_spooky_snowman_head", "born_in_chaos_v1:spooky_snowman_head", 1, "Жуткая голова снеговика", PlayerCS2Data.VCOIN_COMMON, 4, 0),
 
-            // ==================== RARE (10) ====================
-            new BuybackOffer("bb_fluix", "ae2:fluix_crystal", 32, "Флюисовый кристалл", PlayerCS2Data.VCOIN_COMMON, 2, 0),
-            new BuybackOffer("bb_proc_calc", "ae2:calculation_processor", 16, "Вычисл. процессор", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_proc_eng", "ae2:engineering_processor", 16, "Инженерный процессор", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_proc_logic", "ae2:logic_processor", 16, "Логический процессор", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_diamond", "minecraft:diamond", 16, "Алмаз", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_emerald", "minecraft:emerald", 24, "Изумруд", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_scrap", "minecraft:netherite_scrap", 4, "Незеритовый лом", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_wither_skull", "minecraft:wither_skeleton_skull", 6, "Череп иссушителя", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_titanium", "modern_industrialization:titanium_ingot", 16, "Титановый слиток", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new BuybackOffer("bb_iridium", "modern_industrialization:iridium_ingot", 8, "Иридиевый слиток", PlayerCS2Data.VCOIN_RARE, 1, 1),
+            // ==================== RARE (9) ====================
+            new BuybackOffer("bb_proc_calc", "ae2:calculation_processor", 16, "Вычисл. процессор", PlayerCS2Data.VCOIN_RARE, 2, 1),
+            new BuybackOffer("bb_proc_eng", "ae2:engineering_processor", 16, "Инженерный процессор", PlayerCS2Data.VCOIN_RARE, 2, 1),
+            new BuybackOffer("bb_proc_logic", "ae2:logic_processor", 16, "Логический процессор", PlayerCS2Data.VCOIN_RARE, 2, 1),
+            new BuybackOffer("bb_diamond", "minecraft:diamond", 16, "Алмаз", PlayerCS2Data.VCOIN_RARE, 3, 1),
+            new BuybackOffer("bb_emerald", "minecraft:emerald", 24, "Изумруд", PlayerCS2Data.VCOIN_RARE, 3, 1),
+            new BuybackOffer("bb_scrap", "minecraft:netherite_scrap", 4, "Незеритовый лом", PlayerCS2Data.VCOIN_RARE, 3, 1),
+            new BuybackOffer("bb_wither_skull", "minecraft:wither_skeleton_skull", 6, "Череп иссушителя", PlayerCS2Data.VCOIN_RARE, 3, 1),
+            new BuybackOffer("bb_titanium", "modern_industrialization:titanium_ingot", 16, "Титановый слиток", PlayerCS2Data.VCOIN_RARE, 3, 1),
+            new BuybackOffer("bb_iridium", "modern_industrialization:iridium_ingot", 8, "Иридиевый слиток", PlayerCS2Data.VCOIN_RARE, 4, 1),
 
             // ==================== LEGENDARY (3) — NO ELYTRA! ====================
-            new BuybackOffer("bb_netherite", "minecraft:netherite_ingot", 2, "Незеритовый слиток", PlayerCS2Data.VCOIN_LEGENDARY, 1, 2),
-            new BuybackOffer("bb_nether_star", "minecraft:nether_star", 2, "Звезда Незера", PlayerCS2Data.VCOIN_LEGENDARY, 1, 2),
-            new BuybackOffer("bb_heavy_core", "minecraft:heavy_core", 1, "Тяжёлое ядро", PlayerCS2Data.VCOIN_LEGENDARY, 1, 2)
+            new BuybackOffer("bb_netherite", "minecraft:netherite_ingot", 2, "Незеритовый слиток", PlayerCS2Data.VCOIN_LEGENDARY, 2, 2),
+            new BuybackOffer("bb_nether_star", "minecraft:nether_star", 2, "Звезда Незера", PlayerCS2Data.VCOIN_LEGENDARY, 3, 2),
+            new BuybackOffer("bb_heavy_core", "minecraft:heavy_core", 1, "Тяжёлое ядро", PlayerCS2Data.VCOIN_LEGENDARY, 2, 2)
     );
 
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();

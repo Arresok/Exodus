@@ -1030,7 +1030,7 @@ hash = "cd338da9c9780f09c533806f8d61a5678a52a071cfd6e5a0a74530897b281763"
 
 [[files]]
 file = "config/exodus_cs2_buyback.json"
-hash = "e8392181abfa6dac56b9da7edd4daeae7b5cf3cc0033591d409ff8eaff2233a0"
+hash = "f3615c4dd5cfe4d8d7d0d0f5f8e6dba2227e7f5e80f483a583fb4c3593d82984"
 
 [[files]]
 file = "config/exodus_cs2_shop.json"
@@ -14746,7 +14746,7 @@ hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
 
 [[files]]
 file = "mods/exodus_cs2_ui-1.0.0.jar"
-hash = "0ab0c9ab8b35cd9473640a2fef32104c3441dd2bbba80e7a01a559792998801d"
+hash = "8588cfe725b63bc556288f66f70a1475af593cd3564d2a0e9ae1616949df74e1"
 
 [[files]]
 file = "mods/exposure-neoforge-1.21.1-1.9.19.jar"
