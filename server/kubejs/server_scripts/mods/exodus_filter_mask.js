@@ -46,15 +46,25 @@ function efmInitHolders() {
     }
 }
 
+let efmMaskItem = null;
+
 function efmHasMaskEquipped(player) {
     try {
+        if (efmMaskItem === null) {
+            efmMaskItem = $EFM_BuiltInRegistries.ITEM.get($EFM_ResourceLocation.parse(EFM_ITEM_ID));
+        }
         let invOpt = $EFM_CuriosApi.getCuriosInventory(player);
         if (!invOpt || !invOpt.isPresent()) return false;
-        let inv = invOpt.get();
-        return Boolean(inv.isEquipped((stack) => {
-            if (!stack || stack.isEmpty()) return false;
-            return String($EFM_BuiltInRegistries.ITEM.getKey(stack.getItem())) === EFM_ITEM_ID;
-        }));
+        let equipped = invOpt.get().getEquippedCurios();
+        if (!equipped) return false;
+        let count = equipped.getSlots();
+        for (let i = 0; i < count; i++) {
+            let stack = equipped.getStackInSlot(i);
+            if (stack && !stack.isEmpty() && stack.getItem() == efmMaskItem) {
+                return true;
+            }
+        }
+        return false;
     } catch (e) {
         return false;
     }

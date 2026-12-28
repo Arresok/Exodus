@@ -13478,7 +13478,7 @@ hash = "c4a7ea0e5e02a02c2dcccf73dd90cc33c94422c438b0bc5d49799df006eff37b"
 
 [[files]]
 file = "kubejs/server_scripts/mods/exodus_filter_mask.js"
-hash = "70fc3471ff7db6ddc9bb5a0977e5c3d977fabfbc0cbeb95652b4793a38eb54cd"
+hash = "6f905a029c0fd0aecc44bbf76184a768ad31255e56156c1330330d05f25b1616"
 
 [[files]]
 file = "kubejs/server_scripts/mods/explorerscompass.js"
