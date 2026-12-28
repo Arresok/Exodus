@@ -42,6 +42,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.minechestplate.mcpskins.api.UnlockSource;
@@ -88,6 +89,7 @@ public final class ServerEventsHandler {
         bus.addListener(ServerEventsHandler::onPlayerLogin);
         bus.addListener(ServerEventsHandler::onPlayerLogout);
         bus.addListener(ServerEventsHandler::onServerTick);
+        bus.addListener((ServerStoppingEvent e) -> AirdropManager.onServerStopping(e.getServer()));
         bus.addListener(ServerEventsHandler::onRegisterCommands);
     }
 

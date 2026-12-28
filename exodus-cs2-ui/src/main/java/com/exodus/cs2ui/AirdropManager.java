@@ -61,6 +61,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -86,6 +87,7 @@ public final class AirdropManager {
         final ResourceKey<Level> dim;
         final BlockPos cratePos;
         final Set<BlockPos> protectedBlocks = new HashSet<>();
+        final Map<BlockPos, BlockState> originalPadBlocks = new LinkedHashMap<>();
         final Set<UUID> guardIds = new HashSet<>();
         final Set<UUID> participants = new HashSet<>();
         final ServerBossEvent bossBar;
@@ -172,6 +174,7 @@ public final class AirdropManager {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 BlockPos pad = spot.offset(dx, -1, dz);
+                drop.originalPadBlocks.put(pad.immutable(), level.getBlockState(pad));
                 level.setBlock(pad, Blocks.POLISHED_DEEPSLATE.defaultBlockState(), 3);
                 drop.protectedBlocks.add(pad.immutable());
             }
@@ -665,7 +668,7 @@ public final class AirdropManager {
         level.getServer().getPlayerList().broadcastSystemMessage(Component.literal(
                 "§a☢ [СБРОС ГРУЗА] §fВся охрана уничтожена! Контейнер на §e["
                         + drop.cratePos.getX() + ", " + drop.cratePos.getY() + ", " + drop.cratePos.getZ()
-                        + "] §fразблокирован на 5 минут!"
+                        + "] §fразблокирован на " + Math.max(1, ac.unlockedLifetimeMin()) + " мин.!"
         ), false);
     }
 
@@ -693,6 +696,12 @@ public final class AirdropManager {
                 + " §7(" + formatMmSs(sec) + ")";
     }
 
+    public static void onServerStopping(MinecraftServer server) {
+        if (active != null && server != null) {
+            cleanupActive(server, null);
+        }
+    }
+
     private static void cleanupActive(MinecraftServer server, String msg) {
         ActiveAirdrop drop = active;
         active = null;
@@ -705,12 +714,23 @@ public final class AirdropManager {
                 Entity e = level.getEntity(gid);
                 if (e != null) e.discard();
             }
-            if (!drop.unlocked) {
-                // Remove locked barrel so nothing leaks
-                if (level.getBlockState(drop.cratePos).is(Blocks.BARREL)) {
-                    level.setBlock(drop.cratePos, Blocks.AIR.defaultBlockState(), 3);
+            // Clear leftover loot before removing the barrel so items don't burst out
+            if (level.getBlockEntity(drop.cratePos) instanceof BarrelBlockEntity barrel) {
+                barrel.clearContent();
+                barrel.setChanged();
+            }
+            if (level.getBlockState(drop.cratePos).is(Blocks.BARREL)) {
+                level.setBlock(drop.cratePos, Blocks.AIR.defaultBlockState(), 3);
+            }
+            // Restore the original 3x3 blocks under the drop pad
+            for (Map.Entry<BlockPos, BlockState> entry : drop.originalPadBlocks.entrySet()) {
+                if (level.getBlockState(entry.getKey()).is(Blocks.POLISHED_DEEPSLATE)) {
+                    level.setBlock(entry.getKey(), entry.getValue(), 3);
                 }
             }
+            level.sendParticles(ParticleTypes.LARGE_SMOKE,
+                    drop.cratePos.getX() + 0.5, drop.cratePos.getY() + 0.5, drop.cratePos.getZ() + 0.5,
+                    18, 0.5, 0.4, 0.5, 0.03);
         }
         if (msg != null && !msg.isBlank()) {
             server.getPlayerList().broadcastSystemMessage(Component.literal("§7[Сброс груза] " + msg), false);
