@@ -64,4 +64,11 @@ public final class ExodusCS2Client {
             cs2.onCaseResult(winnerSkinId, allOwned, message);
         }
     }
+
+    public static void handleMultiCaseResult(String winnerIdsCsv, int compCount, String message) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof ExodusCS2Screen cs2) {
+            cs2.onMultiCaseResult(winnerIdsCsv, compCount, message);
+        }
+    }
 }

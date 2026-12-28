@@ -3,11 +3,11 @@
 // Handheld right-click version of javd:portal_block
 // -----------------------------------------
 
-const $TelerportUtils = Java.loadClass('com.unrealdinnerbone.javd.util.TelerportUtils');
-const $JAVDKeys = Java.loadClass('com.unrealdinnerbone.javd.JAVDRegistry$Keys');
-const $Level = Java.loadClass('net.minecraft.world.level.Level');
-const $BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
-const $Blocks = Java.loadClass('net.minecraft.world.level.block.Blocks');
+const $PVP_TelerportUtils = Java.loadClass('com.unrealdinnerbone.javd.util.TelerportUtils');
+const $PVP_JAVDKeys = Java.loadClass('com.unrealdinnerbone.javd.JAVDRegistry$Keys');
+const $PVP_Level = Java.loadClass('net.minecraft.world.level.Level');
+const $PVP_BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
+const $PVP_Blocks = Java.loadClass('net.minecraft.world.level.block.Blocks');
 
 const PORTABLE_VOID_DIM = 'javd:void';
 
@@ -93,7 +93,7 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
             }
         }
         // Fallback when no saved return point exists
-        $TelerportUtils.teleport(player, $Level.OVERWORLD, player.blockPosition(), false);
+        $PVP_TelerportUtils.teleport(player, $PVP_Level.OVERWORLD, player.blockPosition(), false);
         player.fallDistance = 0;
         playVoidPortalFx(server, name);
         player.displayClientMessage(Text.aqua('Возврат в Обычный мир...'), true);
@@ -122,12 +122,12 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
             const vpitch = data.getFloat('pvp_void_pitch');
 
             // Safety floor check
-            const floorPos = new $BlockPos(Math.floor(vx), Math.floor(vy) - 1, Math.floor(vz));
+            const floorPos = new $PVP_BlockPos(Math.floor(vx), Math.floor(vy) - 1, Math.floor(vz));
             if (
                 voidLevel.getBlockState(floorPos).isAir() &&
                 voidLevel.getBlockState(floorPos.below()).isAir()
             ) {
-                voidLevel.setBlockAndUpdate(floorPos, $Blocks.STONE.defaultBlockState());
+                voidLevel.setBlockAndUpdate(floorPos, $PVP_Blocks.STONE.defaultBlockState());
             }
 
             server.runCommandSilent(
@@ -143,7 +143,7 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
     }
 
     // First time (no saved Void anchor yet)
-    $TelerportUtils.teleport(player, $JAVDKeys.LEVEL, player.blockPosition(), true);
+    $PVP_TelerportUtils.teleport(player, $PVP_JAVDKeys.LEVEL, player.blockPosition(), true);
     if (String(player.level.dimension) === PORTABLE_VOID_DIM) {
         data.putBoolean('pvp_void_set', true);
         data.putDouble('pvp_void_x', player.x);

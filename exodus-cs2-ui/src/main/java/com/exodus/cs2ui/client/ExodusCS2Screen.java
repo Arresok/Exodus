@@ -27,17 +27,17 @@ import java.util.Map;
 import java.util.Random;
 
 public final class ExodusCS2Screen extends Screen {
-    // Deep Obsidian Black + Emerald Green Minimalist Palette
-    private static final int C_BG_WINDOW = 0xFF06080A;
-    private static final int C_BG_PANEL = 0xFF0B0E13;
-    private static final int C_BG_CARD = 0xFF11161D;
-    private static final int C_BG_CARD_HOV = 0xFF18212B;
-    private static final int C_BG_SELECTED = 0xFF12261C;
-    private static final int C_BORDER = 0xFF1D2630;
-    private static final int C_BORDER_STRONG = 0xFF283543;
-    private static final int C_TEXT = 0xFFF2F5F8;
-    private static final int C_MUTED = 0xFF7D8794;
-    private static final int C_DIM = 0xFF495360;
+    // Brighter Deep Black + Emerald Green Minimalist Palette
+    private static final int C_BG_WINDOW = 0xFF070A0D;
+    private static final int C_BG_PANEL = 0xFF0D1117;
+    private static final int C_BG_CARD = 0xFF141B24;
+    private static final int C_BG_CARD_HOV = 0xFF1D2734;
+    private static final int C_BG_SELECTED = 0xFF132D1F;
+    private static final int C_BORDER = 0xFF23303E;
+    private static final int C_BORDER_STRONG = 0xFF33475B;
+    private static final int C_TEXT = 0xFFF5F8FA;
+    private static final int C_MUTED = 0xFF9EAAB8;
+    private static final int C_DIM = 0xFF707E8E;
 
     private static final int C_ACCENT = 0xFF22C55E;
     private static final int C_ACCENT_BRIGHT = 0xFF4ADE80;
@@ -81,6 +81,7 @@ public final class ExodusCS2Screen extends Screen {
     private long spinStartMs = 0L;
     private int lastTickCardIdx = -1;
     private final List<SkinCatalog.SkinInfo> reelCards = new ArrayList<>();
+    private final List<SkinCatalog.SkinInfo> multiWonSkins = new ArrayList<>();
     private SkinCatalog.SkinInfo wonSkin = null;
     private String caseBannerMsg = "";
     private int caseBannerColor = C_ACCENT_BRIGHT;
@@ -270,11 +271,45 @@ public final class ExodusCS2Screen extends Screen {
             return;
         }
         buildSpinReel(winner);
+        this.multiWonSkins.clear();
         this.wonSkin = winner;
         this.spinning = true;
         this.spinStartMs = System.currentTimeMillis();
         this.lastTickCardIdx = -1;
         this.caseBannerMsg = "";
+    }
+
+    public void onMultiCaseResult(String winnerIdsCsv, int compCount, String message) {
+        this.awaitingServerRoll = false;
+        this.spinning = false;
+        this.wonSkin = null;
+        this.multiWonSkins.clear();
+        this.catalog = SkinCatalog.snapshot();
+
+        if (winnerIdsCsv != null && !winnerIdsCsv.isBlank()) {
+            String[] parts = winnerIdsCsv.split(",");
+            for (String id : parts) {
+                String trimmed = id.trim();
+                if (trimmed.isEmpty()) continue;
+                SkinCatalog.SkinInfo si = this.catalog.skinById().get(trimmed);
+                if (si != null) {
+                    this.multiWonSkins.add(si);
+                }
+            }
+        }
+
+        if (!this.multiWonSkins.isEmpty()) {
+            this.caseBannerMsg = "Открыто ×" + this.multiWonSkins.size() + (compCount > 0 ? " (+" + compCount + " комп.)" : "");
+            this.caseBannerColor = C_ACCENT_BRIGHT;
+            Minecraft.getInstance().getSoundManager().play(
+                    SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 0.7f)
+            );
+            setToast("Выбито скинов: " + this.multiWonSkins.size());
+        } else if (message != null && !message.isBlank()) {
+            this.caseBannerMsg = message;
+            this.caseBannerColor = C_ACCENT_BRIGHT;
+            setToast(message);
+        }
     }
 
     private void buildIdleReel() {
@@ -365,16 +400,27 @@ public final class ExodusCS2Screen extends Screen {
         return this.font.plainSubstrByWidth(s, Math.max(8, maxW - ew)) + ell;
     }
 
+    private void drawScaledItem(GuiGraphics g, ItemStack stack, float x, float y, float scale) {
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(x, y, 0.0f);
+        pose.scale(scale, scale, 1.0f);
+        g.renderItem(stack, 0, 0);
+        pose.popPose();
+    }
+
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
-        g.fillGradient(0, 0, this.width, this.height, 0xD8030406, 0xE605070A);
+        // Intentionally empty: super.render() calls renderBackground(), which would
+        // paint a dark veil on top of our window. We draw our backdrop once at the
+        // very start of render().
     }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         this.hits.clear();
         this.clippedHits.clear();
-        renderBackground(g, mx, my, pt);
+        g.fillGradient(0, 0, this.width, this.height, 0x9E040609, 0xB806080C);
 
         g.fill(this.winX, this.winY, this.winX + this.winW, this.winY + this.winH, C_BG_WINDOW);
         drawBorder(g, this.winX, this.winY, this.winW, this.winH, C_BORDER_STRONG);
@@ -672,7 +718,7 @@ public final class ExodusCS2Screen extends Screen {
                 g.fill(cx, sy + sh - 2, cx + cardW, sy + sh, SkinCatalog.rarityColor(s.rarityId()));
                 drawBorder(g, cx, sy, cardW, sh, sel ? C_ACCENT : C_BORDER);
 
-                g.renderItem(getSkinIcon(s.gunId(), s.id()), cx + cardW / 2 - 8, sy + 11);
+                drawScaledItem(g, getSkinIcon(s.gunId(), s.id()), cx + (cardW - 28) / 2.0f, sy + 9.0f, 1.75f);
                 g.drawString(this.font, owned ? "§a✔" : "§8✖", cx + cardW - 11, sy + 3, owned ? C_ACCENT_BRIGHT : C_DIM, false);
                 g.drawString(this.font, trimToWidth(shortFinish(s.name()), cardW - 8), cx + 4, sy + sh - 14, owned ? C_TEXT : C_MUTED, false);
 
@@ -768,11 +814,11 @@ public final class ExodusCS2Screen extends Screen {
             g.fill(px, py + cardH - 2, px + cardW, py + cardH, rCol);
             drawBorder(g, px, py, cardW, cardH, hov ? C_ACCENT : C_BORDER);
 
-            g.renderItem(getSkinIcon(s.gunId(), s.id()), px + 6, py + 8);
+            drawScaledItem(g, getSkinIcon(s.gunId(), s.id()), px + 5.0f, py + 4.0f, 1.5f);
             g.drawString(this.font, own ? "§a✔" : "§8✖", px + cardW - 12, py + 5, own ? C_ACCENT_BRIGHT : C_DIM, false);
-            g.drawString(this.font, trimToWidth(shortGun(s.name()), cardW - 38), px + 26, py + 8, C_MUTED, false);
-            g.drawString(this.font, trimToWidth(shortFinish(s.name()), cardW - 10), px + 6, py + 29, own ? C_TEXT : C_MUTED, false);
-            g.drawString(this.font, s.requiredKills() > 0 ? s.requiredKills() + " киллов" : "Кейс CS2", px + 6, py + 40, C_DIM, false);
+            g.drawString(this.font, trimToWidth(shortGun(s.name()), cardW - 44), px + 32, py + 9, C_MUTED, false);
+            g.drawString(this.font, trimToWidth(shortFinish(s.name()), cardW - 10), px + 6, py + 31, own ? C_TEXT : C_MUTED, false);
+            g.drawString(this.font, s.requiredKills() > 0 ? s.requiredKills() + " киллов" : "Кейс CS2", px + 6, py + 42, C_DIM, false);
 
             String tg = s.gunId();
             String ts = s.id();
@@ -797,7 +843,7 @@ public final class ExodusCS2Screen extends Screen {
         int y = this.bodyY;
         int w = this.bodyW;
 
-        int stageH = 136;
+        int stageH = 148;
         g.fill(x, y, x + w, y + stageH, C_BG_PANEL);
         drawBorder(g, x, y, w, stageH, C_BORDER);
 
@@ -808,92 +854,157 @@ public final class ExodusCS2Screen extends Screen {
         int reelX = x + 10;
         int reelY = y + 21;
         int reelW = w - 20;
-        int reelH = 76;
+        int reelH = 88;
         g.fill(reelX, reelY, reelX + reelW, reelY + reelH, 0xFF040608);
         drawBorder(g, reelX, reelY, reelW, reelH, C_BORDER_STRONG);
 
-        int cardW = 82;
-        int cardGap = 4;
-        int stepPx = cardW + cardGap;
-        int centerPx = reelX + reelW / 2;
-
-        if (this.spinning) {
-            long elapsed = System.currentTimeMillis() - this.spinStartMs;
-            double t = Math.min(1.0, elapsed / (double) ROULETTE_DURATION_MS);
-            double ease = 1.0 - Math.pow(1.0 - t, 3.0);
-            double targetOffset = ROULETTE_WINNER_INDEX * stepPx + (cardW / 2.0) - (reelW / 2.0);
-            this.spinOffsetPx = targetOffset * ease;
-
-            int curIdx = (int) Math.floor((this.spinOffsetPx + reelW / 2.0) / stepPx);
-            if (curIdx != this.lastTickCardIdx) {
-                this.lastTickCardIdx = curIdx;
-                float pitch = (float) (0.95 + 0.5 * t);
-                Minecraft.getInstance().getSoundManager().play(
-                        SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_HAT.value(), pitch, 0.5f)
-                );
+        if (!this.spinning && !this.multiWonSkins.isEmpty()) {
+            // 5-case multi-open showcase inside viewport
+            int count = this.multiWonSkins.size();
+            int mGap = 6;
+            int mCardW = (reelW - 12 - mGap * (count - 1)) / Math.max(1, count);
+            int mStartX = reelX + 6;
+            for (int i = 0; i < count; i++) {
+                SkinCatalog.SkinInfo s = this.multiWonSkins.get(i);
+                int cx = mStartX + i * (mCardW + mGap);
+                int cy = reelY + 5;
+                int ch = reelH - 10;
+                int rCol = SkinCatalog.rarityColor(s.rarityId());
+                boolean hov = mx >= cx && mx < cx + mCardW && my >= cy && my < cy + ch;
+                g.fill(cx, cy, cx + mCardW, cy + ch, hov ? C_BG_CARD_HOV : C_BG_SELECTED);
+                g.fill(cx, cy + ch - 3, cx + mCardW, cy + ch, rCol);
+                drawBorder(g, cx, cy, mCardW, ch, hov ? C_ACCENT_BRIGHT : C_ACCENT);
+                drawScaledItem(g, getSkinIcon(s.gunId(), s.id()), cx + (mCardW - 36) / 2.0f, cy + 8.0f, 2.25f);
+                g.drawString(this.font, trimToWidth(shortGun(s.name()), mCardW - 8), cx + 4, cy + ch - 25, C_MUTED, false);
+                g.drawString(this.font, trimToWidth(shortFinish(s.name()), mCardW - 8), cx + 4, cy + ch - 14, C_TEXT, false);
+                String tg = s.gunId();
+                String ts = s.id();
+                this.hits.add(new HitRect(cx, cy, mCardW, ch, () -> {
+                    selectGun(tg, ts);
+                    switchTab(0);
+                }));
             }
-            if (t >= 1.0) {
-                this.spinning = false;
-                if (this.wonSkin != null) {
-                    this.caseBannerMsg = this.wonSkin.name();
-                    this.caseBannerColor = SkinCatalog.rarityColor(this.wonSkin.rarityId());
+        } else {
+            int cardW = 104;
+            int cardGap = 5;
+            int stepPx = cardW + cardGap;
+            int centerPx = reelX + reelW / 2;
+
+            if (this.spinning) {
+                long elapsed = System.currentTimeMillis() - this.spinStartMs;
+                double t = Math.min(1.0, elapsed / (double) ROULETTE_DURATION_MS);
+                double ease = 1.0 - Math.pow(1.0 - t, 3.0);
+                double targetOffset = ROULETTE_WINNER_INDEX * stepPx + (cardW / 2.0) - (reelW / 2.0);
+                this.spinOffsetPx = targetOffset * ease;
+
+                int curIdx = (int) Math.floor((this.spinOffsetPx + reelW / 2.0) / stepPx);
+                if (curIdx != this.lastTickCardIdx) {
+                    this.lastTickCardIdx = curIdx;
+                    float pitch = (float) (0.95 + 0.5 * t);
+                    Minecraft.getInstance().getSoundManager().play(
+                            SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_HAT.value(), pitch, 0.5f)
+                    );
                 }
+                if (t >= 1.0) {
+                    this.spinning = false;
+                    if (this.wonSkin != null) {
+                        this.caseBannerMsg = this.wonSkin.name();
+                        this.caseBannerColor = SkinCatalog.rarityColor(this.wonSkin.rarityId());
+                    }
+                }
+            } else if (this.wonSkin == null && !this.reelCards.isEmpty()) {
+                this.spinOffsetPx = (System.currentTimeMillis() / 45.0) % (Math.max(1, this.reelCards.size() - 6) * stepPx);
             }
-        } else if (this.wonSkin == null && !this.reelCards.isEmpty()) {
-            this.spinOffsetPx = (System.currentTimeMillis() / 48.0) % (Math.max(1, this.reelCards.size() - 8) * stepPx);
+
+            g.enableScissor(reelX + 1, reelY + 1, reelX + reelW - 1, reelY + reelH - 1);
+            for (int i = 0; i < this.reelCards.size(); i++) {
+                SkinCatalog.SkinInfo s = this.reelCards.get(i);
+                int cx = reelX + (int) Math.round(i * stepPx - this.spinOffsetPx);
+                if (cx + cardW < reelX || cx > reelX + reelW) continue;
+                int rCol = SkinCatalog.rarityColor(s.rarityId());
+                boolean isWin = !this.spinning && this.wonSkin != null && i == ROULETTE_WINNER_INDEX;
+                g.fill(cx, reelY + 4, cx + cardW, reelY + reelH - 4, isWin ? C_BG_SELECTED : C_BG_CARD);
+                g.fill(cx, reelY + reelH - 7, cx + cardW, reelY + reelH - 4, rCol);
+                drawBorder(g, cx, reelY + 4, cardW, reelH - 8, isWin ? C_ACCENT : C_BORDER);
+                drawScaledItem(g, getSkinIcon(s.gunId(), s.id()), cx + (cardW - 40) / 2.0f, reelY + 10.0f, 2.5f);
+                g.drawString(this.font, trimToWidth(shortGun(s.name()), cardW - 10), cx + 5, reelY + 54, C_MUTED, false);
+                g.drawString(this.font, trimToWidth(shortFinish(s.name()), cardW - 10), cx + 5, reelY + 66, C_TEXT, false);
+            }
+            g.disableScissor();
+
+            // Center emerald marker
+            g.fill(centerPx, reelY, centerPx + 2, reelY + reelH, C_ACCENT);
+            g.fill(centerPx - 3, reelY, centerPx + 5, reelY + 3, C_ACCENT);
+            g.fill(centerPx - 3, reelY + reelH - 3, centerPx + 5, reelY + reelH, C_ACCENT);
         }
 
-        g.enableScissor(reelX + 1, reelY + 1, reelX + reelW - 1, reelY + reelH - 1);
-        for (int i = 0; i < this.reelCards.size(); i++) {
-            SkinCatalog.SkinInfo s = this.reelCards.get(i);
-            int cx = reelX + (int) Math.round(i * stepPx - this.spinOffsetPx);
-            if (cx + cardW < reelX || cx > reelX + reelW) continue;
-            int rCol = SkinCatalog.rarityColor(s.rarityId());
-            boolean isWin = !this.spinning && this.wonSkin != null && i == ROULETTE_WINNER_INDEX;
-            g.fill(cx, reelY + 4, cx + cardW, reelY + reelH - 4, isWin ? C_BG_SELECTED : C_BG_CARD);
-            g.fill(cx, reelY + reelH - 6, cx + cardW, reelY + reelH - 4, rCol);
-            drawBorder(g, cx, reelY + 4, cardW, reelH - 8, isWin ? C_ACCENT : C_BORDER);
-            g.renderItem(getSkinIcon(s.gunId(), s.id()), cx + cardW / 2 - 8, reelY + 15);
-            g.drawString(this.font, trimToWidth(shortGun(s.name()), cardW - 8), cx + 4, reelY + 39, C_MUTED, false);
-            g.drawString(this.font, trimToWidth(shortFinish(s.name()), cardW - 8), cx + 4, reelY + 51, C_TEXT, false);
-        }
-        g.disableScissor();
-
-        // Center emerald marker
-        g.fill(centerPx, reelY, centerPx + 2, reelY + reelH, C_ACCENT);
-        g.fill(centerPx - 3, reelY, centerPx + 5, reelY + 3, C_ACCENT);
-        g.fill(centerPx - 3, reelY + reelH - 3, centerPx + 5, reelY + reelH, C_ACCENT);
-
-        int actY = y + 104;
+        int actY = y + 116;
         if (this.spinning || this.awaitingServerRoll) {
             String spinTxt = this.awaitingServerRoll ? "Запрос..." : "Крутится рулетка...";
             g.drawString(this.font, spinTxt, x + (w - this.font.width(spinTxt)) / 2, actY + 8, C_ACCENT_BRIGHT, false);
-        } else if (!this.caseBannerMsg.isEmpty() && this.wonSkin != null) {
-            g.drawString(this.font, trimToWidth("§a★ " + this.caseBannerMsg, w - 230), x + 10, actY + 8, this.caseBannerColor, false);
-            int rightBtnX = x + w - 10 - 94;
-            String wg = this.wonSkin.gunId();
-            String ws = this.wonSkin.id();
-            drawButton(g, rightBtnX, actY + 2, 94, 21, "Осмотреть 3D", mx, my,
-                    C_BG_CARD, C_BG_CARD_HOV, C_ACCENT, C_TEXT, () -> {
-                        selectGun(wg, ws);
-                        switchTab(0);
-                    });
-            drawButton(g, rightBtnX - 96, actY + 2, 90, 21,
-                    ClientCS2Cache.cases > 0 ? "Открыть ещё" : "Нет кейсов", mx, my,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT_DARK : C_BG_CARD,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT_HOV : C_BG_CARD,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT : C_BORDER,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT_BRIGHT : C_DIM,
-                    ClientCS2Cache.cases > 0 ? this::requestOpenCase : null);
         } else {
-            int openW = 156;
-            drawButton(g, x + (w - openW) / 2, actY + 2, openW, 22,
-                    ClientCS2Cache.cases > 0 ? "ОТКРЫТЬ КЕЙС (" + ClientCS2Cache.cases + ")" : "НЕТ КЕЙСОВ", mx, my,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT_DARK : C_BG_CARD,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT_HOV : C_BG_CARD,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT : C_BORDER,
-                    ClientCS2Cache.cases > 0 ? C_ACCENT_BRIGHT : C_DIM,
-                    ClientCS2Cache.cases > 0 ? this::requestOpenCase : null);
+            int multiCnt = Math.min(5, ClientCS2Cache.cases);
+            boolean can1 = ClientCS2Cache.cases >= 1;
+            boolean canMulti = ClientCS2Cache.cases >= 2;
+            String multiLabel = multiCnt >= 2 ? "ОТКРЫТЬ ×" + multiCnt : "ОТКРЫТЬ ×5";
+
+            if (!this.caseBannerMsg.isEmpty() && this.wonSkin != null && this.multiWonSkins.isEmpty()) {
+                g.drawString(this.font, trimToWidth("§a★ " + this.caseBannerMsg, w - 316), x + 10, actY + 8, this.caseBannerColor, false);
+                int rightBtnX = x + w - 10 - 90;
+                String wg = this.wonSkin.gunId();
+                String ws = this.wonSkin.id();
+                drawButton(g, rightBtnX, actY + 2, 90, 22, "Осмотреть 3D", mx, my,
+                        C_BG_CARD, C_BG_CARD_HOV, C_ACCENT, C_TEXT, () -> {
+                            selectGun(wg, ws);
+                            switchTab(0);
+                        });
+                drawButton(g, rightBtnX - 96, actY + 2, 90, 22, multiLabel, mx, my,
+                        canMulti ? C_ACCENT_DARK : C_BG_CARD,
+                        canMulti ? C_ACCENT_HOV : C_BG_CARD,
+                        canMulti ? C_ACCENT : C_BORDER,
+                        canMulti ? C_ACCENT_BRIGHT : C_DIM,
+                        canMulti ? () -> requestOpenMultiCase(multiCnt) : null);
+                drawButton(g, rightBtnX - 188, actY + 2, 86, 22, can1 ? "Открыть ×1" : "Нет кейсов", mx, my,
+                        can1 ? C_BG_CARD : C_BG_CARD,
+                        can1 ? C_BG_CARD_HOV : C_BG_CARD,
+                        can1 ? C_ACCENT : C_BORDER,
+                        can1 ? C_TEXT : C_DIM,
+                        can1 ? this::requestOpenCase : null);
+            } else {
+                if (!this.caseBannerMsg.isEmpty()) {
+                    g.drawString(this.font, trimToWidth("§a★ " + this.caseBannerMsg, w - 230), x + 10, actY + 8, this.caseBannerColor, false);
+                    int rightX = x + w - 10;
+                    drawButton(g, rightX - 96, actY + 2, 96, 22, multiLabel, mx, my,
+                            canMulti ? C_ACCENT_DARK : C_BG_CARD,
+                            canMulti ? C_ACCENT_HOV : C_BG_CARD,
+                            canMulti ? C_ACCENT : C_BORDER,
+                            canMulti ? C_ACCENT_BRIGHT : C_DIM,
+                            canMulti ? () -> requestOpenMultiCase(multiCnt) : null);
+                    drawButton(g, rightX - 196, actY + 2, 94, 22, can1 ? "ОТКРЫТЬ ×1" : "НЕТ КЕЙСОВ", mx, my,
+                            can1 ? C_BG_CARD : C_BG_CARD,
+                            can1 ? C_BG_CARD_HOV : C_BG_CARD,
+                            can1 ? C_ACCENT : C_BORDER,
+                            can1 ? C_TEXT : C_DIM,
+                            can1 ? this::requestOpenCase : null);
+                } else {
+                    int b1W = 122;
+                    int b5W = 122;
+                    int totalBW = b1W + 8 + b5W;
+                    int bx = x + (w - totalBW) / 2;
+                    drawButton(g, bx, actY + 2, b1W, 22, can1 ? "ОТКРЫТЬ ×1" : "НЕТ КЕЙСОВ", mx, my,
+                            can1 ? C_BG_CARD : C_BG_CARD,
+                            can1 ? C_BG_CARD_HOV : C_BG_CARD,
+                            can1 ? C_ACCENT : C_BORDER,
+                            can1 ? C_TEXT : C_DIM,
+                            can1 ? this::requestOpenCase : null);
+                    drawButton(g, bx + b1W + 8, actY + 2, b5W, 22, multiLabel, mx, my,
+                            canMulti ? C_ACCENT_DARK : C_BG_CARD,
+                            canMulti ? C_ACCENT_HOV : C_BG_CARD,
+                            canMulti ? C_ACCENT : C_BORDER,
+                            canMulti ? C_ACCENT_BRIGHT : C_DIM,
+                            canMulti ? () -> requestOpenMultiCase(multiCnt) : null);
+                }
+            }
         }
 
         // Bottom 2-column area: Virtual Coin Wallet + Recent Drops
@@ -989,8 +1100,16 @@ public final class ExodusCS2Screen extends Screen {
     private void requestOpenCase() {
         if (this.spinning || this.awaitingServerRoll || ClientCS2Cache.cases <= 0) return;
         this.awaitingServerRoll = true;
+        this.multiWonSkins.clear();
         playClick();
         PacketDistributor.sendToServer(new ModNetworking.C2SOpenCasePayload());
+    }
+
+    private void requestOpenMultiCase(int count) {
+        if (this.spinning || this.awaitingServerRoll || ClientCS2Cache.cases <= 0) return;
+        this.awaitingServerRoll = true;
+        playClick();
+        PacketDistributor.sendToServer(new ModNetworking.C2SOpenMultiCasePayload(Math.max(1, Math.min(5, count))));
     }
 
     // =========================================================================
