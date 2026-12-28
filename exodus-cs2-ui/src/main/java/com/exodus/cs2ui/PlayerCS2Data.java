@@ -2,6 +2,9 @@ package com.exodus.cs2ui;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.tacz.guns.api.TimelessAPI;
+import com.tacz.guns.api.item.IGun;
+import com.tacz.guns.resource.index.CommonGunIndex;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -19,10 +22,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.minechestplate.mcpskins.api.RevokeSource;
 import org.minechestplate.mcpskins.skin.SkinAttachment;
+import org.minechestplate.mcpskins.skin.TACZSkinHelper;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public final class PlayerCS2Data {
@@ -37,6 +42,8 @@ public final class PlayerCS2Data {
     public static final String VCOIN_LEGENDARY = "vCoinLegendary";
     public static final String VCOIN_MYTHIC = "vCoinMythic";
 
+    private static final long MAX_BOOST_MS = 2L * 60L * 60L * 1000L; // 2 hours cap
+
     private PlayerCS2Data() {}
 
     public static CompoundTag getOrCreate(ServerPlayer player) {
@@ -47,24 +54,105 @@ public final class PlayerCS2Data {
         return persistent.getCompound(ROOT_TAG);
     }
 
+    public static String gunHsKey(String gunId) {
+        return "cs2_hs_" + String.valueOf(gunId).replaceAll("[^a-z0-9_]", "_");
+    }
+
     public static int getGunKills(ServerPlayer player, String gunId) {
         return player.getPersistentData().getInt(SkinCatalog.gunKey(gunId));
     }
 
+    public static int getGunHeadshots(ServerPlayer player, String gunId) {
+        return player.getPersistentData().getInt(gunHsKey(gunId));
+    }
+
     public static int incrementGunKills(ServerPlayer player, String gunId) {
+        return addGunKills(player, gunId, 1);
+    }
+
+    public static int addGunKills(ServerPlayer player, String gunId, int amount) {
+        if (amount <= 0) return getGunKills(player, gunId);
         CompoundTag p = player.getPersistentData();
         String key = SkinCatalog.gunKey(gunId);
-        int kills = p.getInt(key) + 1;
+        int kills = p.getInt(key) + amount;
         p.putInt(key, kills);
 
         CompoundTag data = getOrCreate(player);
-        data.putInt("totalGunKills", data.getInt("totalGunKills") + 1);
+        data.putInt("totalGunKills", data.getInt("totalGunKills") + amount);
         return kills;
     }
 
     public static void incrementHeadshots(ServerPlayer player) {
         CompoundTag data = getOrCreate(player);
         data.putInt("totalHeadshots", data.getInt("totalHeadshots") + 1);
+    }
+
+    public static void incrementGunHeadshots(ServerPlayer player, String gunId) {
+        CompoundTag p = player.getPersistentData();
+        String key = gunHsKey(gunId);
+        p.putInt(key, p.getInt(key) + 1);
+        incrementHeadshots(player);
+    }
+
+    public static boolean isKillFxEnabled(ServerPlayer player) {
+        return !getOrCreate(player).getBoolean("killFxDisabled");
+    }
+
+    public static void setKillFxEnabled(ServerPlayer player, boolean enabled) {
+        getOrCreate(player).putBoolean("killFxDisabled", !enabled);
+    }
+
+    public static boolean isHeadshotSoundEnabled(ServerPlayer player) {
+        return getOrCreate(player).getBoolean("hsSoundEnabled");
+    }
+
+    public static void setHeadshotSoundEnabled(ServerPlayer player, boolean enabled) {
+        getOrCreate(player).putBoolean("hsSoundEnabled", enabled);
+    }
+
+    // ---- Combat Boosts ----
+    public static int getBoostRemainingSec(ServerPlayer player, String boostId) {
+        long expiry = getOrCreate(player).getLong("boost_" + boostId);
+        long now = System.currentTimeMillis();
+        if (expiry <= now) return 0;
+        return (int) Math.min(Integer.MAX_VALUE, (expiry - now + 999L) / 1000L);
+    }
+
+    public static boolean isBoostActive(ServerPlayer player, String boostId) {
+        return getOrCreate(player).getLong("boost_" + boostId) > System.currentTimeMillis();
+    }
+
+    public static void activateBoost(ServerPlayer player, String boostId, int durationSec) {
+        CompoundTag data = getOrCreate(player);
+        long now = System.currentTimeMillis();
+        long cur = Math.max(now, data.getLong("boost_" + boostId));
+        long next = Math.min(now + MAX_BOOST_MS, cur + durationSec * 1000L);
+        data.putLong("boost_" + boostId, next);
+    }
+
+    // ---- Bounty Cooldowns & Counters ----
+    public static int getBountyCooldownSec(ServerPlayer player, int tier) {
+        long expiry = getOrCreate(player).getLong("bountyCd_" + tier);
+        long now = System.currentTimeMillis();
+        if (expiry <= now) return 0;
+        return (int) Math.min(Integer.MAX_VALUE, (expiry - now + 999L) / 1000L);
+    }
+
+    public static void setBountyCooldownSec(ServerPlayer player, int tier, int durationSec) {
+        long next = durationSec <= 0 ? 0L : System.currentTimeMillis() + durationSec * 1000L;
+        getOrCreate(player).putLong("bountyCd_" + tier, next);
+    }
+
+    public static void resetAllBountyCooldowns(ServerPlayer player) {
+        CompoundTag data = getOrCreate(player);
+        data.putLong("bountyCd_1", 0L);
+        data.putLong("bountyCd_2", 0L);
+        data.putLong("bountyCd_3", 0L);
+    }
+
+    public static void incrementCounter(ServerPlayer player, String key, int delta) {
+        CompoundTag data = getOrCreate(player);
+        data.putInt(key, data.getInt(key) + delta);
     }
 
     public static int getCases(ServerPlayer player) {
@@ -106,6 +194,49 @@ public final class PlayerCS2Data {
         if (cur < amount) return false;
         data.putInt(key, cur - amount);
         return true;
+    }
+
+    public static String coinItemId(String vKey) {
+        if (VCOIN_COMMON.equals(vKey)) return COIN_COMMON;
+        if (VCOIN_RARE.equals(vKey)) return COIN_RARE;
+        if (VCOIN_LEGENDARY.equals(vKey)) return COIN_LEGENDARY;
+        if (VCOIN_MYTHIC.equals(vKey)) return COIN_MYTHIC;
+        return COIN_COMMON;
+    }
+
+    public static String coinNameFull(String vKey) {
+        if (VCOIN_COMMON.equals(vKey)) return "Обычные монеты";
+        if (VCOIN_RARE.equals(vKey)) return "Редкие монеты";
+        if (VCOIN_LEGENDARY.equals(vKey)) return "Легендарные монеты";
+        if (VCOIN_MYTHIC.equals(vKey)) return "Мифические монеты";
+        return "Монеты";
+    }
+
+    public static String formatCoinsRu(String vKey, int amount) {
+        int m100 = Math.abs(amount) % 100;
+        int m10 = Math.abs(amount) % 10;
+        String sg, few, many;
+        if (VCOIN_COMMON.equals(vKey)) {
+            sg = "Обычная"; few = "Обычные"; many = "Обычных";
+        } else if (VCOIN_RARE.equals(vKey)) {
+            sg = "Редкая"; few = "Редкие"; many = "Редких";
+        } else if (VCOIN_LEGENDARY.equals(vKey)) {
+            sg = "Легендарная"; few = "Легендарные"; many = "Легендарных";
+        } else if (VCOIN_MYTHIC.equals(vKey)) {
+            sg = "Мифическая"; few = "Мифические"; many = "Мифических";
+        } else {
+            sg = "монета"; few = "монеты"; many = "монет";
+        }
+        String word;
+        if (m100 >= 11 && m100 <= 14) word = many;
+        else if (m10 == 1) word = sg;
+        else if (m10 >= 2 && m10 <= 4) word = few;
+        else word = many;
+        return amount + " " + word;
+    }
+
+    public static String coinShortRu(String vKey) {
+        return coinNameFull(vKey);
     }
 
     public static int[] depositAllPhysicalCoins(ServerPlayer player) {
@@ -255,6 +386,22 @@ public final class PlayerCS2Data {
         return true;
     }
 
+    public static void giveOrDrop(ServerPlayer player, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
+        player.inventoryMenu.broadcastChanges();
+    }
+
+    public static ItemStack findHeldGunStack(ServerPlayer player) {
+        ItemStack main = player.getMainHandItem();
+        if (!main.isEmpty() && IGun.getIGunOrNull(main) != null) return main;
+        ItemStack off = player.getOffhandItem();
+        if (!off.isEmpty() && IGun.getIGunOrNull(off) != null) return off;
+        return ItemStack.EMPTY;
+    }
+
     public static String buildSyncJson(ServerPlayer player) {
         CompoundTag data = getOrCreate(player);
         SkinCatalog.Snapshot catalog = SkinCatalog.snapshot();
@@ -266,20 +413,31 @@ public final class PlayerCS2Data {
         root.addProperty("casesFromBosses", data.getInt("casesFromBosses"));
         root.addProperty("casesFromMobs", data.getInt("casesFromMobs"));
         root.addProperty("casesFromStats", data.getInt("casesFromStats"));
+        root.addProperty("casesFromContracts", data.getInt("casesFromContracts"));
+        root.addProperty("casesFromBounties", data.getInt("casesFromBounties"));
+        root.addProperty("contractsCompleted", data.getInt("contractsCompleted"));
+        root.addProperty("bountiesCompleted", data.getInt("bountiesCompleted"));
         root.addProperty("totalHeadshots", data.getInt("totalHeadshots"));
+        root.addProperty("killFxEnabled", isKillFxEnabled(player));
 
         int sumKills = 0;
         JsonObject gunKills = new JsonObject();
+        JsonObject gunHeadshots = new JsonObject();
         for (SkinCatalog.GunInfo g : catalog.guns()) {
             int k = getGunKills(player, g.gunId());
             if (k > 0) {
                 gunKills.addProperty(g.gunId(), k);
                 sumKills += k;
             }
+            int hs = getGunHeadshots(player, g.gunId());
+            if (hs > 0) {
+                gunHeadshots.addProperty(g.gunId(), hs);
+            }
         }
         int totalKills = Math.max(data.getInt("totalGunKills"), sumKills);
         root.addProperty("totalGunKills", totalKills);
         root.add("gunKills", gunKills);
+        root.add("gunHeadshots", gunHeadshots);
 
         JsonObject statVals = new JsonObject();
         for (StatMilestones.Category cat : StatMilestones.CATEGORIES) {
@@ -316,13 +474,58 @@ public final class PlayerCS2Data {
         vCoins.addProperty("mythic", data.getInt(VCOIN_MYTHIC));
         root.add("vCoins", vCoins);
 
+        int ownedCs2 = 0;
         JsonArray unlockedArr = new JsonArray();
         for (SkinCatalog.SkinInfo s : catalog.allWeaponSkins()) {
             if (SkinAttachment.hasSkin(player, s.id())) {
                 unlockedArr.add(s.id());
+                if (s.isCs2()) ownedCs2++;
             }
         }
         root.add("unlockedSkins", unlockedArr);
+        root.addProperty("ownedCs2Count", ownedCs2);
+
+        // Combat boosts remaining seconds
+        JsonObject boosts = new JsonObject();
+        boosts.addProperty("stim", getBoostRemainingSec(player, "stim"));
+        boosts.addProperty("ammo_saver", getBoostRemainingSec(player, "ammo_saver"));
+        boosts.addProperty("double_kills", getBoostRemainingSec(player, "double_kills"));
+        boosts.addProperty("hunter_heal", getBoostRemainingSec(player, "hunter_heal"));
+        root.add("boosts", boosts);
+
+        // Held gun info for Shop services
+        JsonObject heldGun = new JsonObject();
+        ItemStack heldStack = findHeldGunStack(player);
+        if (!heldStack.isEmpty()) {
+            String gid = TACZSkinHelper.getGunId(heldStack);
+            if (gid != null && !gid.isBlank()) {
+                SkinCatalog.GunInfo gi = catalog.gunById().get(gid);
+                String dName = gi != null ? gi.displayName() : gid;
+                boolean hasAmmo = false;
+                try {
+                    ResourceLocation rl = ResourceLocation.tryParse(gid);
+                    if (rl != null) {
+                        Optional<CommonGunIndex> opt = TimelessAPI.getCommonGunIndex(rl);
+                        hasAmmo = opt.isPresent() && opt.get().getGunData().getAmmoId() != null;
+                    }
+                } catch (Throwable ignored) {
+                }
+                heldGun.addProperty("gunId", gid);
+                heldGun.addProperty("displayName", dName);
+                heldGun.addProperty("hasAmmo", hasAmmo);
+            }
+        }
+        root.add("heldGun", heldGun);
+
+        // Contracts, Bounties, Black Market, Dynamic Coin Shop & Airdrop
+        root.add("contracts", ContractManager.toJson(player));
+        root.add("bounty", BountyManager.toJson(player));
+        root.add("blackMarket", ShopManager.blackMarketToJson(player));
+        root.add("coinShop", CoinShopCatalog.toJson());
+        root.add("buyback", BuybackCatalog.toJson());
+        root.add("balance", ExodusBalanceConfig.toClientSyncJson(ExodusBalanceConfig.current()));
+        root.add("airdrop", AirdropManager.toJson());
+        root.addProperty("hsSoundEnabled", isHeadshotSoundEnabled(player));
 
         return root.toString();
     }

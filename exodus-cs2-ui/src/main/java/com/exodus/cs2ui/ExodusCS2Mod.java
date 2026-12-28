@@ -13,6 +13,10 @@ public final class ExodusCS2Mod {
     public static final String MOD_ID = "exodus_cs2_ui";
 
     public ExodusCS2Mod(IEventBus modBus, ModContainer container) {
+        ExodusBalanceConfig.ensureLoaded();
+        CoinShopCatalog.ensureLoaded();
+        BuybackCatalog.ensureLoaded();
+        ModSounds.SOUND_EVENTS.register(modBus);
         modBus.addListener(ModNetworking::register);
         ServerEventsHandler.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("travelanchors")) {

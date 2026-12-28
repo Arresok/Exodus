@@ -37,10 +37,7 @@ public final class ModNetworking {
                         C2SRequestSyncPayload::new
                 );
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record S2CSyncDataPayload(String json, boolean openScreen, String openTab) implements CustomPacketPayload {
@@ -54,10 +51,7 @@ public final class ModNetworking {
                         S2CSyncDataPayload::new
                 );
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record C2SOpenCasePayload() implements CustomPacketPayload {
@@ -66,10 +60,7 @@ public final class ModNetworking {
         public static final StreamCodec<RegistryFriendlyByteBuf, C2SOpenCasePayload> CODEC =
                 StreamCodec.unit(new C2SOpenCasePayload());
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record S2CCaseResultPayload(String winnerSkinId, boolean allOwned, String message) implements CustomPacketPayload {
@@ -83,10 +74,7 @@ public final class ModNetworking {
                         S2CCaseResultPayload::new
                 );
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record C2SExchangeCoinsPayload(int tier) implements CustomPacketPayload {
@@ -98,10 +86,7 @@ public final class ModNetworking {
                         C2SExchangeCoinsPayload::new
                 );
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record C2SDepositCoinsPayload() implements CustomPacketPayload {
@@ -110,10 +95,7 @@ public final class ModNetworking {
         public static final StreamCodec<RegistryFriendlyByteBuf, C2SDepositCoinsPayload> CODEC =
                 StreamCodec.unit(new C2SDepositCoinsPayload());
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record C2SOpenMultiCasePayload(int count) implements CustomPacketPayload {
@@ -125,10 +107,7 @@ public final class ModNetworking {
                         C2SOpenMultiCasePayload::new
                 );
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record S2CMultiCaseResultPayload(String winnerIdsCsv, int compCount, String message) implements CustomPacketPayload {
@@ -142,10 +121,110 @@ public final class ModNetworking {
                         S2CMultiCaseResultPayload::new
                 );
 
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    // ---- New Gameplay Expansion Payloads ----
+    public record C2SClaimContractPayload(int index) implements CustomPacketPayload {
+        public static final Type<C2SClaimContractPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "claim_contract"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SClaimContractPayload> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, C2SClaimContractPayload::index, C2SClaimContractPayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SRerollContractPayload(int index) implements CustomPacketPayload {
+        public static final Type<C2SRerollContractPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "reroll_contract"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SRerollContractPayload> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, C2SRerollContractPayload::index, C2SRerollContractPayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SStartBountyPayload(int tier, boolean payBypass) implements CustomPacketPayload {
+        public static final Type<C2SStartBountyPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "start_bounty"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SStartBountyPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.VAR_INT, C2SStartBountyPayload::tier,
+                        ByteBufCodecs.BOOL, C2SStartBountyPayload::payBypass,
+                        C2SStartBountyPayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SCancelBountyPayload() implements CustomPacketPayload {
+        public static final Type<C2SCancelBountyPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "cancel_bounty"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SCancelBountyPayload> CODEC =
+                StreamCodec.unit(new C2SCancelBountyPayload());
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SBuyBlackMarketPayload(int slot) implements CustomPacketPayload {
+        public static final Type<C2SBuyBlackMarketPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "buy_black_market"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SBuyBlackMarketPayload> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, C2SBuyBlackMarketPayload::slot, C2SBuyBlackMarketPayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SRerollBlackMarketPayload() implements CustomPacketPayload {
+        public static final Type<C2SRerollBlackMarketPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "reroll_black_market"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SRerollBlackMarketPayload> CODEC =
+                StreamCodec.unit(new C2SRerollBlackMarketPayload());
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SBuyShopItemPayload(String itemId, int quantity) implements CustomPacketPayload {
+        public static final Type<C2SBuyShopItemPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "buy_shop_item"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SBuyShopItemPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.stringUtf8(128), C2SBuyShopItemPayload::itemId,
+                        ByteBufCodecs.VAR_INT, C2SBuyShopItemPayload::quantity,
+                        C2SBuyShopItemPayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SToggleKillFxPayload() implements CustomPacketPayload {
+        public static final Type<C2SToggleKillFxPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "toggle_kill_fx"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SToggleKillFxPayload> CODEC =
+                StreamCodec.unit(new C2SToggleKillFxPayload());
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SToggleHeadshotSoundPayload() implements CustomPacketPayload {
+        public static final Type<C2SToggleHeadshotSoundPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "toggle_hs_sound"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SToggleHeadshotSoundPayload> CODEC =
+                StreamCodec.unit(new C2SToggleHeadshotSoundPayload());
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record S2CActionFeedbackPayload(String message, boolean error) implements CustomPacketPayload {
+        public static final Type<S2CActionFeedbackPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "action_feedback"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, S2CActionFeedbackPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.stringUtf8(512), S2CActionFeedbackPayload::message,
+                        ByteBufCodecs.BOOL, S2CActionFeedbackPayload::error,
+                        S2CActionFeedbackPayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
@@ -158,12 +237,30 @@ public final class ModNetworking {
         reg.playToClient(S2CMultiCaseResultPayload.TYPE, S2CMultiCaseResultPayload.CODEC, ModNetworking::handleMultiCaseResultClient);
         reg.playToServer(C2SExchangeCoinsPayload.TYPE, C2SExchangeCoinsPayload.CODEC, ModNetworking::handleExchangeCoins);
         reg.playToServer(C2SDepositCoinsPayload.TYPE, C2SDepositCoinsPayload.CODEC, ModNetworking::handleDepositCoins);
+
+        reg.playToServer(C2SClaimContractPayload.TYPE, C2SClaimContractPayload.CODEC, ModNetworking::handleClaimContract);
+        reg.playToServer(C2SRerollContractPayload.TYPE, C2SRerollContractPayload.CODEC, ModNetworking::handleRerollContract);
+        reg.playToServer(C2SStartBountyPayload.TYPE, C2SStartBountyPayload.CODEC, ModNetworking::handleStartBounty);
+        reg.playToServer(C2SCancelBountyPayload.TYPE, C2SCancelBountyPayload.CODEC, ModNetworking::handleCancelBounty);
+        reg.playToServer(C2SBuyBlackMarketPayload.TYPE, C2SBuyBlackMarketPayload.CODEC, ModNetworking::handleBuyBlackMarket);
+        reg.playToServer(C2SRerollBlackMarketPayload.TYPE, C2SRerollBlackMarketPayload.CODEC, ModNetworking::handleRerollBlackMarket);
+        reg.playToServer(C2SBuyShopItemPayload.TYPE, C2SBuyShopItemPayload.CODEC, ModNetworking::handleBuyShopItem);
+        reg.playToServer(C2SToggleKillFxPayload.TYPE, C2SToggleKillFxPayload.CODEC, ModNetworking::handleToggleKillFx);
+        reg.playToServer(C2SToggleHeadshotSoundPayload.TYPE, C2SToggleHeadshotSoundPayload.CODEC, ModNetworking::handleToggleHeadshotSound);
+        reg.playToClient(S2CActionFeedbackPayload.TYPE, S2CActionFeedbackPayload.CODEC, ModNetworking::handleActionFeedbackClient);
     }
 
     public static void sendSync(ServerPlayer player, boolean openScreen, String openTab) {
         PlayerCS2Data.checkAndGrantMilestones(player);
         String json = PlayerCS2Data.buildSyncJson(player);
         PacketDistributor.sendToPlayer(player, new S2CSyncDataPayload(json, openScreen, openTab == null ? "" : openTab));
+    }
+
+    private static void sendFeedback(ServerPlayer sp, String rawResult) {
+        if (rawResult == null || rawResult.isBlank()) return;
+        boolean isErr = rawResult.startsWith("ERROR:");
+        String msg = isErr ? rawResult.substring(6) : rawResult;
+        PacketDistributor.sendToPlayer(sp, new S2CActionFeedbackPayload(msg, isErr));
     }
 
     private static void handleRequestSync(C2SRequestSyncPayload payload, IPayloadContext ctx) {
@@ -195,6 +292,97 @@ public final class ModNetworking {
             if (FMLEnvironment.dist.isClient()) {
                 ExodusCS2Client.handleMultiCaseResult(payload.winnerIdsCsv(), payload.compCount(), payload.message());
             }
+        });
+    }
+
+    private static void handleActionFeedbackClient(S2CActionFeedbackPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (FMLEnvironment.dist.isClient()) {
+                ExodusCS2Client.handleActionFeedback(payload.message(), payload.error());
+            }
+        });
+    }
+
+    private static void handleClaimContract(C2SClaimContractPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = ContractManager.claim(sp, payload.index());
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleRerollContract(C2SRerollContractPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = ContractManager.rerollDaily(sp, payload.index());
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleStartBounty(C2SStartBountyPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = BountyManager.startBounty(sp, payload.tier(), payload.payBypass());
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleCancelBounty(C2SCancelBountyPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = BountyManager.cancelBounty(sp);
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleBuyBlackMarket(C2SBuyBlackMarketPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = ShopManager.buyBlackMarket(sp, payload.slot());
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleRerollBlackMarket(C2SRerollBlackMarketPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = ShopManager.rerollBlackMarket(sp);
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleBuyShopItem(C2SBuyShopItemPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = ShopManager.buyShopItem(sp, payload.itemId(), payload.quantity());
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleToggleKillFx(C2SToggleKillFxPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            boolean next = !PlayerCS2Data.isKillFxEnabled(sp);
+            PlayerCS2Data.setKillFxEnabled(sp, next);
+            sendFeedback(sp, next ? "Kill-FX для Тайных скинов: ВКЛ" : "Kill-FX для Тайных скинов: ВЫКЛ");
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleToggleHeadshotSound(C2SToggleHeadshotSoundPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            boolean next = !PlayerCS2Data.isHeadshotSoundEnabled(sp);
+            PlayerCS2Data.setHeadshotSoundEnabled(sp, next);
+            sendFeedback(sp, next ? "Звук хэдшота: ВКЛ" : "Звук хэдшота: ВЫКЛ");
+            sendSync(sp, false, "");
         });
     }
 
@@ -258,7 +446,7 @@ public final class ModNetworking {
             }
 
             String summary = compCount > 0
-                    ? "Компенсация ×" + compCount + ": +" + (compCount * 1000) + " XP и +" + compCount + " миф. монет"
+                    ? "Компенсация ×" + compCount + ": +" + (compCount * 1000) + " XP и +" + PlayerCS2Data.formatCoinsRu(PlayerCS2Data.VCOIN_MYTHIC, compCount)
                     : "";
             PacketDistributor.sendToPlayer(sp, new S2CMultiCaseResultPayload(
                     String.join(",", wonIds), compCount, summary
@@ -295,8 +483,9 @@ public final class ModNetworking {
                 PlayerCS2Data.addVirtualCoin(sp, PlayerCS2Data.VCOIN_MYTHIC, 1);
                 sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                         SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.0f, 1.2f);
+                int totalSkins = catalog.allCs2Skins().size();
                 PacketDistributor.sendToPlayer(sp, new S2CCaseResultPayload(
-                        "", true, "Все 179 скинов открыты! +1000 XP и +1 виртуальная мифическая монета"
+                        "", true, "Все " + totalSkins + " скинов открыты! +1000 XP и +1 виртуальная мифическая монета"
                 ));
                 sendSync(sp, false, "");
                 return;
@@ -325,9 +514,7 @@ public final class ModNetworking {
             if (total > 0) {
                 sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                         SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.25f);
-                sp.sendSystemMessage(Component.literal(
-                        "§a[CS2] §fВнесено в виртуальный кошелёк: §a+" + total + " монет"
-                ));
+                sendFeedback(sp, "Внесено в виртуальный кошелёк: +" + total + " монет");
             }
             sendSync(sp, false, "");
         });
@@ -336,27 +523,19 @@ public final class ModNetworking {
     private static void handleExchangeCoins(C2SExchangeCoinsPayload payload, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp)) return;
-            String vKey;
-            int cost;
-            int reward;
-            switch (payload.tier()) {
-                case 0 -> { vKey = PlayerCS2Data.VCOIN_COMMON; cost = 4; reward = 1; }
-                case 1 -> { vKey = PlayerCS2Data.VCOIN_RARE; cost = 2; reward = 3; }
-                case 2 -> { vKey = PlayerCS2Data.VCOIN_LEGENDARY; cost = 1; reward = 5; }
-                case 3 -> { vKey = PlayerCS2Data.VCOIN_MYTHIC; cost = 1; reward = 10; }
-                default -> { return; }
-            }
-            if (!PlayerCS2Data.consumeVirtualCoin(sp, vKey, cost)) {
-                sp.sendSystemMessage(Component.literal("§cНедостаточно виртуальных монет для обмена."));
+            var tiers = ExodusBalanceConfig.current().economy().coinToCases();
+            int idx = payload.tier();
+            if (idx < 0 || idx >= tiers.size()) return;
+            ExodusBalanceConfig.CoinCaseTier tier = tiers.get(idx);
+            if (!PlayerCS2Data.consumeVirtualCoin(sp, tier.coinKey(), tier.cost())) {
+                sendFeedback(sp, "ERROR:Недостаточно виртуальных монет для обмена.");
                 sendSync(sp, false, "");
                 return;
             }
-            PlayerCS2Data.addCases(sp, reward, "");
+            PlayerCS2Data.addCases(sp, tier.rewardCases(), "");
             sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                     SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.25f);
-            sp.sendSystemMessage(Component.literal(
-                    "§a[CS2] §fОбмен выполнен: §a+" + reward + " " + PlayerCS2Data.pluralCases(reward) + " §fна баланс!"
-            ));
+            sendFeedback(sp, "Обмен выполнен: +" + tier.rewardCases() + " " + PlayerCS2Data.pluralCases(tier.rewardCases()) + " на баланс!");
             sendSync(sp, false, "");
         });
     }

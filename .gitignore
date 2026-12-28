@@ -26,9 +26,11 @@ client/servers.dat
 
 # Local SFTP deploy script (contains server host/login - keep out of public repo)
 deploy-server.ps1
+winscp-deploy.log
 
 # Local build outputs
 exodus-cs2-ui/build/
+**/__pycache__/
 
 # OS / editor noise
 .DS_Store

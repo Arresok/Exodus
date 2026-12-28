@@ -50,15 +50,18 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
 
     // Case A — Inside javd:void + Crouching: bind/update arrival point
     if (curDim === PORTABLE_VOID_DIM && player.isCrouching()) {
+        const px = Number(player.getX());
+        const py = Number(player.getY());
+        const pz = Number(player.getZ());
         data.putBoolean('pvp_void_set', true);
-        data.putDouble('pvp_void_x', player.x);
-        data.putDouble('pvp_void_y', player.y);
-        data.putDouble('pvp_void_z', player.z);
-        data.putFloat('pvp_void_yaw', player.yRot);
-        data.putFloat('pvp_void_pitch', player.xRot);
+        data.putDouble('pvp_void_x', px);
+        data.putDouble('pvp_void_y', py);
+        data.putDouble('pvp_void_z', pz);
+        data.putFloat('pvp_void_yaw', Number(player.getYRot()));
+        data.putFloat('pvp_void_pitch', Number(player.getXRot()));
         player.displayClientMessage(
             Text.lightPurple(
-                `Точка прибытия в Пустоте сохранена (${Math.floor(player.x)}, ${Math.floor(player.y)}, ${Math.floor(player.z)})`
+                `Точка прибытия в Пустоте сохранена (${Math.floor(px)}, ${Math.floor(py)}, ${Math.floor(pz)})`
             ),
             true
         );
@@ -84,7 +87,7 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
                 server.runCommandSilent(
                     `execute in ${retDim} run tp ${name} ${rx.toFixed(3)} ${ry.toFixed(3)} ${rz.toFixed(3)} ${ryaw.toFixed(1)} ${rpitch.toFixed(1)}`
                 );
-                player.fallDistance = 0;
+                player.resetFallDistance();
                 playVoidPortalFx(server, name);
                 player.displayClientMessage(Text.aqua('Возврат из Пустоты...'), true);
                 player.addItemCooldown('kubejs:portable_void_portal', 40);
@@ -94,7 +97,7 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
         }
         // Fallback when no saved return point exists
         $PVP_TelerportUtils.teleport(player, $PVP_Level.OVERWORLD, player.blockPosition(), false);
-        player.fallDistance = 0;
+        player.resetFallDistance();
         playVoidPortalFx(server, name);
         player.displayClientMessage(Text.aqua('Возврат в Обычный мир...'), true);
         player.addItemCooldown('kubejs:portable_void_portal', 40);
@@ -106,11 +109,11 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
     player.stopRiding();
     data.putBoolean('pvp_ret_set', true);
     data.putString('pvp_ret_dim', curDim);
-    data.putDouble('pvp_ret_x', player.x);
-    data.putDouble('pvp_ret_y', player.y);
-    data.putDouble('pvp_ret_z', player.z);
-    data.putFloat('pvp_ret_yaw', player.yRot);
-    data.putFloat('pvp_ret_pitch', player.xRot);
+    data.putDouble('pvp_ret_x', Number(player.getX()));
+    data.putDouble('pvp_ret_y', Number(player.getY()));
+    data.putDouble('pvp_ret_z', Number(player.getZ()));
+    data.putFloat('pvp_ret_yaw', Number(player.getYRot()));
+    data.putFloat('pvp_ret_pitch', Number(player.getXRot()));
 
     if (data.getBoolean('pvp_void_set')) {
         const voidLevel = getLevelById(server, PORTABLE_VOID_DIM);
@@ -133,7 +136,7 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
             server.runCommandSilent(
                 `execute in ${PORTABLE_VOID_DIM} run tp ${name} ${vx.toFixed(3)} ${vy.toFixed(3)} ${vz.toFixed(3)} ${vyaw.toFixed(1)} ${vpitch.toFixed(1)}`
             );
-            player.fallDistance = 0;
+            player.resetFallDistance();
             playVoidPortalFx(server, name);
             player.displayClientMessage(Text.lightPurple('Телепортация в Пустоту...'), true);
             player.addItemCooldown('kubejs:portable_void_portal', 40);
@@ -146,13 +149,13 @@ ItemEvents.rightClicked('kubejs:portable_void_portal', (event) => {
     $PVP_TelerportUtils.teleport(player, $PVP_JAVDKeys.LEVEL, player.blockPosition(), true);
     if (String(player.level.dimension) === PORTABLE_VOID_DIM) {
         data.putBoolean('pvp_void_set', true);
-        data.putDouble('pvp_void_x', player.x);
-        data.putDouble('pvp_void_y', player.y);
-        data.putDouble('pvp_void_z', player.z);
-        data.putFloat('pvp_void_yaw', player.yRot);
-        data.putFloat('pvp_void_pitch', player.xRot);
+        data.putDouble('pvp_void_x', Number(player.getX()));
+        data.putDouble('pvp_void_y', Number(player.getY()));
+        data.putDouble('pvp_void_z', Number(player.getZ()));
+        data.putFloat('pvp_void_yaw', Number(player.getYRot()));
+        data.putFloat('pvp_void_pitch', Number(player.getXRot()));
     }
-    player.fallDistance = 0;
+    player.resetFallDistance();
     playVoidPortalFx(server, name);
     player.displayClientMessage(
         Text.lightPurple('Телепортация в Пустоту... (Shift+ПКМ здесь — задать точку входа)'),

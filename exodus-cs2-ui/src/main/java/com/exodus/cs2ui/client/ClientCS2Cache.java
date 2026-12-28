@@ -1,5 +1,8 @@
 package com.exodus.cs2ui.client;
 
+import com.exodus.cs2ui.BuybackCatalog;
+import com.exodus.cs2ui.CoinShopCatalog;
+import com.exodus.cs2ui.ExodusBalanceConfig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -13,13 +16,46 @@ import java.util.Map;
 import java.util.Set;
 
 public final class ClientCS2Cache {
+    public record ContractEntry(
+            int index,
+            boolean weekly,
+            String type,
+            String weaponClass,
+            String title,
+            int target,
+            int progress,
+            int rewardCases,
+            String rewardCoinKey,
+            int rewardCoins,
+            int rewardXp,
+            boolean claimed
+    ) {
+        public boolean ready() { return !claimed && progress >= target; }
+    }
+
+    public record BlackMarketSlot(
+            int slot,
+            String skinId,
+            String rarity,
+            String coinKey,
+            int cost,
+            boolean bought
+    ) {}
+
     public static int cases = 0;
     public static int casesOpened = 0;
     public static int casesFromBosses = 0;
     public static int casesFromMobs = 0;
     public static int casesFromStats = 0;
+    public static int casesFromContracts = 0;
+    public static int casesFromBounties = 0;
+    public static int contractsCompleted = 0;
+    public static int bountiesCompleted = 0;
     public static int totalGunKills = 0;
     public static int totalHeadshots = 0;
+    public static int ownedCs2Count = 0;
+    public static boolean killFxEnabled = true;
+    public static boolean hsSoundEnabled = false;
 
     // Physical coins currently in player inventory
     public static int coinCommon = 0;
@@ -33,11 +69,43 @@ public final class ClientCS2Cache {
     public static int vCoinLegendary = 0;
     public static int vCoinMythic = 0;
 
+    // Active bounty & cooldowns (live ticked from lastSyncMs)
+    public static long lastSyncMs = 0L;
+    public static boolean bountyActive = false;
+    public static int bountyTier = 0;
+    public static String bountyName = "";
+    public static String bountyMutator = "";
+    public static int bountySecLeftSynced = 0;
+    public static final int[] bountyCooldownsSynced = new int[3];
+
+    // Active Airdrop & cooldown
+    public static boolean airdropActive = false;
+    public static int airdropX = 0;
+    public static int airdropY = 0;
+    public static int airdropZ = 0;
+    public static int airdropWave = 0;
+    public static boolean airdropUnlocked = false;
+    public static int airdropGuardsLeft = 0;
+    public static int airdropSecLeftSynced = 0;
+    public static int airdropCallCdSynced = 0;
+
+    // Held gun info for shop services
+    public static String heldGunId = "";
+    public static String heldGunName = "";
+    public static boolean heldGunHasAmmo = false;
+
     public static final Map<String, Integer> gunKills = new HashMap<>();
+    public static final Map<String, Integer> gunHeadshots = new HashMap<>();
     public static final Map<String, Integer> statValues = new HashMap<>();
     public static final Set<String> claimedMilestones = new HashSet<>();
     public static final List<String> recentDrops = new ArrayList<>();
     public static final Set<String> unlockedSkins = new HashSet<>();
+    public static final List<ContractEntry> contracts = new ArrayList<>();
+    public static final List<BlackMarketSlot> blackMarketSlots = new ArrayList<>();
+    public static final List<CoinShopCatalog.Offer> coinShopOffers = new ArrayList<>();
+    public static final List<BuybackCatalog.BuybackOffer> buybackOffers = new ArrayList<>();
+    public static ExodusBalanceConfig.BalanceData balance = ExodusBalanceConfig.defaults();
+    public static final Map<String, Integer> boostRemainingSynced = new HashMap<>();
 
     private ClientCS2Cache() {}
 
@@ -45,22 +113,89 @@ public final class ClientCS2Cache {
         return coinCommon + coinRare + coinLegendary + coinMythic;
     }
 
+    public static int remainingSeconds(int syncedSec) {
+        if (syncedSec <= 0 || lastSyncMs <= 0L) return 0;
+        long elapsedSec = Math.max(0L, (System.currentTimeMillis() - lastSyncMs) / 1000L);
+        return (int) Math.max(0L, syncedSec - elapsedSec);
+    }
+
+    public static int getBoostRemainingSec(String boostId) {
+        return remainingSeconds(boostRemainingSynced.getOrDefault(boostId, 0));
+    }
+
+    public static int getBountyCooldownSec(int tier) {
+        if (tier < 1 || tier > 3) return 0;
+        return remainingSeconds(bountyCooldownsSynced[tier - 1]);
+    }
+
+    public static int getBountySecLeft() {
+        return remainingSeconds(bountySecLeftSynced);
+    }
+
+    public static int getAirdropSecLeft() {
+        return remainingSeconds(airdropSecLeftSynced);
+    }
+
+    public static int getAirdropCallCdSec() {
+        return remainingSeconds(airdropCallCdSynced);
+    }
+
+    public static int countClaimableContracts() {
+        int c = 0;
+        for (ContractEntry e : contracts) {
+            if (e.ready()) c++;
+        }
+        return c;
+    }
+
+    public static List<CoinShopCatalog.Offer> getCoinShopOffers() {
+        return coinShopOffers.isEmpty() ? CoinShopCatalog.offers() : coinShopOffers;
+    }
+
+    public static List<BuybackCatalog.BuybackOffer> getBuybackOffers() {
+        return buybackOffers.isEmpty() ? BuybackCatalog.offers() : buybackOffers;
+    }
+
+    public static int getVirtualCoin(String key) {
+        if ("vCoinCommon".equals(key)) return vCoinCommon;
+        if ("vCoinRare".equals(key)) return vCoinRare;
+        if ("vCoinLegendary".equals(key)) return vCoinLegendary;
+        if ("vCoinMythic".equals(key)) return vCoinMythic;
+        return 0;
+    }
+
     public static void updateFromJson(String json) {
         if (json == null || json.isBlank()) return;
         try {
             JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+            lastSyncMs = System.currentTimeMillis();
+
             cases = getInt(root, "cases");
             casesOpened = getInt(root, "casesOpened");
             casesFromBosses = getInt(root, "casesFromBosses");
             casesFromMobs = getInt(root, "casesFromMobs");
             casesFromStats = getInt(root, "casesFromStats");
+            casesFromContracts = getInt(root, "casesFromContracts");
+            casesFromBounties = getInt(root, "casesFromBounties");
+            contractsCompleted = getInt(root, "contractsCompleted");
+            bountiesCompleted = getInt(root, "bountiesCompleted");
             totalGunKills = getInt(root, "totalGunKills");
             totalHeadshots = getInt(root, "totalHeadshots");
+            ownedCs2Count = getInt(root, "ownedCs2Count");
+            killFxEnabled = !root.has("killFxEnabled") || root.get("killFxEnabled").getAsBoolean();
+            hsSoundEnabled = root.has("hsSoundEnabled") && root.get("hsSoundEnabled").getAsBoolean();
 
             gunKills.clear();
             if (root.has("gunKills") && root.get("gunKills").isJsonObject()) {
                 for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("gunKills").entrySet()) {
                     gunKills.put(e.getKey(), e.getValue().getAsInt());
+                }
+            }
+
+            gunHeadshots.clear();
+            if (root.has("gunHeadshots") && root.get("gunHeadshots").isJsonObject()) {
+                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("gunHeadshots").entrySet()) {
+                    gunHeadshots.put(e.getKey(), e.getValue().getAsInt());
                 }
             }
 
@@ -73,20 +208,23 @@ public final class ClientCS2Cache {
 
             claimedMilestones.clear();
             if (root.has("claimedMilestones") && root.get("claimedMilestones").isJsonArray()) {
-                JsonArray arr = root.getAsJsonArray("claimedMilestones");
-                for (JsonElement el : arr) claimedMilestones.add(el.getAsString());
+                for (JsonElement el : root.getAsJsonArray("claimedMilestones")) {
+                    claimedMilestones.add(el.getAsString());
+                }
             }
 
             recentDrops.clear();
             if (root.has("recentDrops") && root.get("recentDrops").isJsonArray()) {
-                JsonArray arr = root.getAsJsonArray("recentDrops");
-                for (JsonElement el : arr) recentDrops.add(el.getAsString());
+                for (JsonElement el : root.getAsJsonArray("recentDrops")) {
+                    recentDrops.add(el.getAsString());
+                }
             }
 
             unlockedSkins.clear();
             if (root.has("unlockedSkins") && root.get("unlockedSkins").isJsonArray()) {
-                JsonArray arr = root.getAsJsonArray("unlockedSkins");
-                for (JsonElement el : arr) unlockedSkins.add(el.getAsString());
+                for (JsonElement el : root.getAsJsonArray("unlockedSkins")) {
+                    unlockedSkins.add(el.getAsString());
+                }
             }
 
             if (root.has("coins") && root.get("coins").isJsonObject()) {
@@ -104,6 +242,123 @@ public final class ClientCS2Cache {
                 vCoinLegendary = getInt(vc, "legendary");
                 vCoinMythic = getInt(vc, "mythic");
             }
+
+            boostRemainingSynced.clear();
+            if (root.has("boosts") && root.get("boosts").isJsonObject()) {
+                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("boosts").entrySet()) {
+                    boostRemainingSynced.put(e.getKey(), e.getValue().getAsInt());
+                }
+            }
+
+            heldGunId = "";
+            heldGunName = "";
+            heldGunHasAmmo = false;
+            if (root.has("heldGun") && root.get("heldGun").isJsonObject()) {
+                JsonObject hg = root.getAsJsonObject("heldGun");
+                heldGunId = getStr(hg, "gunId");
+                heldGunName = getStr(hg, "displayName");
+                heldGunHasAmmo = hg.has("hasAmmo") && hg.get("hasAmmo").getAsBoolean();
+            }
+
+            contracts.clear();
+            if (root.has("contracts") && root.get("contracts").isJsonArray()) {
+                for (JsonElement el : root.getAsJsonArray("contracts")) {
+                    if (!el.isJsonObject()) continue;
+                    JsonObject o = el.getAsJsonObject();
+                    contracts.add(new ContractEntry(
+                            getInt(o, "index"),
+                            o.has("weekly") && o.get("weekly").getAsBoolean(),
+                            getStr(o, "type"),
+                            getStr(o, "weaponClass"),
+                            getStr(o, "title"),
+                            getInt(o, "target"),
+                            getInt(o, "progress"),
+                            getInt(o, "rewardCases"),
+                            getStr(o, "rewardCoinKey"),
+                            getInt(o, "rewardCoins"),
+                            getInt(o, "rewardXp"),
+                            o.has("claimed") && o.get("claimed").getAsBoolean()
+                    ));
+                }
+            }
+
+            bountyActive = false;
+            bountyTier = 0;
+            bountyName = "";
+            bountyMutator = "";
+            bountySecLeftSynced = 0;
+            bountyCooldownsSynced[0] = 0;
+            bountyCooldownsSynced[1] = 0;
+            bountyCooldownsSynced[2] = 0;
+            if (root.has("bounty") && root.get("bounty").isJsonObject()) {
+                JsonObject b = root.getAsJsonObject("bounty");
+                bountyActive = b.has("active") && b.get("active").getAsBoolean();
+                bountyTier = getInt(b, "tier");
+                bountyName = getStr(b, "name");
+                bountyMutator = getStr(b, "mutator");
+                bountySecLeftSynced = getInt(b, "secLeft");
+                if (b.has("cooldowns") && b.get("cooldowns").isJsonArray()) {
+                    JsonArray arr = b.getAsJsonArray("cooldowns");
+                    for (int i = 0; i < Math.min(3, arr.size()); i++) {
+                        bountyCooldownsSynced[i] = arr.get(i).getAsInt();
+                    }
+                }
+            }
+
+            blackMarketSlots.clear();
+            if (root.has("blackMarket") && root.get("blackMarket").isJsonObject()) {
+                JsonObject bm = root.getAsJsonObject("blackMarket");
+                if (bm.has("slots") && bm.get("slots").isJsonArray()) {
+                    for (JsonElement el : bm.getAsJsonArray("slots")) {
+                        if (!el.isJsonObject()) continue;
+                        JsonObject s = el.getAsJsonObject();
+                        blackMarketSlots.add(new BlackMarketSlot(
+                                getInt(s, "slot"),
+                                getStr(s, "skinId"),
+                                getStr(s, "rarity"),
+                                getStr(s, "coinKey"),
+                                getInt(s, "cost"),
+                                s.has("bought") && s.get("bought").getAsBoolean()
+                        ));
+                    }
+                }
+            }
+
+            if (root.has("coinShop") && root.get("coinShop").isJsonArray()) {
+                coinShopOffers.clear();
+                coinShopOffers.addAll(CoinShopCatalog.parseOffersArray(root.getAsJsonArray("coinShop")));
+            }
+
+            if (root.has("buyback") && root.get("buyback").isJsonArray()) {
+                buybackOffers.clear();
+                buybackOffers.addAll(BuybackCatalog.parseOffersArray(root.getAsJsonArray("buyback")));
+            }
+
+            if (root.has("balance") && root.get("balance").isJsonObject()) {
+                balance = ExodusBalanceConfig.fromClientSyncJson(root.getAsJsonObject("balance"));
+            }
+
+            airdropActive = false;
+            airdropX = 0;
+            airdropY = 0;
+            airdropZ = 0;
+            airdropWave = 0;
+            airdropUnlocked = false;
+            airdropGuardsLeft = 0;
+            airdropSecLeftSynced = 0;
+            airdropCallCdSynced = 0;
+            if (root.has("airdrop") && root.get("airdrop").isJsonObject()) {
+                JsonObject ad = root.getAsJsonObject("airdrop");
+                airdropActive = ad.has("active") && ad.get("active").getAsBoolean();
+                airdropX = getInt(ad, "x");
+                airdropY = getInt(ad, "y");
+                airdropZ = getInt(ad, "z");
+                airdropWave = getInt(ad, "wave");
+                airdropUnlocked = ad.has("unlocked") && ad.get("unlocked").getAsBoolean();
+                airdropGuardsLeft = getInt(ad, "guardsLeft");
+                airdropSecLeftSynced = getInt(ad, "secLeft");
+                airdropCallCdSynced = getInt(ad, "callCooldownSec");
+            }
         } catch (Throwable ignored) {
         }
     }
@@ -112,8 +367,16 @@ public final class ClientCS2Cache {
         return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsInt() : 0;
     }
 
+    private static String getStr(JsonObject o, String key) {
+        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsString() : "";
+    }
+
     public static int getGunKills(String gunId) {
         return gunKills.getOrDefault(gunId, 0);
+    }
+
+    public static int getGunHeadshots(String gunId) {
+        return gunHeadshots.getOrDefault(gunId, 0);
     }
 
     public static int getStatValue(String statId) {

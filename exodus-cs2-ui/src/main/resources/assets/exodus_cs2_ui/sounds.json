@@ -1,0 +1,10 @@
+{
+  "headshot_ding": {
+    "sounds": [
+      {
+        "name": "exodus_cs2_ui:headshot_ding",
+        "stream": false
+      }
+    ]
+  }
+}

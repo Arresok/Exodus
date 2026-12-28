@@ -13377,6 +13377,10 @@ file = "kubejs/server_scripts/mods/exodus.js"
 hash = "e5881eece0c34f0597b3a722e1153baca7ac7e19dbf5838a28065b4958e23e44"
 
 [[files]]
+file = "kubejs/server_scripts/mods/exodus_coin_crafts.js"
+hash = "c4a7ea0e5e02a02c2dcccf73dd90cc33c94422c438b0bc5d49799df006eff37b"
+
+[[files]]
 file = "kubejs/server_scripts/mods/explorerscompass.js"
 hash = "f96861e27c0717fcdc8bfdf05c4baf56bdcdb578cf3a8924a154ab33920f725f"
 
@@ -13626,7 +13630,7 @@ hash = "4e17f9d8c471d2cd860a5230cd744c54b006436bc532c5f8c0cfb8a5ef5c7b9c"
 
 [[files]]
 file = "kubejs/server_scripts/mods/portable_void_portal.js"
-hash = "f823c9261e6f01c03e137d92e2be5376893941cabe4086244475729086631821"
+hash = "f0348309df16e178726a0710b08eba0079a60df1f9dd2f4f079c4360502aacf3"
 
 [[files]]
 file = "kubejs/server_scripts/mods/rybnadzor_enchant.js"
@@ -13942,7 +13946,7 @@ hash = "aef38f05f408876914460ce4504d3330042e16100611edd8df8c8cf0379588d0"
 
 [[files]]
 file = "mcpskins/Exodus_CS2_Skins_Pack.zip"
-hash = "8ac4950ed8da43cb0661d3e659a6f2b028ad1d343e093f1f72fafd78df6d4894"
+hash = "f8baec5b5a7871a9ecaa271bdb3b0bc3a7c230302264840ea426f34d48d5fc3c"
 
 [[files]]
 file = "mcpskins/Exodus_Skins_Pack.zip"
@@ -14630,7 +14634,7 @@ hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
 
 [[files]]
 file = "mods/exodus_cs2_ui-1.0.0.jar"
-hash = "29968f633accef99b44010d6eb0e3ed9c0f534814202ea0c7ddf0afcafe730e7"
+hash = "e698a057c05009ed2fcdc342ec46ef4a297d3c80775792704e80f98df51cb5b3"
 
 [[files]]
 file = "mods/exposure-neoforge-1.21.1-1.9.19.jar"
