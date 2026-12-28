@@ -42,12 +42,12 @@ public final class BuybackCatalog {
             new BuybackOffer("bb_steel", "modern_industrialization:steel_ingot", 32, "Стальной слиток", PlayerCS2Data.VCOIN_COMMON, 5, 0),
             new BuybackOffer("bb_certus", "ae2:certus_quartz_crystal", 32, "Истинный кварц", PlayerCS2Data.VCOIN_COMMON, 5, 0),
             new BuybackOffer("bb_fluix", "ae2:fluix_crystal", 32, "Флюисовый кристалл", PlayerCS2Data.VCOIN_COMMON, 6, 0),
-            new BuybackOffer("bb_rotten_flesh", "minecraft:rotten_flesh", 64, "Гнилая плоть", PlayerCS2Data.VCOIN_COMMON, 3, 0),
-            new BuybackOffer("bb_gunpowder", "minecraft:gunpowder", 32, "Порох", PlayerCS2Data.VCOIN_COMMON, 3, 0),
-            new BuybackOffer("bb_corpse_maggot", "born_in_chaos_v1:corpse_maggot", 4, "Трупный опарыш", PlayerCS2Data.VCOIN_COMMON, 2, 0),
-            new BuybackOffer("bb_creepy_gift", "born_in_chaos_v1:creepy_gift", 4, "Жуткий подарок", PlayerCS2Data.VCOIN_COMMON, 3, 0),
-            new BuybackOffer("bb_creepy_nutcracker", "born_in_chaos_v1:creepy_nutcracker", 1, "Жуткий щелкунчик", PlayerCS2Data.VCOIN_COMMON, 3, 0),
-            new BuybackOffer("bb_spooky_snowman_head", "born_in_chaos_v1:spooky_snowman_head", 1, "Жуткая голова снеговика", PlayerCS2Data.VCOIN_COMMON, 4, 0),
+            new BuybackOffer("bb_rotten_flesh", "minecraft:rotten_flesh", 64, "Гнилая плоть", PlayerCS2Data.VCOIN_COMMON, 6, 0),
+            new BuybackOffer("bb_gunpowder", "minecraft:gunpowder", 32, "Порох", PlayerCS2Data.VCOIN_COMMON, 6, 0),
+            new BuybackOffer("bb_corpse_maggot", "born_in_chaos_v1:corpse_maggot", 4, "Трупный опарыш", PlayerCS2Data.VCOIN_COMMON, 5, 0),
+            new BuybackOffer("bb_creepy_gift", "born_in_chaos_v1:creepy_gift", 4, "Жуткий подарок", PlayerCS2Data.VCOIN_COMMON, 6, 0),
+            new BuybackOffer("bb_creepy_nutcracker", "born_in_chaos_v1:creepy_nutcracker", 1, "Жуткий щелкунчик", PlayerCS2Data.VCOIN_RARE, 1, 1),
+            new BuybackOffer("bb_spooky_snowman_head", "born_in_chaos_v1:spooky_snowman_head", 1, "Жуткая голова снеговика", PlayerCS2Data.VCOIN_RARE, 2, 1),
 
             // ==================== RARE (9) ====================
             new BuybackOffer("bb_proc_calc", "ae2:calculation_processor", 16, "Вычисл. процессор", PlayerCS2Data.VCOIN_RARE, 2, 1),
