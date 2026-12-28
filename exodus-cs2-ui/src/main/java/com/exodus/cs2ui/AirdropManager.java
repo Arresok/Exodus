@@ -186,7 +186,7 @@ public final class AirdropManager {
         // Clear space above pad so crate is accessible
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                for (int dy = 0; dy <= 2; dy++) {
+                for (int dy = 0; dy <= 3; dy++) {
                     BlockPos clearPos = spot.offset(dx, dy, dz);
                     if (!clearPos.equals(spot) && !level.getBlockState(clearPos).isAir()) {
                         level.setBlock(clearPos, Blocks.AIR.defaultBlockState(), 3);
@@ -298,6 +298,62 @@ public final class AirdropManager {
         drop.bossBar.setProgress(1.0f);
     }
 
+    private static boolean isSafeStandPos(ServerLevel level, Mob mob, BlockPos pos) {
+        BlockPos below = pos.below();
+        BlockState floor = level.getBlockState(below);
+        if (floor.getCollisionShape(level, below).isEmpty() || !floor.getFluidState().isEmpty()) {
+            return false;
+        }
+        for (int dy = 0; dy <= 2; dy++) {
+            BlockPos body = pos.above(dy);
+            BlockState st = level.getBlockState(body);
+            if (!st.getCollisionShape(level, body).isEmpty() || !st.getFluidState().isEmpty()) {
+                return false;
+            }
+        }
+        return level.noCollision(mob, mob.getType().getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5));
+    }
+
+    private static Vec3 findSafeGuardPos(ServerLevel level, BlockPos center, Mob mob,
+                                         double preferredAngle, double minRad, double maxRad) {
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+        for (int attempt = 0; attempt < 24; attempt++) {
+            double ang = (attempt == 0) ? preferredAngle : preferredAngle + (rng.nextDouble() - 0.5) * Math.PI * 2.0;
+            double lo = (attempt < 8) ? minRad : 2.0;
+            double rad = lo + rng.nextDouble() * Math.max(0.5, maxRad - lo);
+            int bx = (int) Math.floor(center.getX() + 0.5 + Math.cos(ang) * rad);
+            int bz = (int) Math.floor(center.getZ() + 0.5 + Math.sin(ang) * rad);
+
+            int surfaceY = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(bx, 0, bz)).getY();
+            if (Math.abs(surfaceY - center.getY()) <= 8) {
+                BlockPos surfPos = new BlockPos(bx, surfaceY, bz);
+                if (isSafeStandPos(level, mob, surfPos)) {
+                    return new Vec3(bx + 0.5, surfaceY, bz + 0.5);
+                }
+            }
+            for (int dy = -3; dy <= 5; dy++) {
+                BlockPos cand = new BlockPos(bx, center.getY() + dy, bz);
+                if (isSafeStandPos(level, mob, cand)) {
+                    return new Vec3(bx + 0.5, center.getY() + dy, bz + 0.5);
+                }
+            }
+        }
+
+        // Fallback 1: cleared 3x3 pad ring around the barrel
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) continue;
+                BlockPos padSpot = center.offset(dx, 0, dz);
+                if (isSafeStandPos(level, mob, padSpot)) {
+                    return new Vec3(padSpot.getX() + 0.5, padSpot.getY(), padSpot.getZ() + 0.5);
+                }
+            }
+        }
+
+        // Fallback 2: cleanly on top of the barrel
+        return new Vec3(center.getX() + 0.5, center.getY() + 1.05, center.getZ() + 0.5);
+    }
+
     private static Mob spawnGuard(ServerLevel level, BlockPos center, EntityType<? extends Mob> type,
                                   double maxHp, double armor, double kbRes, boolean netherite, boolean isBoss,
                                   int idx, int total) {
@@ -305,10 +361,10 @@ public final class AirdropManager {
         if (mob == null) return null;
 
         double angle = (Math.PI * 2.0 * idx) / Math.max(1, total) + ThreadLocalRandom.current().nextDouble() * 0.35;
-        double rad = isBoss ? 2.5 : (4.5 + ThreadLocalRandom.current().nextDouble() * 3.0);
-        double sx = center.getX() + 0.5 + Math.cos(angle) * rad;
-        double sz = center.getZ() + 0.5 + Math.sin(angle) * rad;
-        double sy = center.getY() + 0.2;
+        Vec3 safePos = findSafeGuardPos(level, center, mob, angle, isBoss ? 2.0 : 4.0, isBoss ? 3.5 : 7.5);
+        double sx = safePos.x;
+        double sy = safePos.y;
+        double sz = safePos.z;
 
         mob.moveTo(sx, sy, sz, (float) (ThreadLocalRandom.current().nextFloat() * 360.0f), 0.0f);
         mob.setPersistenceRequired();
@@ -493,17 +549,15 @@ public final class AirdropManager {
             double hDist = Math.sqrt(dx * dx + dz * dz);
             double yDiff = Math.abs(mob.getY() - cy);
 
-            if (hDist > ac.leashHardDist() || yDiff > ac.leashMaxYDiff()) {
-                // Hard teleport back to the drop zone
+            if (hDist > ac.leashHardDist() || yDiff > ac.leashMaxYDiff() || mob.isInWall()) {
+                // Hard teleport back to a collision-free spot in the drop zone
                 double ang = ThreadLocalRandom.current().nextDouble() * Math.PI * 2.0;
-                double rad = 4.0 + ThreadLocalRandom.current().nextDouble() * 3.0;
-                double tx = cx + Math.cos(ang) * rad;
-                double tz = cz + Math.sin(ang) * rad;
+                Vec3 safePos = findSafeGuardPos(level, drop.cratePos, mob, ang, 3.0, 6.5);
                 level.sendParticles(ParticleTypes.LARGE_SMOKE, mob.getX(), mob.getY() + 1.0, mob.getZ(), 10, 0.3, 0.5, 0.3, 0.02);
-                mob.teleportTo(tx, cy + 0.5, tz);
+                mob.teleportTo(safePos.x, safePos.y, safePos.z);
                 mob.resetFallDistance();
                 mob.setDeltaMovement(Vec3.ZERO);
-                level.sendParticles(ParticleTypes.PORTAL, tx, cy + 1.2, tz, 14, 0.3, 0.5, 0.3, 0.15);
+                level.sendParticles(ParticleTypes.PORTAL, safePos.x, safePos.y + 1.2, safePos.z, 14, 0.3, 0.5, 0.3, 0.15);
             } else if (hDist > ac.leashSoftDist()) {
                 // Soft leash: steer guard back toward the drop crate
                 mob.getNavigation().moveTo(cx, cy, cz, 1.35);
