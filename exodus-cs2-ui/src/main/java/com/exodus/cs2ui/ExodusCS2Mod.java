@@ -17,6 +17,7 @@ public final class ExodusCS2Mod {
         CoinShopCatalog.ensureLoaded();
         BuybackCatalog.ensureLoaded();
         ModSounds.SOUND_EVENTS.register(modBus);
+        ModMenus.MENUS.register(modBus);
         modBus.addListener(ModNetworking::register);
         ServerEventsHandler.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("travelanchors")) {

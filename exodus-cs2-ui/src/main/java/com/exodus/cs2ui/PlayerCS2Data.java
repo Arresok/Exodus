@@ -524,6 +524,7 @@ public final class PlayerCS2Data {
         root.add("coinShop", CoinShopCatalog.toJson());
         root.add("buyback", BuybackCatalog.toJson());
         root.add("balance", ExodusBalanceConfig.toClientSyncJson(ExodusBalanceConfig.current()));
+        root.add("loadout", LoadoutManager.toSyncJson(player));
         root.add("airdrop", AirdropManager.toJson());
         root.addProperty("hsSoundEnabled", isHeadshotSoundEnabled(player));
 

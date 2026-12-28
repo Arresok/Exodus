@@ -904,50 +904,50 @@ public final class ExodusBalanceConfig {
         EconomyConfig econ = new EconomyConfig(
                 0.015,
                 0.03,
-                3,
-                new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 2),
-                new CoinCost(PlayerCS2Data.VCOIN_RARE, 3),
-                new CoinCost(PlayerCS2Data.VCOIN_COMMON, 6),
+                12,
+                new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 8),
+                new CoinCost(PlayerCS2Data.VCOIN_RARE, 12),
+                new CoinCost(PlayerCS2Data.VCOIN_COMMON, 24),
                 List.of(
-                        new CoinCaseTier(PlayerCS2Data.VCOIN_COMMON, 4, 1),
-                        new CoinCaseTier(PlayerCS2Data.VCOIN_RARE, 2, 3),
-                        new CoinCaseTier(PlayerCS2Data.VCOIN_LEGENDARY, 1, 5),
-                        new CoinCaseTier(PlayerCS2Data.VCOIN_MYTHIC, 1, 10)
+                        new CoinCaseTier(PlayerCS2Data.VCOIN_COMMON, 24, 1),
+                        new CoinCaseTier(PlayerCS2Data.VCOIN_RARE, 8, 1),
+                        new CoinCaseTier(PlayerCS2Data.VCOIN_LEGENDARY, 2, 1),
+                        new CoinCaseTier(PlayerCS2Data.VCOIN_MYTHIC, 1, 4)
                 ),
-                5, 4, 3,
-                new BoostSpec(PlayerCS2Data.VCOIN_COMMON, 3, 1200, 15.0),
-                new BoostSpec(PlayerCS2Data.VCOIN_COMMON, 4, 1200, 0.25),
-                new BoostSpec(PlayerCS2Data.VCOIN_RARE, 2, 1800, 2.0),
-                new BoostSpec(PlayerCS2Data.VCOIN_RARE, 2, 1200, 2.0),
-                new CoinCost(PlayerCS2Data.VCOIN_COMMON, 2),
-                new CoinCost(PlayerCS2Data.VCOIN_RARE, 2),
+                6, 7, 8,
+                new BoostSpec(PlayerCS2Data.VCOIN_COMMON, 12, 1200, 15.0),
+                new BoostSpec(PlayerCS2Data.VCOIN_COMMON, 14, 1200, 0.25),
+                new BoostSpec(PlayerCS2Data.VCOIN_RARE, 8, 1800, 2.0),
+                new BoostSpec(PlayerCS2Data.VCOIN_RARE, 6, 1200, 2.0),
+                new CoinCost(PlayerCS2Data.VCOIN_COMMON, 8),
+                new CoinCost(PlayerCS2Data.VCOIN_RARE, 8),
                 25,
-                new CoinCost(PlayerCS2Data.VCOIN_RARE, 2)
+                new CoinCost(PlayerCS2Data.VCOIN_RARE, 12)
         );
 
         Map<String, CoinCost> gunDefs = new LinkedHashMap<>();
-        gunDefs.put("PISTOL", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 3));
-        gunDefs.put("HEAVY_PISTOL", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 4));
-        gunDefs.put("SMG", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 4));
-        gunDefs.put("SHOTGUN", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 5));
-        gunDefs.put("AR", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 1));
-        gunDefs.put("LMG", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 2));
-        gunDefs.put("SR", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 2));
-        gunDefs.put("HEAVY_SR", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 3));
+        gunDefs.put("PISTOL", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 10));
+        gunDefs.put("HEAVY_PISTOL", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 14));
+        gunDefs.put("SMG", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 15));
+        gunDefs.put("SHOTGUN", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 18));
+        gunDefs.put("AR", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 4));
+        gunDefs.put("LMG", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 6));
+        gunDefs.put("SR", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 6));
+        gunDefs.put("HEAVY_SR", new CoinCost(PlayerCS2Data.VCOIN_MYTHIC, 10));
         GunPriceConfig gunPrices = new GunPriceConfig(Map.copyOf(gunDefs), Map.of());
 
         Map<String, CoinCost> attDefs = new LinkedHashMap<>();
-        attDefs.put("SCOPE_OPTIC", new CoinCost(PlayerCS2Data.VCOIN_RARE, 1));
-        attDefs.put("SCOPE_SIGHT", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 4));
-        attDefs.put("MUZZLE_SILENCER", new CoinCost(PlayerCS2Data.VCOIN_RARE, 1));
-        attDefs.put("MUZZLE_OTHER", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 3));
-        attDefs.put("MAG_T3", new CoinCost(PlayerCS2Data.VCOIN_RARE, 2));
-        attDefs.put("MAG_T2", new CoinCost(PlayerCS2Data.VCOIN_RARE, 1));
-        attDefs.put("MAG_T1", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 4));
-        attDefs.put("GRIP_LAUNCHER", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 2));
-        attDefs.put("GRIP_OTHER", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 3));
-        attDefs.put("LASER", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 4));
-        attDefs.put("STOCK", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 3));
+        attDefs.put("SCOPE_OPTIC", new CoinCost(PlayerCS2Data.VCOIN_RARE, 5));
+        attDefs.put("SCOPE_SIGHT", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 14));
+        attDefs.put("MUZZLE_SILENCER", new CoinCost(PlayerCS2Data.VCOIN_RARE, 6));
+        attDefs.put("MUZZLE_OTHER", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 12));
+        attDefs.put("MAG_T3", new CoinCost(PlayerCS2Data.VCOIN_RARE, 10));
+        attDefs.put("MAG_T2", new CoinCost(PlayerCS2Data.VCOIN_RARE, 6));
+        attDefs.put("MAG_T1", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 14));
+        attDefs.put("GRIP_LAUNCHER", new CoinCost(PlayerCS2Data.VCOIN_LEGENDARY, 8));
+        attDefs.put("GRIP_OTHER", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 12));
+        attDefs.put("LASER", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 14));
+        attDefs.put("STOCK", new CoinCost(PlayerCS2Data.VCOIN_COMMON, 12));
         AttachmentPriceConfig attPrices = new AttachmentPriceConfig(Map.copyOf(attDefs), Map.of());
 
         Map<String, Integer> bossCases = new LinkedHashMap<>();

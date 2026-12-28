@@ -2,6 +2,7 @@ package com.exodus.cs2ui;
 
 import com.exodus.cs2ui.client.ExodusCS2Client;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -214,6 +215,45 @@ public final class ModNetworking {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record C2SLoadoutActionPayload(int action) implements CustomPacketPayload {
+        public static final Type<C2SLoadoutActionPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "loadout_action"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SLoadoutActionPayload> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, C2SLoadoutActionPayload::action, C2SLoadoutActionPayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SOpenLoadoutPayload() implements CustomPacketPayload {
+        public static final Type<C2SOpenLoadoutPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "open_loadout"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SOpenLoadoutPayload> CODEC =
+                StreamCodec.unit(new C2SOpenLoadoutPayload());
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record S2CLoadoutStatePayload(CompoundTag tag) implements CustomPacketPayload {
+        public static final Type<S2CLoadoutStatePayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "loadout_state"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, S2CLoadoutStatePayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.COMPOUND_TAG, S2CLoadoutStatePayload::tag,
+                        S2CLoadoutStatePayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record C2SToggleLoadoutHudPayload() implements CustomPacketPayload {
+        public static final Type<C2SToggleLoadoutHudPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "toggle_loadout_hud"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SToggleLoadoutHudPayload> CODEC =
+                StreamCodec.unit(new C2SToggleLoadoutHudPayload());
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public record S2CActionFeedbackPayload(String message, boolean error) implements CustomPacketPayload {
         public static final Type<S2CActionFeedbackPayload> TYPE =
                 new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "action_feedback"));
@@ -247,6 +287,10 @@ public final class ModNetworking {
         reg.playToServer(C2SBuyShopItemPayload.TYPE, C2SBuyShopItemPayload.CODEC, ModNetworking::handleBuyShopItem);
         reg.playToServer(C2SToggleKillFxPayload.TYPE, C2SToggleKillFxPayload.CODEC, ModNetworking::handleToggleKillFx);
         reg.playToServer(C2SToggleHeadshotSoundPayload.TYPE, C2SToggleHeadshotSoundPayload.CODEC, ModNetworking::handleToggleHeadshotSound);
+        reg.playToServer(C2SLoadoutActionPayload.TYPE, C2SLoadoutActionPayload.CODEC, ModNetworking::handleLoadoutAction);
+        reg.playToServer(C2SOpenLoadoutPayload.TYPE, C2SOpenLoadoutPayload.CODEC, ModNetworking::handleOpenLoadout);
+        reg.playToClient(S2CLoadoutStatePayload.TYPE, S2CLoadoutStatePayload.CODEC, ModNetworking::handleLoadoutStateClient);
+        reg.playToServer(C2SToggleLoadoutHudPayload.TYPE, C2SToggleLoadoutHudPayload.CODEC, ModNetworking::handleToggleLoadoutHud);
         reg.playToClient(S2CActionFeedbackPayload.TYPE, S2CActionFeedbackPayload.CODEC, ModNetworking::handleActionFeedbackClient);
     }
 
@@ -382,6 +426,45 @@ public final class ModNetworking {
             boolean next = !PlayerCS2Data.isHeadshotSoundEnabled(sp);
             PlayerCS2Data.setHeadshotSoundEnabled(sp, next);
             sendFeedback(sp, next ? "Звук хэдшота: ВКЛ" : "Звук хэдшота: ВЫКЛ");
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleLoadoutAction(C2SLoadoutActionPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) {
+                LoadoutManager.handleSlotAction(sp, payload.action());
+            }
+        });
+    }
+
+    private static void handleOpenLoadout(C2SOpenLoadoutPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) {
+                LoadoutManager.openMenu(sp);
+            }
+        });
+    }
+
+    public static void sendLoadoutSync(ServerPlayer player, CompoundTag tag) {
+        if (player == null || tag == null) return;
+        PacketDistributor.sendToPlayer(player, new S2CLoadoutStatePayload(tag));
+    }
+
+    private static void handleLoadoutStateClient(S2CLoadoutStatePayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (FMLEnvironment.dist.isClient()) {
+                ExodusCS2Client.handleLoadoutState(payload.tag());
+            }
+        });
+    }
+
+    private static void handleToggleLoadoutHud(C2SToggleLoadoutHudPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            boolean next = !LoadoutManager.isHudEnabled(sp);
+            LoadoutManager.setHudEnabled(sp, next);
+            sendFeedback(sp, next ? "HUD слотов оружия: ВКЛ" : "HUD слотов оружия: ВЫКЛ");
             sendSync(sp, false, "");
         });
     }

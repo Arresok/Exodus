@@ -1,6 +1,7 @@
 {
     "replace": false,
     "values": [
-        "stcm:space_shield"
+        "stcm:space_shield",
+        "kubejs:exodus_filter_mask"
     ]
 }

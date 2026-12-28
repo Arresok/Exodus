@@ -12,6 +12,9 @@ Native CS2 Armory, 3D weapon skin preview, in-window case roulette,
 gun kill progression, virtual case balance, and personal stat milestones.
 '''
 
+[[mixins]]
+config = "exodus_cs2_ui.mixins.json"
+
 [[dependencies.exodus_cs2_ui]]
 modId = "neoforge"
 type = "required"

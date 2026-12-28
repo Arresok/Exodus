@@ -336,5 +336,8 @@
     "item.kubejs.meteorite_fragment": "Meteorite Fragment",
     "item.kubejs.portable_void_portal": "Portable Void Portal",
     "tooltip.kubejs.portable_void_portal.use": "Right-Click: Teleport to The Void / Return back",
-    "tooltip.kubejs.portable_void_portal.bind": "Shift + Right-Click in The Void: Set arrival point"
+    "tooltip.kubejs.portable_void_portal.bind": "Shift + Right-Click in The Void: Set arrival point",
+    "item.kubejs.exodus_filter_mask": "Exodus Filter Mask",
+    "tooltip.kubejs.exodus_filter_mask.slot": "Equips into any Curios slot",
+    "tooltip.kubejs.exodus_filter_mask.effect": "Blocks warp, blur, blindness, nausea, and acid rain"
 }

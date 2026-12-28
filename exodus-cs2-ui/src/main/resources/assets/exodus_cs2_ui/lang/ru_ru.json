@@ -1,0 +1,8 @@
+{
+  "key.categories.exodus_cs2": "Exodus CS2",
+  "key.exodus_cs2.draw_primary": "Достать / убрать основное оружие",
+  "key.exodus_cs2.draw_pistol": "Достать / убрать пистолет",
+  "key.exodus_cs2.draw_knife": "Достать / убрать нож",
+  "key.exodus_cs2.holster": "Убрать текущее оружие в слот",
+  "key.exodus_cs2.open_loadout": "Открыть снаряжение и ящик патронов"
+}

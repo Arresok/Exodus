@@ -1,0 +1,399 @@
+{
+  "economy": {
+    "mobCaseDropChance": 0.015,
+    "mobCaseDropChanceDouble": 0.03,
+    "blackMarketRerollCost": 12,
+    "bmLegendary": {
+      "coin": "legendary",
+      "cost": 8
+    },
+    "bmEpic": {
+      "coin": "rare",
+      "cost": 12
+    },
+    "bmRare": {
+      "coin": "common",
+      "cost": 24
+    },
+    "coinToCases": [
+      {
+        "coin": "common",
+        "cost": 24,
+        "rewardCases": 1
+      },
+      {
+        "coin": "rare",
+        "cost": 8,
+        "rewardCases": 1
+      },
+      {
+        "coin": "legendary",
+        "cost": 2,
+        "rewardCases": 1
+      },
+      {
+        "coin": "mythic",
+        "cost": 1,
+        "rewardCases": 4
+      }
+    ],
+    "upgradeCommonToRare": 6,
+    "upgradeRareToLegendary": 7,
+    "upgradeLegendaryToMythic": 8,
+    "boostStim": {
+      "coin": "common",
+      "cost": 12,
+      "durationSec": 1200,
+      "value": 15.0
+    },
+    "boostAmmo": {
+      "coin": "common",
+      "cost": 14,
+      "durationSec": 1200,
+      "value": 0.25
+    },
+    "boostDouble": {
+      "coin": "rare",
+      "cost": 8,
+      "durationSec": 1800,
+      "value": 2.0
+    },
+    "boostHeal": {
+      "coin": "rare",
+      "cost": 6,
+      "durationSec": 1200,
+      "value": 2.0
+    },
+    "serviceAmmo": {
+      "coin": "common",
+      "cost": 8
+    },
+    "serviceKills": {
+      "coin": "rare",
+      "cost": 8
+    },
+    "serviceKillsAmount": 25,
+    "serviceAirdrop": {
+      "coin": "rare",
+      "cost": 12
+    }
+  },
+  "gunPrices": {
+    "classDefaults": {
+      "SR": {
+        "coin": "mythic",
+        "cost": 6
+      },
+      "HEAVY_PISTOL": {
+        "coin": "legendary",
+        "cost": 14
+      },
+      "SMG": {
+        "coin": "legendary",
+        "cost": 15
+      },
+      "HEAVY_SR": {
+        "coin": "mythic",
+        "cost": 10
+      },
+      "LMG": {
+        "coin": "mythic",
+        "cost": 6
+      },
+      "PISTOL": {
+        "coin": "legendary",
+        "cost": 10
+      },
+      "SHOTGUN": {
+        "coin": "legendary",
+        "cost": 18
+      },
+      "AR": {
+        "coin": "mythic",
+        "cost": 4
+      }
+    },
+    "overrides": {}
+  },
+  "attachmentPrices": {
+    "defaults": {
+      "GRIP_LAUNCHER": {
+        "coin": "legendary",
+        "cost": 8
+      },
+      "STOCK": {
+        "coin": "common",
+        "cost": 12
+      },
+      "MUZZLE_SILENCER": {
+        "coin": "rare",
+        "cost": 6
+      },
+      "SCOPE_OPTIC": {
+        "coin": "rare",
+        "cost": 5
+      },
+      "LASER": {
+        "coin": "common",
+        "cost": 14
+      },
+      "MAG_T2": {
+        "coin": "rare",
+        "cost": 6
+      },
+      "MAG_T3": {
+        "coin": "rare",
+        "cost": 10
+      },
+      "MUZZLE_OTHER": {
+        "coin": "common",
+        "cost": 12
+      },
+      "SCOPE_SIGHT": {
+        "coin": "common",
+        "cost": 14
+      },
+      "MAG_T1": {
+        "coin": "common",
+        "cost": 14
+      },
+      "GRIP_OTHER": {
+        "coin": "common",
+        "cost": 12
+      }
+    },
+    "overrides": {}
+  },
+  "bossDrops": {
+    "cases": {
+      "minecraft:ender_dragon": 3,
+      "born_in_chaos_v1:lifestealer_true_form": 1,
+      "cataclysm:the_harbinger": 2,
+      "born_in_chaos_v1:lord_pumpkinhead_head": 1,
+      "mowziesmobs:ferrous_wroughtnaut": 1,
+      "cataclysm:the_prowler": 1,
+      "cataclysm:clawdian": 1,
+      "cataclysm:maledictus": 2,
+      "minecraft:warden": 2,
+      "born_in_chaos_v1:supreme_bonescaller": 1,
+      "mowziesmobs:umvuthi": 1,
+      "cataclysm:coralssus": 1,
+      "minecraft:elder_guardian": 1,
+      "mowziesmobs:naga": 1,
+      "born_in_chaos_v1:fallen_chaos_knight": 1,
+      "born_in_chaos_v1:lord_pumpkinhead": 1,
+      "born_in_chaos_v1:krampus": 1,
+      "cataclysm:netherite_monstrosity": 2,
+      "cataclysm:coral_golem": 1,
+      "mowziesmobs:frostmaw": 1,
+      "cataclysm:wadjet": 1,
+      "cataclysm:ancient_remnant": 2,
+      "cataclysm:kobolediator": 1,
+      "cataclysm:amethyst_crab": 1,
+      "cataclysm:ender_golem": 1,
+      "cataclysm:ignited_revenant": 1,
+      "minecraft:wither": 2,
+      "cataclysm:ender_guardian": 2,
+      "born_in_chaos_v1:supreme_bonescaller_not_despawn": 1,
+      "cataclysm:the_leviathan": 2,
+      "born_in_chaos_v1:sir_pumpkinhead_without_horse": 1,
+      "born_in_chaos_v1:sir_pumpkinhead": 1,
+      "born_in_chaos_v1:lord_pumpkinhead_withouta_horse": 1,
+      "cataclysm:aptrgangr": 1,
+      "cataclysm:scylla": 2,
+      "born_in_chaos_v1:supreme_bonescaller_stage_2": 1,
+      "born_in_chaos_v1:nightmare_stalker": 1,
+      "cataclysm:ignis": 2,
+      "mowziesmobs:sculptor": 1,
+      "born_in_chaos_v1:missioner": 1,
+      "born_in_chaos_v1:senor_pumpkin": 1,
+      "cataclysm:ignited_berserker": 1
+    },
+    "coins": {
+      "mowziesmobs:sculptor": {
+        "coin": "rare",
+        "cost": 1
+      },
+      "born_in_chaos_v1:lord_pumpkinhead": {
+        "coin": "rare",
+        "cost": 1
+      },
+      "minecraft:wither": {
+        "coin": "rare",
+        "cost": 2
+      },
+      "cataclysm:netherite_monstrosity": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "cataclysm:maledictus": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "born_in_chaos_v1:lord_pumpkinhead_withouta_horse": {
+        "coin": "rare",
+        "cost": 1
+      },
+      "cataclysm:ancient_remnant": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "cataclysm:the_leviathan": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "born_in_chaos_v1:krampus": {
+        "coin": "rare",
+        "cost": 1
+      },
+      "cataclysm:ignis": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "born_in_chaos_v1:lord_pumpkinhead_head": {
+        "coin": "rare",
+        "cost": 1
+      },
+      "mowziesmobs:umvuthi": {
+        "coin": "rare",
+        "cost": 1
+      },
+      "mowziesmobs:frostmaw": {
+        "coin": "rare",
+        "cost": 1
+      },
+      "cataclysm:the_harbinger": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "cataclysm:ender_guardian": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "minecraft:ender_dragon": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "minecraft:warden": {
+        "coin": "rare",
+        "cost": 2
+      },
+      "cataclysm:scylla": {
+        "coin": "legendary",
+        "cost": 1
+      },
+      "mowziesmobs:ferrous_wroughtnaut": {
+        "coin": "rare",
+        "cost": 1
+      }
+    }
+  },
+  "bounty": {
+    "timeoutSec": 480,
+    "meleeDamageMultiplier": 0.25,
+    "gunDamageMultiplier": 1.35,
+    "headshotBonusMultiplier": 1.5,
+    "tiers": [
+      {
+        "tier": 1,
+        "nameRu": "Наёмник",
+        "cooldownSec": 300,
+        "bypassCoin": "common",
+        "bypassCost": 2,
+        "maxHp": 150.0,
+        "armor": 10.0,
+        "toughness": 3.0,
+        "attackDamage": 9.0,
+        "moveSpeed": 0.32,
+        "guardCount": 1,
+        "guardHp": 60.0,
+        "burstShots": 2,
+        "shootCooldownTicks": 7,
+        "arrowDamage": 6.5,
+        "chipDamage": 2.0,
+        "shockwaveDamage": 4.0,
+        "rewardCases": 1,
+        "rewardCoin": "common",
+        "rewardCoins": 3,
+        "rewardXp": 200
+      },
+      {
+        "tier": 2,
+        "nameRu": "Каратель",
+        "cooldownSec": 720,
+        "bypassCoin": "rare",
+        "bypassCost": 1,
+        "maxHp": 300.0,
+        "armor": 14.0,
+        "toughness": 6.0,
+        "attackDamage": 13.0,
+        "moveSpeed": 0.35,
+        "guardCount": 2,
+        "guardHp": 90.0,
+        "burstShots": 3,
+        "shootCooldownTicks": 6,
+        "arrowDamage": 8.5,
+        "chipDamage": 3.5,
+        "shockwaveDamage": 6.0,
+        "rewardCases": 2,
+        "rewardCoin": "rare",
+        "rewardCoins": 1,
+        "rewardXp": 500
+      },
+      {
+        "tier": 3,
+        "nameRu": "Ликвидация",
+        "cooldownSec": 1500,
+        "bypassCoin": "legendary",
+        "bypassCost": 1,
+        "maxHp": 550.0,
+        "armor": 18.0,
+        "toughness": 10.0,
+        "attackDamage": 18.0,
+        "moveSpeed": 0.38,
+        "guardCount": 3,
+        "guardHp": 120.0,
+        "burstShots": 4,
+        "shootCooldownTicks": 5,
+        "arrowDamage": 10.5,
+        "chipDamage": 5.0,
+        "shockwaveDamage": 8.5,
+        "rewardCases": 4,
+        "rewardCoin": "legendary",
+        "rewardCoins": 1,
+        "rewardXp": 1200
+      }
+    ]
+  },
+  "airdrop": {
+    "autoIntervalMin": 90,
+    "manualCooldownMin": 20,
+    "lockedLifetimeMin": 15,
+    "unlockedLifetimeMin": 5,
+    "leashSoftDist": 14.0,
+    "leashHardDist": 22.0,
+    "leashMaxYDiff": 10.0,
+    "meleeDamageMultiplier": 0.25,
+    "maxAttachments": 2,
+    "mythicCoinChance": 0.35,
+    "participantCases": 2,
+    "participantCoin": "rare",
+    "participantCoins": 2,
+    "wave1GuardHp": 120.0,
+    "wave1HeavyHp": 140.0,
+    "wave2MarksmanHp": 150.0,
+    "wave2HeavyHp": 180.0,
+    "wave3BossHp": 420.0,
+    "wave3GuardHp": 160.0
+  },
+  "killstreak": {
+    "windowSec": 15,
+    "dmgMult5": 1.1,
+    "dmgMult10": 1.18,
+    "dmgMult20": 1.25,
+    "caseDropMult20": 1.5,
+    "coinChance5": 0.02,
+    "coinChance10": 0.05,
+    "coinChance20": 0.1
+  }
+}

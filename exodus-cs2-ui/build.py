@@ -82,6 +82,7 @@ def main():
     with open(argfile, "w", encoding="utf-8") as f:
         f.write("--release\n21\n")
         f.write("-encoding\nUTF-8\n")
+        f.write("-proc:none\n")
         f.write("-Xlint:-options\n")
         f.write("-d\n" + str(CLASSES_DIR).replace("\\", "/") + "\n")
         f.write("-cp\n" + ";".join(p.replace("\\", "/") for p in cp) + "\n")
@@ -116,6 +117,7 @@ def main():
         names = z.namelist()
         assert "META-INF/neoforge.mods.toml" in names
         assert "META-INF/MANIFEST.MF" in names
+        assert "exodus_cs2_ui.mixins.json" in names
 
         server_classes = [n for n in names if n.startswith("com/exodus/cs2ui/") and "/client/" not in n and n.endswith(".class")]
         print(f"Checking {len(server_classes)} common/server classes for client leaks...")

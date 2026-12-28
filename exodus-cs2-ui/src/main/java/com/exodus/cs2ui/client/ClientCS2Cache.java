@@ -7,12 +7,18 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.tacz.guns.api.TimelessAPI;
+import com.tacz.guns.api.item.IGun;
+import com.tacz.guns.resource.index.CommonGunIndex;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 public final class ClientCS2Cache {
@@ -41,6 +47,17 @@ public final class ClientCS2Cache {
             int cost,
             boolean bought
     ) {}
+
+    public record LoadoutSlotInfo(
+            boolean empty,
+            boolean drawn,
+            String itemId,
+            String gunId,
+            String skinId,
+            String name
+    ) {
+        public static final LoadoutSlotInfo EMPTY = new LoadoutSlotInfo(true, false, "", "", "", "");
+    }
 
     public static int cases = 0;
     public static int casesOpened = 0;
@@ -105,6 +122,15 @@ public final class ClientCS2Cache {
     public static final List<CoinShopCatalog.Offer> coinShopOffers = new ArrayList<>();
     public static final List<BuybackCatalog.BuybackOffer> buybackOffers = new ArrayList<>();
     public static ExodusBalanceConfig.BalanceData balance = ExodusBalanceConfig.defaults();
+
+    // Tactical Loadout & Ammo Box cache
+    public static int loadoutDrawnSlot = -1;
+    public static boolean loadoutHudEnabled = true;
+    public static final LoadoutSlotInfo[] loadoutSlots = {
+            LoadoutSlotInfo.EMPTY, LoadoutSlotInfo.EMPTY, LoadoutSlotInfo.EMPTY
+    };
+    public static boolean ammoBoxAllCreative = false;
+    public static final Map<String, Integer> ammoBoxCounts = new HashMap<>();
     public static final Map<String, Integer> boostRemainingSynced = new HashMap<>();
 
     private ClientCS2Cache() {}
@@ -161,6 +187,24 @@ public final class ClientCS2Cache {
         if ("vCoinRare".equals(key)) return vCoinRare;
         if ("vCoinLegendary".equals(key)) return vCoinLegendary;
         if ("vCoinMythic".equals(key)) return vCoinMythic;
+        return 0;
+    }
+
+    public static int getAmmoBoxCountForGun(ItemStack gunStack) {
+        if (gunStack == null || gunStack.isEmpty()) return 0;
+        if (ammoBoxAllCreative) return 9999;
+        IGun igun = IGun.getIGunOrNull(gunStack);
+        if (igun == null) return 0;
+        ResourceLocation gid = igun.getGunId(gunStack);
+        if (gid == null) return 0;
+        try {
+            Optional<CommonGunIndex> opt = TimelessAPI.getCommonGunIndex(gid);
+            if (opt.isPresent() && opt.get().getGunData() != null && opt.get().getGunData().getAmmoId() != null) {
+                String aid = opt.get().getGunData().getAmmoId().toString();
+                return ammoBoxCounts.getOrDefault(aid, 0);
+            }
+        } catch (Throwable ignored) {
+        }
         return 0;
     }
 
@@ -336,6 +380,45 @@ public final class ClientCS2Cache {
 
             if (root.has("balance") && root.get("balance").isJsonObject()) {
                 balance = ExodusBalanceConfig.fromClientSyncJson(root.getAsJsonObject("balance"));
+            }
+
+            loadoutDrawnSlot = -1;
+            loadoutHudEnabled = true;
+            loadoutSlots[0] = LoadoutSlotInfo.EMPTY;
+            loadoutSlots[1] = LoadoutSlotInfo.EMPTY;
+            loadoutSlots[2] = LoadoutSlotInfo.EMPTY;
+            ammoBoxAllCreative = false;
+            ammoBoxCounts.clear();
+            if (root.has("loadout") && root.get("loadout").isJsonObject()) {
+                JsonObject lo = root.getAsJsonObject("loadout");
+                loadoutDrawnSlot = lo.has("drawnSlot") && !lo.get("drawnSlot").isJsonNull() ? lo.get("drawnSlot").getAsInt() : -1;
+                loadoutHudEnabled = !lo.has("hudEnabled") || lo.get("hudEnabled").getAsBoolean();
+                ammoBoxAllCreative = lo.has("allCreativeAmmo") && lo.get("allCreativeAmmo").getAsBoolean();
+                if (lo.has("slots") && lo.get("slots").isJsonArray()) {
+                    JsonArray arr = lo.getAsJsonArray("slots");
+                    for (int i = 0; i < Math.min(3, arr.size()); i++) {
+                        if (!arr.get(i).isJsonObject()) continue;
+                        JsonObject s = arr.get(i).getAsJsonObject();
+                        boolean empty = !s.has("empty") || s.get("empty").getAsBoolean();
+                        if (empty) {
+                            loadoutSlots[i] = LoadoutSlotInfo.EMPTY;
+                        } else {
+                            loadoutSlots[i] = new LoadoutSlotInfo(
+                                    false,
+                                    s.has("drawn") && s.get("drawn").getAsBoolean(),
+                                    getStr(s, "itemId"),
+                                    getStr(s, "gunId"),
+                                    getStr(s, "skinId"),
+                                    getStr(s, "name")
+                            );
+                        }
+                    }
+                }
+                if (lo.has("ammoCounts") && lo.get("ammoCounts").isJsonObject()) {
+                    for (Map.Entry<String, JsonElement> e : lo.getAsJsonObject("ammoCounts").entrySet()) {
+                        ammoBoxCounts.put(e.getKey(), e.getValue().getAsInt());
+                    }
+                }
             }
 
             airdropActive = false;

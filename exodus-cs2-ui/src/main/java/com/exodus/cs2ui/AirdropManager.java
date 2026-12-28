@@ -52,6 +52,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -59,6 +61,7 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -89,6 +92,7 @@ public final class AirdropManager {
         final Set<BlockPos> protectedBlocks = new HashSet<>();
         final Map<BlockPos, BlockState> originalPadBlocks = new LinkedHashMap<>();
         final Set<UUID> guardIds = new HashSet<>();
+        final Map<UUID, Integer> missingGuardTicks = new HashMap<>();
         final Set<UUID> participants = new HashSet<>();
         final ServerBossEvent bossBar;
         int wave = 1;
@@ -243,6 +247,7 @@ public final class AirdropManager {
     private static void spawnWave(ServerLevel level, ActiveAirdrop drop, int wave) {
         drop.wave = wave;
         drop.guardIds.clear();
+        drop.missingGuardTicks.clear();
 
         ExodusBalanceConfig.AirdropConfig ac = ExodusBalanceConfig.current().airdrop();
         if (wave == 1) {
@@ -421,6 +426,12 @@ public final class AirdropManager {
 
         drop.tickCounter++;
 
+        // When airdrop chunk is unloaded / not entity-ticking, do not spawn particles,
+        // do not treat unloaded guards as dead, and do not advance waves or unlock the crate.
+        if (!level.isPositionEntityTicking(drop.cratePos)) {
+            return;
+        }
+
         // Tall vertical beacon smoke/spark column every 10 ticks (0.5s)
         if (drop.tickCounter % 2 == 0) {
             double bx = drop.cratePos.getX() + 0.5;
@@ -449,10 +460,24 @@ public final class AirdropManager {
         double cy = drop.cratePos.getY();
         double cz = drop.cratePos.getZ() + 0.5;
 
+        boolean playerNear = hasNearbyPlayer(level, drop.cratePos, 64.0);
         Iterator<UUID> it = drop.guardIds.iterator();
         while (it.hasNext()) {
             UUID gid = it.next();
             Entity raw = level.getEntity(gid);
+            if (raw == null) {
+                if (!playerNear) {
+                    continue;
+                }
+                int missing = drop.missingGuardTicks.merge(gid, 1, Integer::sum);
+                if (missing >= 40) {
+                    // 40 * 5 ticks = 10s missing while chunk is ticking and player is nearby
+                    it.remove();
+                    drop.missingGuardTicks.remove(gid);
+                }
+                continue;
+            }
+            drop.missingGuardTicks.remove(gid);
             if (!(raw instanceof Mob mob) || !mob.isAlive()) {
                 it.remove();
                 continue;
@@ -521,6 +546,38 @@ public final class AirdropManager {
                 "§c☢ Сброс груза • Волна " + drop.wave + "/3 • Охрана: " + alive + " §7(" + formatMmSs(secLeft) + ")"
         ));
         drop.bossBar.setProgress(Math.max(0.0f, Math.min(1.0f, alive / (float) Math.max(1, drop.waveTotal))));
+    }
+
+    private static boolean hasNearbyPlayer(ServerLevel level, BlockPos center, double maxDist) {
+        double maxSq = maxDist * maxDist;
+        for (ServerPlayer p : level.players()) {
+            if (!p.isAlive() || p.isSpectator()) continue;
+            if (p.blockPosition().distSqr(center) <= maxSq) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void onLivingDeath(LivingDeathEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity == null || entity.level().isClientSide()) return;
+        if (!isAirdropGuard(entity)) return;
+        ActiveAirdrop drop = active;
+        if (drop == null) return;
+        UUID uid = entity.getUUID();
+        drop.guardIds.remove(uid);
+        drop.missingGuardTicks.remove(uid);
+    }
+
+    public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || !event.loadedFromDisk()) return;
+        Entity entity = event.getEntity();
+        if (!isAirdropGuard(entity)) return;
+        ActiveAirdrop drop = active;
+        if (drop == null || drop.unlocked || !drop.guardIds.contains(entity.getUUID())) {
+            event.setCanceled(true);
+        }
     }
 
     private static ServerPlayer findNearestPlayer(ServerLevel level, Mob mob, double maxDist) {
@@ -710,6 +767,8 @@ public final class AirdropManager {
 
         ServerLevel level = server.getLevel(drop.dim);
         if (level != null) {
+            // Ensure crate chunk is loaded so barrel & pad cleanup succeeds even if no player is nearby
+            level.getChunk(drop.cratePos);
             for (UUID gid : drop.guardIds) {
                 Entity e = level.getEntity(gid);
                 if (e != null) e.discard();

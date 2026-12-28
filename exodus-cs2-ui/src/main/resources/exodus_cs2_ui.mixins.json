@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.exodus.cs2ui.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerLoadoutMixin",
+    "InventoryLoadoutMixin",
+    "ServerGamePacketListenerLoadoutMixin",
+    "TaCZDrawPacketMixin",
+    "TaCZRefitPacketMixin",
+    "TaCZUnloadAttachmentPacketMixin",
+    "TaCZSetVariantPacketMixin",
+    "TaCZInstallVirtualAttachmentPacketMixin",
+    "TaCZAbstractGunItemMixin",
+    "TaCZGunScriptAPIMixin",
+    "TaCZLivingEntityShootMixin"
+  ],
+  "client": [
+    "client.TaCZClientAmmoCountMixin",
+    "client.TaCZInventoryEventMixin",
+    "client.TaCZGunAttachmentSlotMixin",
+    "client.TaCZHSVSliderGroupMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

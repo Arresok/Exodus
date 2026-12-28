@@ -40,10 +40,10 @@ public final class CoinShopCatalog {
     public static final List<Offer> DEFAULT_OFFERS = List.of(
             // ==================== COMMON (15) ====================
             // New Exodus (4)
-            new Offer("res_quartz", "minecraft:quartz", 16, null, "Кварц Незера", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new Offer("res_copper", "minecraft:copper_ingot", 16, null, "Медный слиток", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new Offer("res_coal", "minecraft:coal", 16, null, "Уголь", PlayerCS2Data.VCOIN_COMMON, 1, 0),
-            new Offer("res_redstone", "minecraft:redstone", 16, null, "Редстоун", PlayerCS2Data.VCOIN_COMMON, 1, 0),
+            new Offer("res_quartz", "minecraft:quartz", 16, null, "Кварц Незера", PlayerCS2Data.VCOIN_COMMON, 3, 0),
+            new Offer("res_copper", "minecraft:copper_ingot", 16, null, "Медный слиток", PlayerCS2Data.VCOIN_COMMON, 3, 0),
+            new Offer("res_coal", "minecraft:coal", 16, null, "Уголь", PlayerCS2Data.VCOIN_COMMON, 3, 0),
+            new Offer("res_redstone", "minecraft:redstone", 16, null, "Редстоун", PlayerCS2Data.VCOIN_COMMON, 3, 0),
             // StaTech Standard (11)
             new Offer("st_andesite", "minecraft:andesite", 16, null, "Андезит", PlayerCS2Data.VCOIN_COMMON, 2, 0),
             new Offer("st_amethyst", "minecraft:amethyst_shard", 8, null, "Осколок аметиста", PlayerCS2Data.VCOIN_COMMON, 3, 0),
@@ -57,13 +57,14 @@ public final class CoinShopCatalog {
             new Offer("st_tin_ore", "modern_industrialization:tin_ore", 8, null, "Оловянная руда", PlayerCS2Data.VCOIN_COMMON, 6, 0),
             new Offer("st_copper_ore", "minecraft:copper_ore", 12, null, "Медная руда", PlayerCS2Data.VCOIN_COMMON, 7, 0),
 
-            // ==================== RARE (17) ====================
-            // New Exodus (5) — including eased Flawless Budding Quartz!
-            new Offer("res_diamond", "minecraft:diamond", 2, null, "Алмаз", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new Offer("res_scrap", "minecraft:netherite_scrap", 1, null, "Незеритовый лом", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new Offer("res_certus", "ae2:certus_quartz_crystal", 4, null, "Истинный кварц", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new Offer("res_fluix", "ae2:fluix_crystal", 4, null, "Флюисовый кристалл", PlayerCS2Data.VCOIN_RARE, 1, 1),
-            new Offer("res_flawless_quartz", "ae2:flawless_budding_quartz", 1, null, "Безупр. цветущий кварц", PlayerCS2Data.VCOIN_RARE, 2, 1),
+            // ==================== RARE (18) ====================
+            // New Exodus (6) — including eased Flawless Budding Quartz & Filter Mask!
+            new Offer("res_diamond", "minecraft:diamond", 2, null, "Алмаз", PlayerCS2Data.VCOIN_RARE, 4, 1),
+            new Offer("res_scrap", "minecraft:netherite_scrap", 1, null, "Незеритовый лом", PlayerCS2Data.VCOIN_RARE, 4, 1),
+            new Offer("res_certus", "ae2:certus_quartz_crystal", 4, null, "Истинный кварц", PlayerCS2Data.VCOIN_RARE, 3, 1),
+            new Offer("res_fluix", "ae2:fluix_crystal", 4, null, "Флюисовый кристалл", PlayerCS2Data.VCOIN_RARE, 4, 1),
+            new Offer("res_flawless_quartz", "ae2:flawless_budding_quartz", 1, null, "Безупр. цветущий кварц", PlayerCS2Data.VCOIN_RARE, 10, 1),
+            new Offer("res_filter_mask", "kubejs:exodus_filter_mask", 1, null, "Защитная маска Exodus", PlayerCS2Data.VCOIN_RARE, 6, 1),
             // StaTech Standard (12)
             new Offer("st_antimony_ore", "modern_industrialization:antimony_ore", 8, null, "Сурьмяная руда", PlayerCS2Data.VCOIN_RARE, 3, 1),
             new Offer("st_diamond_ore", "minecraft:diamond_ore", 8, null, "Алмазная руда", PlayerCS2Data.VCOIN_RARE, 3, 1),
@@ -80,9 +81,9 @@ public final class CoinShopCatalog {
 
             // ==================== LEGENDARY (14) ====================
             // New Exodus (3)
-            new Offer("res_netherite", "minecraft:netherite_ingot", 1, null, "Незеритовый слиток", PlayerCS2Data.VCOIN_LEGENDARY, 1, 2),
-            new Offer("res_nether_star", "minecraft:nether_star", 1, null, "Звезда Незера", PlayerCS2Data.VCOIN_LEGENDARY, 1, 2),
-            new Offer("res_heavy_core", "minecraft:heavy_core", 1, null, "Тяжёлое ядро", PlayerCS2Data.VCOIN_LEGENDARY, 1, 2),
+            new Offer("res_netherite", "minecraft:netherite_ingot", 1, null, "Незеритовый слиток", PlayerCS2Data.VCOIN_LEGENDARY, 3, 2),
+            new Offer("res_nether_star", "minecraft:nether_star", 1, null, "Звезда Незера", PlayerCS2Data.VCOIN_LEGENDARY, 4, 2),
+            new Offer("res_heavy_core", "minecraft:heavy_core", 1, null, "Тяжёлое ядро", PlayerCS2Data.VCOIN_LEGENDARY, 4, 2),
             // StaTech Standard (11)
             new Offer("st_debris", "minecraft:ancient_debris", 2, null, "Древние обломки", PlayerCS2Data.VCOIN_LEGENDARY, 4, 2),
             new Offer("st_tungsten_ore", "modern_industrialization:tungsten_ore", 8, null, "Вольфрамовая руда", PlayerCS2Data.VCOIN_LEGENDARY, 4, 2),

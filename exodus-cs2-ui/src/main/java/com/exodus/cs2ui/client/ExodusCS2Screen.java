@@ -670,17 +670,24 @@ public final class ExodusCS2Screen extends Screen {
         super.render(g, mx, my, pt);
 
         if (this.buyModalOpen) {
+            g.flush();
+            g.pose().pushPose();
+            g.pose().translate(0.0f, 0.0f, 400.0f);
             renderBuyModal(g, mx, my);
+            g.pose().popPose();
         }
 
         if (!this.statusToast.isEmpty() && System.currentTimeMillis() < this.statusToastUntil) {
             int tw = Math.min(this.winW - 24, this.font.width(this.statusToast) + 18);
             int tx = this.winX + (this.winW - tw) / 2;
             int ty = this.winY + this.winH - 25;
+            g.pose().pushPose();
+            g.pose().translate(0.0f, 0.0f, 600.0f);
             g.fill(tx, ty, tx + tw, ty + 18, this.statusToastError ? 0xF21E0C0F : 0xF20B1410);
             drawBorder(g, tx, ty, tw, 18, this.statusToastError ? C_RED : C_ACCENT);
             g.drawString(this.font, trimToWidth(this.statusToast, tw - 16), tx + 9, ty + 5,
                     this.statusToastError ? 0xFFFFB4B4 : C_TEXT, false);
+            g.pose().popPose();
         }
 
         if (!this.buyModalOpen) {
@@ -728,6 +735,16 @@ public final class ExodusCS2Screen extends Screen {
             this.hits.add(new HitRect(tx, this.winY + 4, tw, this.headerH - 4, () -> switchTab(tabIdx)));
             tx += tw + 2;
         }
+
+        // Compact Loadout button right after tabs
+        String loLbl = "Слот";
+        int loW = this.font.width(loLbl) + 10;
+        drawButton(g, tx + 2, this.winY + 6, loW, 17, loLbl, mx, my,
+                C_BG_CARD, C_ACCENT_DARK, C_BORDER_STRONG, C_ACCENT_BRIGHT, () -> {
+                    PacketDistributor.sendToServer(new ModNetworking.C2SOpenLoadoutPayload());
+                    playClick();
+                });
+        tx += loW + 6;
 
         // Right cluster: Close | Cases badge | Virtual Coin Wallet pill (real coin icons!)
         int closeX = this.winX + this.winW - 23;
@@ -2517,7 +2534,14 @@ public final class ExodusCS2Screen extends Screen {
 
         boolean fxOn = ClientCS2Cache.killFxEnabled;
         boolean hsOn = ClientCS2Cache.hsSoundEnabled;
-        drawButton(g, x + w - 208, y + 1, 102, 18, hsOn ? "Звук ХШ: ВКЛ" : "Звук ХШ: ВЫКЛ", mx, my,
+        boolean hudOn = ClientCS2Cache.loadoutHudEnabled;
+        drawButton(g, x + w - 310, y + 1, 98, 18, hudOn ? "HUD слотов: ВКЛ" : "HUD слотов: ВЫКЛ", mx, my,
+                hudOn ? C_ACCENT_DARK : C_BG_CARD, hudOn ? C_ACCENT_HOV : C_BG_CARD_HOV,
+                hudOn ? C_ACCENT : C_BORDER, hudOn ? C_ACCENT_BRIGHT : C_MUTED, () -> {
+                    PacketDistributor.sendToServer(new ModNetworking.C2SToggleLoadoutHudPayload());
+                    playClick();
+                });
+        drawButton(g, x + w - 206, y + 1, 100, 18, hsOn ? "Звук ХШ: ВКЛ" : "Звук ХШ: ВЫКЛ", mx, my,
                 hsOn ? C_ACCENT_DARK : C_BG_CARD, hsOn ? C_ACCENT_HOV : C_BG_CARD_HOV,
                 hsOn ? C_ACCENT : C_BORDER, hsOn ? C_ACCENT_BRIGHT : C_MUTED, () -> {
                     PacketDistributor.sendToServer(new ModNetworking.C2SToggleHeadshotSoundPayload());

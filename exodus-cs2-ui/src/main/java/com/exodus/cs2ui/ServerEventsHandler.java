@@ -81,6 +81,7 @@ public final class ServerEventsHandler {
         bus.addListener(EventPriority.LOWEST, ServerEventsHandler::onGunKill);
         bus.addListener(EventPriority.NORMAL, BountyManager::onLivingIncomingDamage);
         bus.addListener(EventPriority.NORMAL, AirdropManager::onLivingIncomingDamage);
+        bus.addListener(AirdropManager::onEntityJoinLevel);
         bus.addListener(AirdropManager::onRightClickBlock);
         bus.addListener(AirdropManager::onBlockBreak);
         bus.addListener(AirdropManager::onExplosionDetonate);
@@ -88,6 +89,21 @@ public final class ServerEventsHandler {
         bus.addListener(ServerEventsHandler::onPlayerTick);
         bus.addListener(ServerEventsHandler::onPlayerLogin);
         bus.addListener(ServerEventsHandler::onPlayerLogout);
+        bus.addListener((PlayerEvent.Clone e) -> {
+            if (e.getOriginal() instanceof ServerPlayer oldSp && e.getEntity() instanceof ServerPlayer newSp) {
+                LoadoutManager.copyOnClone(oldSp, newSp);
+            }
+        });
+        bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) {
+                LoadoutManager.syncToClient(sp);
+            }
+        });
+        bus.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) {
+                LoadoutManager.syncToClient(sp);
+            }
+        });
         bus.addListener(ServerEventsHandler::onServerTick);
         bus.addListener((ServerStoppingEvent e) -> AirdropManager.onServerStopping(e.getServer()));
         bus.addListener(ServerEventsHandler::onRegisterCommands);
@@ -279,8 +295,9 @@ public final class ServerEventsHandler {
             return;
         }
 
-        // Check active Bounty target first
+        // Check active Bounty target & Airdrop guards first
         BountyManager.onLivingDeath(event);
+        AirdropManager.onLivingDeath(event);
 
         String entityId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
         ExodusBalanceConfig.BossDropsConfig bd = ExodusBalanceConfig.current().bossDrops();
@@ -318,6 +335,7 @@ public final class ServerEventsHandler {
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        LoadoutManager.tickPlayer(sp);
         if (sp.tickCount % 60 == 0 && PlayerCS2Data.isBoostActive(sp, "stim")) {
             sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0, true, false));
             sp.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false));
@@ -332,6 +350,7 @@ public final class ServerEventsHandler {
     private static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             PlayerCS2Data.applyOneTimeCs2Reset(sp);
+            LoadoutManager.syncToClient(sp);
             ModNetworking.sendSync(sp, false, "");
         }
     }
@@ -391,6 +410,13 @@ public final class ServerEventsHandler {
                 .then(Commands.literal("reload")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> handleMasterReload(ctx.getSource())))
+                .then(Commands.literal("loadout")
+                        .executes(ctx -> {
+                            ServerPlayer sp = ctx.getSource().getPlayer();
+                            if (sp == null) return 0;
+                            LoadoutManager.openMenu(sp);
+                            return 1;
+                        }))
                 .then(Commands.literal("shop")
                         .executes(ctx -> openTab(ctx.getSource(), "shop"))
                         .then(Commands.literal("reload")

@@ -1,5 +1,8 @@
 {
   "item.kubejs.portable_void_portal": "Карманный портал Пустоты",
   "tooltip.kubejs.portable_void_portal.use": "ПКМ: телепорт в Пустоту и обратно",
-  "tooltip.kubejs.portable_void_portal.bind": "Shift + ПКМ в Пустоте: задать точку прибытия"
+  "tooltip.kubejs.portable_void_portal.bind": "Shift + ПКМ в Пустоте: задать точку прибытия",
+  "item.kubejs.exodus_filter_mask": "Защитная маска Exodus",
+  "tooltip.kubejs.exodus_filter_mask.slot": "Надевается в любой слот Curios",
+  "tooltip.kubejs.exodus_filter_mask.effect": "Блокирует искажение, размытие, слепоту, тошноту и кислотный дождь"
 }

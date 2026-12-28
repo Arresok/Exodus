@@ -1025,6 +1025,14 @@ file = "config/eval.json"
 hash = "3896d41d00bbaf9cabefcfa96e7087d2a90e26547f258753579f5005e3366d1c"
 
 [[files]]
+file = "config/exodus_cs2_balance.json"
+hash = "cd338da9c9780f09c533806f8d61a5678a52a071cfd6e5a0a74530897b281763"
+
+[[files]]
+file = "config/exodus_cs2_shop.json"
+hash = "5f51b991e9d4769df78a7fbf38bd954e07b8702ccaf7795604385dea1b822989"
+
+[[files]]
 file = "config/explorerscompass-client.toml"
 hash = "7d005b7e0bbbff0724725b6d801d6d6155b6c76720d14a08ababf6244b9c5661"
 
@@ -2122,7 +2130,7 @@ hash = "d7514c0ddb6ae8611a281527bf04ca6cbcea1fa21758534fdcd08ed0f51c19c0"
 
 [[files]]
 file = "config/spectrum-startup.toml"
-hash = "c2d6fec623fcb4b437ec9136e4d72b1c5a194ee4301be37afe87cb82075fa0f7"
+hash = "25d47cf324c8bd7b22a108170e856aa8fd30501d3aa10aff54200f41f90a0c70"
 
 [[files]]
 file = "config/spikyspikes-server.toml"
@@ -2134,7 +2142,7 @@ hash = "8ac7cbb5795d8d04c48ba942e53534d92df94a82def13e9c05a616a9956c6760"
 
 [[files]]
 file = "config/stellarview-client.toml"
-hash = "fee43ef599b90ffef79170740c0197ca8c6df5016f387a156479567e92630283"
+hash = "4ae42f78ccd2458459431c98acd69813cef79f8ec00dd27d22513897762cd825"
 
 [[files]]
 file = "config/structure_layout_optimizer.jsonc"
@@ -3166,11 +3174,11 @@ hash = "49800b3eb77b84b4b5baacdb6f56f6b5253af41dd63e5ce1ae4ad974633b7956"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "5a0ad6ad64c12c662259d2a31e7dfaaf61f651a2d76113452c0f5b237803904b"
+hash = "2cfa58c9faf8880da9d4c9a93b2d5de914ab8f507df44ba94952c124f63b6be3"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ru_ru.json"
-hash = "822be8b5bbacdb37b226d108799ee370b515e112dc6f09ae2b895ac25ed7f5c1"
+hash = "8a4c6bed32768dfbd1b61b6ecd0bcc84c17ace53b43e256fa346b4d41f06fcb3"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ark_thruster_emissive.json"
@@ -3635,6 +3643,10 @@ hash = "26a7b52793471cf4c8841eae7fc1cb2882196a61d264c0b5a735a276c3e27cd6"
 [[files]]
 file = "kubejs/assets/kubejs/models/item/emerald_ore_sample.json"
 hash = "3ac13ad49b1912228b364c59800f008fa85f7b926863a33c5ae260dd5e55f9d5"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/exodus_filter_mask.json"
+hash = "0683a3b0a6b2492ee6abef9f126aa8de3a922fae05c93359177296550382b23c"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/exodus_key.json"
@@ -4543,6 +4555,10 @@ hash = "d17f3acacfd432f90529677be5d17d9bfb146be52960149a86b31c2a164905df"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/engine_framebox.png"
 hash = "a80770ca7dc3f2331bec0062234326138d240e68624a5867e561062eed4a3d10"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/exodus_filter_mask.png"
+hash = "d728a3deeffd4a2f22a4d11dd8a044a75aace1c1674622d2c18933fd70959f01"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/exodus_key.png"
@@ -9213,6 +9229,10 @@ file = "kubejs/assets/nomansland/albums/nomansland_ost.json"
 hash = "b4adf4e94ab73a3f3798be213d4477c9a33a90556b0c0783edfaa39972875e4f"
 
 [[files]]
+file = "kubejs/assets/nomansland/shaders/post/greyscale.json"
+hash = "c2bd57c777ce05840b342cb1def5e2ad3370a0990b4694b43424334db55e56cf"
+
+[[files]]
 file = "kubejs/assets/nomansland/sounds.json"
 hash = "012db3fbdefedb6d3bf5a1265564c55645e14a8e80451b6c1f083a00e3dd804c"
 
@@ -9833,6 +9853,22 @@ file = "kubejs/assets/tankstorage/textures/item/tank_7.png"
 hash = "b2b5c548fa0cc302fe0d57880b18ed73c393c1fa31f95ec38ef64d3b4fc7f5e3"
 
 [[files]]
+file = "kubejs/assets/thaumaturge/shaders/post/blurred_vision.json"
+hash = "c2bd57c777ce05840b342cb1def5e2ad3370a0990b4694b43424334db55e56cf"
+
+[[files]]
+file = "kubejs/assets/thaumaturge/shaders/post/death_gaze.json"
+hash = "c2bd57c777ce05840b342cb1def5e2ad3370a0990b4694b43424334db55e56cf"
+
+[[files]]
+file = "kubejs/assets/thaumaturge/shaders/post/sun_scorned.json"
+hash = "c2bd57c777ce05840b342cb1def5e2ad3370a0990b4694b43424334db55e56cf"
+
+[[files]]
+file = "kubejs/assets/thaumaturge/shaders/post/unnatural_hunger.json"
+hash = "c2bd57c777ce05840b342cb1def5e2ad3370a0990b4694b43424334db55e56cf"
+
+[[files]]
 file = "kubejs/assets/yet_another_industrialization/textures/block/battery_casing.png"
 hash = "f688ea57d052998b1eff4ff78363f59b32d4a7fcddf7a6904b17e37a01d93c55"
 
@@ -9923,6 +9959,10 @@ hash = "7e6a745926881a3257df50abf048f3008df003f48827032bbd02769e2f45f73e"
 [[files]]
 file = "kubejs/client_scripts/deposit_tooltips.js"
 hash = "7a8c6ee62452dea81bbfb5470536836a0393ae57b079f2edc03e091fd03ee431"
+
+[[files]]
+file = "kubejs/client_scripts/exodus_filter_mask_tooltip.js"
+hash = "ddc0f210d89df8a67b240b0d892516d6230b68dbfeae289dfb23ef22222762f9"
 
 [[files]]
 file = "kubejs/client_scripts/lang.js"
@@ -10189,8 +10229,64 @@ file = "kubejs/data/create/worldgen/placed_feature/zinc_ore.json"
 hash = "ed4c179695ce3f5634d2418e8ec5a697988ae586f1e7d40db6256ce1642ff104"
 
 [[files]]
+file = "kubejs/data/curios/tags/item/back.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/belt.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/body.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/bracelet.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/charm.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/curio.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/face.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/feet.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/hands.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/head.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/mouth.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
 file = "kubejs/data/curios/tags/item/necklace.json"
-hash = "585243f5007e0bc174b12beb0f1aafa787c1f4bb015d953c55df1a19b2145316"
+hash = "1e2980f49819923b19f881cd53a1ba3bb9d0dd858c8fdac4648c77e9853fa52c"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/ring.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/talisman.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/waist.json"
+hash = "d1b0c3621facaa99caeb68159eee030ba2c0272fcb8fb79f5946ca84a3c7c914"
 
 [[files]]
 file = "kubejs/data/exodus/enchantment/incendiary.json"
@@ -13381,6 +13477,10 @@ file = "kubejs/server_scripts/mods/exodus_coin_crafts.js"
 hash = "c4a7ea0e5e02a02c2dcccf73dd90cc33c94422c438b0bc5d49799df006eff37b"
 
 [[files]]
+file = "kubejs/server_scripts/mods/exodus_filter_mask.js"
+hash = "70fc3471ff7db6ddc9bb5a0977e5c3d977fabfbc0cbeb95652b4793a38eb54cd"
+
+[[files]]
 file = "kubejs/server_scripts/mods/explorerscompass.js"
 hash = "f96861e27c0717fcdc8bfdf05c4baf56bdcdb578cf3a8924a154ab33920f725f"
 
@@ -13911,6 +14011,10 @@ hash = "38edda48bf06e0d9f0c0d5db1ba3fd38a270c1203133590527983e92211e3df3"
 [[files]]
 file = "kubejs/startup_scripts/statech/exodus.js"
 hash = "c58802e374279673f08fa7d99a7e1efa6ebd9183ca3ad7ba05babeb0a07354a0"
+
+[[files]]
+file = "kubejs/startup_scripts/statech/exodus_filter_mask.js"
+hash = "b539cd758104822919914f378749212778cc7f0e351df358141513b054998084"
 
 [[files]]
 file = "kubejs/startup_scripts/statech/fluids.js"
@@ -14634,7 +14738,7 @@ hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
 
 [[files]]
 file = "mods/exodus_cs2_ui-1.0.0.jar"
-hash = "dc6241965cb58f8d60784377e46921f6e76079e8b1287e2ef4f2e78270be1d7c"
+hash = "dc89ef817fa9fa8558feb7423cb14feb991abeebd61baa38de0aac6cb25c516f"
 
 [[files]]
 file = "mods/exposure-neoforge-1.21.1-1.9.19.jar"

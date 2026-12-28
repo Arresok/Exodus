@@ -1,0 +1,414 @@
+{
+    "offers":  [
+                   {
+                       "id":  "res_quartz",
+                       "item":  "minecraft:quartz",
+                       "count":  16,
+                       "name":  "Кварц Незера",
+                       "coin":  "common",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "res_copper",
+                       "item":  "minecraft:copper_ingot",
+                       "count":  16,
+                       "name":  "Медный слиток",
+                       "coin":  "common",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "res_coal",
+                       "item":  "minecraft:coal",
+                       "count":  16,
+                       "name":  "Уголь",
+                       "coin":  "common",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "res_redstone",
+                       "item":  "minecraft:redstone",
+                       "count":  16,
+                       "name":  "Редстоун",
+                       "coin":  "common",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "st_andesite",
+                       "item":  "minecraft:andesite",
+                       "count":  16,
+                       "name":  "Андезит",
+                       "coin":  "common",
+                       "cost":  2
+                   },
+                   {
+                       "id":  "st_amethyst",
+                       "item":  "minecraft:amethyst_shard",
+                       "count":  8,
+                       "name":  "Осколок аметиста",
+                       "coin":  "common",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "st_topaz",
+                       "item":  "spectrum:topaz_shard",
+                       "count":  8,
+                       "name":  "Осколок топаза",
+                       "coin":  "common",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "st_citrine",
+                       "item":  "spectrum:citrine_shard",
+                       "count":  8,
+                       "name":  "Осколок цитрина",
+                       "coin":  "common",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "st_zinc_ore",
+                       "item":  "create:zinc_ore",
+                       "count":  8,
+                       "name":  "Цинковая руда",
+                       "coin":  "common",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_salt_ore",
+                       "item":  "modern_industrialization:salt_ore",
+                       "count":  8,
+                       "name":  "Соляная руда",
+                       "coin":  "common",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_coal_ore",
+                       "item":  "minecraft:coal_ore",
+                       "count":  12,
+                       "name":  "Угольная руда",
+                       "coin":  "common",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_lignite_ore",
+                       "item":  "modern_industrialization:lignite_coal_ore",
+                       "count":  12,
+                       "name":  "Лигнитовая руда",
+                       "coin":  "common",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_iron_ore",
+                       "item":  "minecraft:iron_ore",
+                       "count":  8,
+                       "name":  "Железная руда",
+                       "coin":  "common",
+                       "cost":  6
+                   },
+                   {
+                       "id":  "st_tin_ore",
+                       "item":  "modern_industrialization:tin_ore",
+                       "count":  8,
+                       "name":  "Оловянная руда",
+                       "coin":  "common",
+                       "cost":  6
+                   },
+                   {
+                       "id":  "st_copper_ore",
+                       "item":  "minecraft:copper_ore",
+                       "count":  12,
+                       "name":  "Медная руда",
+                       "coin":  "common",
+                       "cost":  7
+                   },
+                   {
+                       "id":  "res_diamond",
+                       "item":  "minecraft:diamond",
+                       "count":  2,
+                       "name":  "Алмаз",
+                       "coin":  "rare",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "res_scrap",
+                       "item":  "minecraft:netherite_scrap",
+                       "count":  1,
+                       "name":  "Незеритовый лом",
+                       "coin":  "rare",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "res_certus",
+                       "item":  "ae2:certus_quartz_crystal",
+                       "count":  4,
+                       "name":  "Истинный кварц",
+                       "coin":  "rare",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "res_fluix",
+                       "item":  "ae2:fluix_crystal",
+                       "count":  4,
+                       "name":  "Флюисовый кристалл",
+                       "coin":  "rare",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "res_flawless_quartz",
+                       "item":  "ae2:flawless_budding_quartz",
+                       "count":  1,
+                       "name":  "Безупр. цветущий кварц",
+                       "coin":  "rare",
+                       "cost":  10
+                   },
+                   {
+                       "id":  "res_filter_mask",
+                       "item":  "kubejs:exodus_filter_mask",
+                       "count":  1,
+                       "name":  "Защитная маска Exodus",
+                       "coin":  "rare",
+                       "cost":  6
+                   },
+                   {
+                       "id":  "st_antimony_ore",
+                       "item":  "modern_industrialization:antimony_ore",
+                       "count":  8,
+                       "name":  "Сурьмяная руда",
+                       "coin":  "rare",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "st_diamond_ore",
+                       "item":  "minecraft:diamond_ore",
+                       "count":  8,
+                       "name":  "Алмазная руда",
+                       "coin":  "rare",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "st_gold_ore",
+                       "item":  "minecraft:gold_ore",
+                       "count":  16,
+                       "name":  "Золотая руда",
+                       "coin":  "rare",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_redstone_ore",
+                       "item":  "minecraft:redstone_ore",
+                       "count":  8,
+                       "name":  "Редстоуновая руда",
+                       "coin":  "rare",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_lead_ore",
+                       "item":  "modern_industrialization:lead_ore",
+                       "count":  8,
+                       "name":  "Свинцовая руда",
+                       "coin":  "rare",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_nickel_ore",
+                       "item":  "modern_industrialization:nickel_ore",
+                       "count":  8,
+                       "name":  "Никелевая руда",
+                       "coin":  "rare",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_bauxite_ore",
+                       "item":  "modern_industrialization:bauxite_ore",
+                       "count":  8,
+                       "name":  "Бокситовая руда",
+                       "coin":  "rare",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_fluorite_ore",
+                       "item":  "modern_industrialization:fluorite_ore",
+                       "count":  8,
+                       "name":  "Флюоритовая руда",
+                       "coin":  "rare",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_quartz_ore",
+                       "item":  "modern_industrialization:quartz_ore",
+                       "count":  8,
+                       "name":  "Кварцевая руда MI",
+                       "coin":  "rare",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_ruby_ore",
+                       "item":  "modern_industrialization:ruby_ore",
+                       "count":  8,
+                       "name":  "Рубиновая руда",
+                       "coin":  "rare",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_sapphire_ore",
+                       "item":  "modern_industrialization:sapphire_ore",
+                       "count":  8,
+                       "name":  "Сапфировая руда",
+                       "coin":  "rare",
+                       "cost":  6
+                   },
+                   {
+                       "id":  "st_kernite_ore",
+                       "item":  "modern_industrialization:kernite_ore",
+                       "count":  8,
+                       "name":  "Кернитовая руда",
+                       "coin":  "rare",
+                       "cost":  7
+                   },
+                   {
+                       "id":  "res_netherite",
+                       "item":  "minecraft:netherite_ingot",
+                       "count":  1,
+                       "name":  "Незеритовый слиток",
+                       "coin":  "legendary",
+                       "cost":  3
+                   },
+                   {
+                       "id":  "res_nether_star",
+                       "item":  "minecraft:nether_star",
+                       "count":  1,
+                       "name":  "Звезда Незера",
+                       "coin":  "legendary",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "res_heavy_core",
+                       "item":  "minecraft:heavy_core",
+                       "count":  1,
+                       "name":  "Тяжёлое ядро",
+                       "coin":  "legendary",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_debris",
+                       "item":  "minecraft:ancient_debris",
+                       "count":  2,
+                       "name":  "Древние обломки",
+                       "coin":  "legendary",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_tungsten_ore",
+                       "item":  "modern_industrialization:tungsten_ore",
+                       "count":  8,
+                       "name":  "Вольфрамовая руда",
+                       "coin":  "legendary",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_monazite_ore",
+                       "item":  "modern_industrialization:monazite_ore",
+                       "count":  8,
+                       "name":  "Монацитовая руда",
+                       "coin":  "legendary",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_moon_ice_ore",
+                       "item":  "modern_industrialization:moon_ice_ore",
+                       "count":  8,
+                       "name":  "Лунный лёд (руда)",
+                       "coin":  "legendary",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_peridot_ore",
+                       "item":  "modern_industrialization:peridot_ore",
+                       "count":  8,
+                       "name":  "Перидотовая руда",
+                       "coin":  "legendary",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_emerald_ore",
+                       "item":  "minecraft:emerald_ore",
+                       "count":  8,
+                       "name":  "Изумрудная руда",
+                       "coin":  "legendary",
+                       "cost":  5
+                   },
+                   {
+                       "id":  "st_desh_ore",
+                       "item":  "modern_industrialization:desh_ore",
+                       "count":  8,
+                       "name":  "Дешевая руда",
+                       "coin":  "legendary",
+                       "cost":  6
+                   },
+                   {
+                       "id":  "st_uranium_ore",
+                       "item":  "modern_industrialization:uranium_ore",
+                       "count":  8,
+                       "name":  "Урановая руда",
+                       "coin":  "legendary",
+                       "cost":  7
+                   },
+                   {
+                       "id":  "st_titanium_ore",
+                       "item":  "modern_industrialization:titanium_ore",
+                       "count":  8,
+                       "name":  "Титановая руда",
+                       "coin":  "legendary",
+                       "cost":  7
+                   },
+                   {
+                       "id":  "st_platinum_ore",
+                       "item":  "modern_industrialization:platinum_ore",
+                       "count":  8,
+                       "name":  "Платиновая руда",
+                       "coin":  "legendary",
+                       "cost":  7
+                   },
+                   {
+                       "id":  "st_ostrum_ore",
+                       "item":  "modern_industrialization:ostrum_ore",
+                       "count":  8,
+                       "name":  "Острумовая руда",
+                       "coin":  "legendary",
+                       "cost":  9
+                   },
+                   {
+                       "id":  "st_mending",
+                       "item":  "minecraft:enchanted_book",
+                       "count":  1,
+                       "enchant":  "minecraft:mending",
+                       "name":  "Книга: Починка I",
+                       "coin":  "mythic",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_soulbound",
+                       "item":  "minecraft:enchanted_book",
+                       "count":  1,
+                       "enchant":  "yigd:soulbound",
+                       "name":  "Книга: Привязка души I",
+                       "coin":  "mythic",
+                       "cost":  4
+                   },
+                   {
+                       "id":  "st_calorite_ore",
+                       "item":  "modern_industrialization:calorite_ore",
+                       "count":  8,
+                       "name":  "Калоритовая руда",
+                       "coin":  "mythic",
+                       "cost":  7
+                   },
+                   {
+                       "id":  "st_iridium_ore",
+                       "item":  "modern_industrialization:iridium_ore",
+                       "count":  8,
+                       "name":  "Иридиевая руда",
+                       "coin":  "mythic",
+                       "cost":  7
+                   }
+               ]
+}
