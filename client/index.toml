@@ -2054,7 +2054,7 @@ hash = "b0df931e81e13d4e07ef3b8a595d3f07491eead8729d8741ece5e309c2335bbb"
 
 [[files]]
 file = "config/simulated-server.toml"
-hash = "d57da18b9671439580261d1d13f7407a2acf8651758bcabd70e5b565810d080e"
+hash = "27a50caa25fed4c7f257329d36d3a963b46b57275ff198db88799f9ae8aeb30d"
 
 [[files]]
 file = "config/smithingtemplateviewer-common.toml"
