@@ -89,6 +89,11 @@ public final class ServerEventsHandler {
         bus.addListener(VoidPortalManager::onEntityPlaceBlock);
         bus.addListener(VoidPortalManager::onRightClickBlock);
         bus.addListener(VoidPortalManager::onRightClickItem);
+        bus.addListener(EventPriority.HIGHEST, RybnadzorHandler::onIncomingDamage);
+        bus.addListener(EventPriority.HIGH, RybnadzorHandler::onEntityJoinLevel);
+        bus.addListener(RybnadzorHandler::onPlayerTickPre);
+        bus.addListener(RybnadzorHandler::onItemToss);
+        bus.addListener(RybnadzorHandler::onServerTickPost);
         bus.addListener(ServerEventsHandler::onLivingDeath);
         bus.addListener(ServerEventsHandler::onPlayerTick);
         bus.addListener(ServerEventsHandler::onPlayerLogin);
@@ -372,6 +377,7 @@ public final class ServerEventsHandler {
             BountyManager.onPlayerLogout(sp);
             KillstreakManager.reset(sp.getUUID());
             VoidPortalManager.onPlayerLogout(sp);
+            RybnadzorHandler.onPlayerLogout(sp);
         }
     }
 
