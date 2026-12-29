@@ -31,6 +31,8 @@ def build_classpath():
         SRV_MODS / "mcpskins-1.2.0-neoforge-1.21.1.jar",
         SRV_MODS / "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
         SRV_MODS / "travelanchors-1.1.1.jar",
+        SRV_MODS / "ftb-library-neoforge-2101.1.37.jar",
+        SRV_MODS / "architectury-13.0.11-neoforge.jar",
     ]
     cp = [str(p) for p in exact_jars if p.exists()]
 

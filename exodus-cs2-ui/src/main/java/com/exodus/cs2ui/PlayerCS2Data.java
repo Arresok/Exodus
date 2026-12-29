@@ -527,6 +527,7 @@ public final class PlayerCS2Data {
         root.add("loadout", LoadoutManager.toSyncJson(player));
         root.add("airdrop", AirdropManager.toJson());
         root.addProperty("hsSoundEnabled", isHeadshotSoundEnabled(player));
+        root.addProperty("voidPortalUnlocked", VoidPortalManager.isUnlocked(player));
 
         return root.toString();
     }

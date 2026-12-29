@@ -4,5 +4,6 @@
   "key.exodus_cs2.draw_pistol": "Достать / убрать пистолет",
   "key.exodus_cs2.draw_knife": "Достать / убрать нож",
   "key.exodus_cs2.holster": "Убрать текущее оружие в слот",
-  "key.exodus_cs2.open_loadout": "Открыть снаряжение и ящик патронов"
+  "key.exodus_cs2.open_loadout": "Открыть снаряжение и ящик патронов",
+  "sidebar_button.exodus_cs2_ui.void_portal": "Портал в Пустоту"
 }

@@ -73,6 +73,7 @@ public final class ClientCS2Cache {
     public static int ownedCs2Count = 0;
     public static boolean killFxEnabled = true;
     public static boolean hsSoundEnabled = false;
+    public static boolean voidPortalUnlocked = false;
 
     // Physical coins currently in player inventory
     public static int coinCommon = 0;
@@ -228,6 +229,7 @@ public final class ClientCS2Cache {
             ownedCs2Count = getInt(root, "ownedCs2Count");
             killFxEnabled = !root.has("killFxEnabled") || root.get("killFxEnabled").getAsBoolean();
             hsSoundEnabled = root.has("hsSoundEnabled") && root.get("hsSoundEnabled").getAsBoolean();
+            voidPortalUnlocked = root.has("voidPortalUnlocked") && root.get("voidPortalUnlocked").getAsBoolean();
 
             gunKills.clear();
             if (root.has("gunKills") && root.get("gunKills").isJsonObject()) {

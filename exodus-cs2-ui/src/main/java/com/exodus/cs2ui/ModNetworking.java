@@ -267,6 +267,18 @@ public final class ModNetworking {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record C2SVoidPortalActionPayload(boolean bindAnchor) implements CustomPacketPayload {
+        public static final Type<C2SVoidPortalActionPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "void_portal_action"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SVoidPortalActionPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.BOOL, C2SVoidPortalActionPayload::bindAnchor,
+                        C2SVoidPortalActionPayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar reg = event.registrar("1");
         reg.playToServer(C2SRequestSyncPayload.TYPE, C2SRequestSyncPayload.CODEC, ModNetworking::handleRequestSync);
@@ -292,6 +304,7 @@ public final class ModNetworking {
         reg.playToClient(S2CLoadoutStatePayload.TYPE, S2CLoadoutStatePayload.CODEC, ModNetworking::handleLoadoutStateClient);
         reg.playToServer(C2SToggleLoadoutHudPayload.TYPE, C2SToggleLoadoutHudPayload.CODEC, ModNetworking::handleToggleLoadoutHud);
         reg.playToClient(S2CActionFeedbackPayload.TYPE, S2CActionFeedbackPayload.CODEC, ModNetworking::handleActionFeedbackClient);
+        reg.playToServer(C2SVoidPortalActionPayload.TYPE, C2SVoidPortalActionPayload.CODEC, ModNetworking::handleVoidPortalAction);
     }
 
     public static void sendSync(ServerPlayer player, boolean openScreen, String openTab) {
@@ -620,6 +633,14 @@ public final class ModNetworking {
                     SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.25f);
             sendFeedback(sp, "Обмен выполнен: +" + tier.rewardCases() + " " + PlayerCS2Data.pluralCases(tier.rewardCases()) + " на баланс!");
             sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleVoidPortalAction(C2SVoidPortalActionPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) {
+                VoidPortalManager.handlePortalAction(sp, payload.bindAnchor());
+            }
         });
     }
 }

@@ -4,5 +4,6 @@
   "key.exodus_cs2.draw_pistol": "Draw / holster pistol",
   "key.exodus_cs2.draw_knife": "Draw / holster knife",
   "key.exodus_cs2.holster": "Holster current weapon",
-  "key.exodus_cs2.open_loadout": "Open tactical loadout & ammo box"
+  "key.exodus_cs2.open_loadout": "Open tactical loadout & ammo box",
+  "sidebar_button.exodus_cs2_ui.void_portal": "Void Portal"
 }

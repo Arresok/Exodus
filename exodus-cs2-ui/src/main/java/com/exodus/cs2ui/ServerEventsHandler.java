@@ -85,6 +85,10 @@ public final class ServerEventsHandler {
         bus.addListener(AirdropManager::onRightClickBlock);
         bus.addListener(AirdropManager::onBlockBreak);
         bus.addListener(AirdropManager::onExplosionDetonate);
+        bus.addListener(VoidPortalManager::onItemCrafted);
+        bus.addListener(VoidPortalManager::onEntityPlaceBlock);
+        bus.addListener(VoidPortalManager::onRightClickBlock);
+        bus.addListener(VoidPortalManager::onRightClickItem);
         bus.addListener(ServerEventsHandler::onLivingDeath);
         bus.addListener(ServerEventsHandler::onPlayerTick);
         bus.addListener(ServerEventsHandler::onPlayerLogin);
@@ -92,11 +96,13 @@ public final class ServerEventsHandler {
         bus.addListener((PlayerEvent.Clone e) -> {
             if (e.getOriginal() instanceof ServerPlayer oldSp && e.getEntity() instanceof ServerPlayer newSp) {
                 LoadoutManager.copyOnClone(oldSp, newSp);
+                VoidPortalManager.copyOnClone(oldSp, newSp);
             }
         });
         bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer sp) {
                 LoadoutManager.syncToClient(sp);
+                ModNetworking.sendSync(sp, false, "");
             }
         });
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> {
@@ -340,6 +346,11 @@ public final class ServerEventsHandler {
             sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0, true, false));
             sp.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false));
         }
+        if (sp.tickCount % 40 == 0 && !VoidPortalManager.isUnlocked(sp)) {
+            if (VoidPortalManager.checkAndSyncUnlock(sp, true)) {
+                ModNetworking.sendSync(sp, false, "");
+            }
+        }
         if (sp.tickCount % 100 == 0) {
             if (PlayerCS2Data.checkAndGrantMilestones(sp)) {
                 ModNetworking.sendSync(sp, false, "");
@@ -350,6 +361,7 @@ public final class ServerEventsHandler {
     private static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             PlayerCS2Data.applyOneTimeCs2Reset(sp);
+            VoidPortalManager.checkAndSyncUnlock(sp, false);
             LoadoutManager.syncToClient(sp);
             ModNetworking.sendSync(sp, false, "");
         }
@@ -359,6 +371,7 @@ public final class ServerEventsHandler {
         if (event.getEntity() instanceof ServerPlayer sp) {
             BountyManager.onPlayerLogout(sp);
             KillstreakManager.reset(sp.getUUID());
+            VoidPortalManager.onPlayerLogout(sp);
         }
     }
 

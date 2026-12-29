@@ -1,0 +1,10 @@
+{
+  "icon": "exodus_cs2_ui:icons/void_portal",
+  "sort_index": 650,
+  "click": [
+    "exodus_cs2_ui:void_portal"
+  ],
+  "shift_click": [
+    "exodus_cs2_ui:void_portal_bind"
+  ]
+}

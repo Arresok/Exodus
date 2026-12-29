@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -71,6 +72,11 @@ public final class ExodusCS2Client {
         NeoForge.EVENT_BUS.addListener(ExodusCS2Client::onClientTick);
         NeoForge.EVENT_BUS.addListener(ExodusCS2Client::onKeyInput);
         NeoForge.EVENT_BUS.addListener(ExodusCS2Client::onRenderHud);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ClientCS2Cache.voidPortalUnlocked = false);
+        try {
+            VoidSidebarIntegration.init();
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void onRegisterKeys(RegisterKeyMappingsEvent event) {
