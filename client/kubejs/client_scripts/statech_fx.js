@@ -16,6 +16,30 @@ const $FxRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegis
 const $FxRL = Java.loadClass('net.minecraft.resources.ResourceLocation');
 const $FxAxis = Java.loadClass('com.mojang.math.Axis');
 const $FxRender = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem');
+const $FxCuriosApi = Java.loadClass('top.theillusivec4.curios.api.CuriosApi');
+
+let fxMaskItem = null;
+function fxHasMask() {
+    try {
+        let p = Client.player;
+        if (!p) return false;
+        if (fxMaskItem === null) {
+            fxMaskItem = $FxRegistries.ITEM.get($FxRL.parse('kubejs:exodus_filter_mask'));
+        }
+        let invOpt = $FxCuriosApi.getCuriosInventory(p);
+        if (!invOpt || !invOpt.isPresent()) return false;
+        let equipped = invOpt.get().getEquippedCurios();
+        if (!equipped) return false;
+        let count = equipped.getSlots();
+        for (let i = 0; i < count; i++) {
+            let stack = equipped.getStackInSlot(i);
+            if (stack && !stack.isEmpty() && stack.getItem() == fxMaskItem) return true;
+        }
+        return false;
+    } catch (e) {
+        return false;
+    }
+}
 
 const FX_TAU = Math.PI * 2;
 const FX_BRIGHT = 15728880;
@@ -40,7 +64,7 @@ const FX_ATMO = {
 };
 
 let FX = {
-    pack: false, expo: 1,
+    pack: false, expo: 1, masked: false,
     tick: 0, q: 1, event: '', shake: 0, quakeUntil: 0, flash: 0, flashColor: 0xffffff, white: 0,
     banners: [], cine: null, meteors: [], craters: [], launch: null, jump: null, entry: 0,
     fogKind: '', fogAmt: 0, shader: null, errors: {}, parts: {},
@@ -92,9 +116,9 @@ NetworkEvents.dataReceived('statech:fx', (event) => {
         let fx = String(d.getString('fx'));
         let n = (k) => d.getDouble(k);
         if (fx == 'state') FX.event = String(d.getString('event'));
-        else if (fx == 'tremor') { FX.shake = Math.max(FX.shake, n('power')); if (n('power') >= 1.2) FX.quakeUntil = FX.tick + 40; fxTremorDust(n('power')); }
-        else if (fx == 'meteor') FX.meteors.push({ sx: n('sx'), sy: n('sy'), sz: n('sz'), tx: n('tx'), ty: n('ty'), tz: n('tz'), born: FX.tick, dur: d.getInt('ticks') });
-        else if (fx == 'impact') fxImpact(n('x'), n('y'), n('z'), n('power'));
+        else if (fx == 'tremor') { if (!FX.masked) { FX.shake = Math.max(FX.shake, n('power')); if (n('power') >= 1.2) FX.quakeUntil = FX.tick + 40; fxTremorDust(n('power')); } }
+        else if (fx == 'meteor') { if (!FX.masked) FX.meteors.push({ sx: n('sx'), sy: n('sy'), sz: n('sz'), tx: n('tx'), ty: n('ty'), tz: n('tz'), born: FX.tick, dur: d.getInt('ticks') }); }
+        else if (fx == 'impact') { if (!FX.masked) fxImpact(n('x'), n('y'), n('z'), n('power')); }
         else if (fx == 'launch') { FX.launch = { x: n('x'), y: n('y'), z: n('z'), born: FX.tick, ticks: d.getInt('ticks') }; FX.jump = null; fxBanner('launch', 'Warp drive spinning up. Stay within 32 blocks of the bridge.', 'EXODUS ARK \u00b7 IGNITION', 120); }
         else if (fx == 'jump') { FX.jump = { born: FX.tick }; FX.launch = null; }
         else if (fx == 'entry') { FX.jump = null; FX.white = 1; FX.entry = FX.tick + 1200; fxBanner('entry', 'Hold on. The landing site is coming into view.', null, 120); }
@@ -108,6 +132,7 @@ NetworkEvents.dataReceived('statech:fx', (event) => {
 
 // ---------------- world effects ----------------
 function fxTremorDust(power) {
+    if (FX.masked) return;
     let p = Client.player, lv = Client.level;
     let under = !fxExposed(p.x, p.y + 1.8, p.z);
     for (let i = 0; i < 10 + power * 14; i++) {
@@ -137,6 +162,7 @@ let fxSome = (n, floor) => { let r = n * Math.max(FX.q, floor || 0); return Math
 
 // A lone meteor is a rare event and gets the full impact; shower meteors stay light.
 function fxImpact(x, y, z, power) {
+    if (FX.masked) return;
     let d = fxDist(x, y, z), lone = power >= 3.5;
     let reach = lone ? 150 : 110;
     FX.flash = Math.max(FX.flash, Math.max(0, 1 - d / reach) * (lone ? 0.65 : 0.5)); FX.flashColor = 0xffc070;
@@ -161,6 +187,7 @@ function fxImpact(x, y, z, power) {
 }
 
 function fxMeteorTick() {
+    if (FX.masked) { FX.meteors = []; FX.craters = []; return; }
     if (FX.meteors.length == 0 && FX.craters.length == 0) return;
     FX.q = fxBudget();
     let cam = Client.gameRenderer.getMainCamera().getPosition();
@@ -197,6 +224,7 @@ function fxMeteorTick() {
 }
 
 function fxAmbient() {
+    if (FX.masked) return;
     let p = Client.player, lv = Client.level;
     if (FX.event == 'sand') {
         for (let i = 0; i < (FX.pack ? 6 : 3); i++) {
@@ -242,6 +270,7 @@ function fxShaderNow() {
     if (FX.launch) { let left = FX.launch.ticks - (FX.tick - FX.launch.born); return left < 40 ? 'warp_3' : (left < 80 ? 'warp_2' : (left < 130 ? 'warp_1' : null)); }
     if (FX.entry > FX.tick) return 'entry';
     if (!fxOverworld()) return null;
+    if (FX.masked) return null;
     if (FX.quakeUntil > FX.tick) return 'quake';
     if (FX.event == 'sand') return 'sand';
     if (FX.event == 'storm') return 'storm';
@@ -251,6 +280,7 @@ function fxShaderNow() {
 function fxFogNow() {
     if (FX.entry > FX.tick) return 'entry';
     if (!fxOverworld() || FX.jump || FX.launch) return '';
+    if (FX.masked) return '';
     if (FX.event == 'sand') return 'sand';
     if (FX.event == 'storm') return 'storm';
     return '';
@@ -260,6 +290,13 @@ NativeEvents.onEvent($FxTick, (e) => {
     try {
         if (!Client.player || !Client.level || Client.isPaused()) return;
         FX.tick++;
+        if (FX.tick === 1 || FX.tick % 5 === 0) FX.masked = fxHasMask();
+        if (FX.masked) {
+            if (!FX.launch && !FX.jump && FX.entry <= FX.tick) {
+                FX.shake = 0; FX.flash = 0; FX.quakeUntil = 0; FX.fogAmt = 0; FX.fogKind = '';
+            }
+            FX.meteors = []; FX.craters = [];
+        }
         FX.shake *= 0.94; if (FX.shake < 0.01) FX.shake = 0;
         FX.flash *= 0.86;
         if (FX.tick % 20 == 1) FX.pack = fxPackOn();
@@ -284,6 +321,7 @@ NativeEvents.onEvent($FxTick, (e) => {
 // ---------------- camera, fov, fog ----------------
 NativeEvents.onEvent($FxAngles, (e) => {
     try {
+        if (FX.masked && !FX.launch && !FX.jump && FX.entry <= FX.tick) return;
         let s = FX.shake;
         if (s <= 0) return;
         let t = FX.tick + e.getPartialTick();
@@ -304,6 +342,7 @@ NativeEvents.onEvent($FxFov, (e) => {
 
 NativeEvents.onEvent($FxFog, (e) => {
     try {
+        if (FX.masked && FX.fogKind != 'entry') return;
         if (FX.fogAmt <= 0.01 || !FX.fogKind || e.getType() != $FxFogType.NONE) return;
         let f = FX_FOG[FX.fogKind], a = FX.fogAmt;
         let far = e.getFarPlaneDistance(), near = e.getNearPlaneDistance();
@@ -315,6 +354,7 @@ NativeEvents.onEvent($FxFog, (e) => {
 
 NativeEvents.onEvent($FxFogColor, (e) => {
     try {
+        if (FX.masked && FX.fogKind != 'entry') return;
         if (FX.fogAmt <= 0.01 || !FX.fogKind) return;
         let f = FX_FOG[FX.fogKind], a = FX.fogAmt;
         e.setRed(e.getRed() + (f.r - e.getRed()) * a);
@@ -460,6 +500,7 @@ function fxAtmo(g, w, h, now, kind, amt) {
 NativeEvents.onEvent($FxGuiPre, (e) => {
     try {
         if (!Client.player || !FX.pack) return;
+        if (FX.masked && !FX.jump && !FX.launch && FX.fogKind != 'entry') return;
         let g = e.getGuiGraphics(), w = g.guiWidth(), h = g.guiHeight(), now = FX.tick;
         try { now += e.getPartialTick().getGameTimeDeltaPartialTick(false); } catch (ignored) { }
         if (FX.jump) fxAtmo(g, w, h, now, 'warp', Math.min(1, (now - FX.jump.born) / 30));
@@ -530,7 +571,7 @@ NativeEvents.onEvent($FxGui, (e) => {
         let g = e.getGuiGraphics(), w = g.guiWidth(), h = g.guiHeight(), now = FX.tick;
         try { now += e.getPartialTick().getGameTimeDeltaPartialTick(false); } catch (ignored) { }
         if (FX.jump) fxDrawJump(g, w, h, now);
-        if (FX.flash > 0.02) fxRect(g, 0, 0, w, h, FX.flash * 0.7, FX.flashColor);
+        if (!FX.masked && FX.flash > 0.02) fxRect(g, 0, 0, w, h, FX.flash * 0.7, FX.flashColor);
         if (FX.white > 0.01) fxRect(g, 0, 0, w, h, FX.white, 0xf4f8ff);
         FX.banners = FX.banners.filter((b) => now - b.born < b.life);
         if (!FX.launch && !FX.cine && !FX.jump && FX.banners.length == 0) return;

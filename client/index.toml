@@ -9966,7 +9966,7 @@ hash = "7a8c6ee62452dea81bbfb5470536836a0393ae57b079f2edc03e091fd03ee431"
 
 [[files]]
 file = "kubejs/client_scripts/exodus_filter_mask_tooltip.js"
-hash = "ddc0f210d89df8a67b240b0d892516d6230b68dbfeae289dfb23ef22222762f9"
+hash = "11de7d858c9119a8504f29171b609dbfafc024bf622b00975228e67b4e8a93b5"
 
 [[files]]
 file = "kubejs/client_scripts/lang.js"
@@ -9982,7 +9982,7 @@ hash = "256e27536eeaaee91a6dfe0d35753db9ffaad32e34b7a28a1915c57ddf6564e8"
 
 [[files]]
 file = "kubejs/client_scripts/statech_fx.js"
-hash = "6a3cf505778ecc0cb52b1c8a241af4e1a3d1b4bd7fcf9568f9ff5b9f4f28ac3a"
+hash = "c5fb564b6de57c60942f34717ebee2b39e3dde01afb60ac52c25db01fef19f3e"
 
 [[files]]
 file = "kubejs/client_scripts/statech_fx_type.js"
@@ -13338,7 +13338,7 @@ hash = "244d01b3523b21e37d82aea1c14ee8e7e6f78a013e46d4f6bd3e47d4c36abe1a"
 
 [[files]]
 file = "kubejs/server_scripts/collapse.js"
-hash = "a09892a4a739ff198cf62a3b2aa35a2f832d40f0cac965e0646d38036b64275d"
+hash = "b8d4bfd269d0a349e223ae9a88a9e324813727d03cacbe58bb542310e9fd900e"
 
 [[files]]
 file = "kubejs/server_scripts/dev.js"

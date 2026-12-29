@@ -27,6 +27,28 @@ let $CollapseRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInR
 let $CollapseRL = Java.loadClass('net.minecraft.resources.ResourceLocation');
 let $CollapseSounds = Java.loadClass('net.minecraft.sounds.SoundEvents');
 let $CollapseString = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType');
+let $CollapseCuriosApi = Java.loadClass('top.theillusivec4.curios.api.CuriosApi');
+let collapseMaskItem = null;
+let collapseHasMask = (player) => {
+    try {
+        if (!player) return false;
+        if (collapseMaskItem === null) {
+            collapseMaskItem = $CollapseRegistries.ITEM.get($CollapseRL.parse('kubejs:exodus_filter_mask'));
+        }
+        let invOpt = $CollapseCuriosApi.getCuriosInventory(player);
+        if (!invOpt || !invOpt.isPresent()) return false;
+        let equipped = invOpt.get().getEquippedCurios();
+        if (!equipped) return false;
+        let count = equipped.getSlots();
+        for (let i = 0; i < count; i++) {
+            let stack = equipped.getStackInSlot(i);
+            if (stack && !stack.isEmpty() && stack.getItem() == collapseMaskItem) return true;
+        }
+        return false;
+    } catch (e) {
+        return false;
+    }
+};
 const COLLAPSE_HEIGHTMAP = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
 const COLLAPSE_SURFACE = COLLAPSE_HEIGHTMAP.MOTION_BLOCKING_NO_LEAVES;
 const COLLAPSE_ROOF = COLLAPSE_HEIGHTMAP.MOTION_BLOCKING;
@@ -326,8 +348,10 @@ let collapseEventEffects = (server, level, player, kind) => {
     let name = player.username;
     let exposed = collapseExposed(level, player);
     if (kind == 'sand') {
-        if (exposed && collapseTicks % 60 == 0) collapseCommand(server, `effect give ${name} minecraft:slowness 5 0 true`);
-        if (exposed && collapseTicks % 160 == 0) collapseCommand(server, `execute as ${name} at @s run playsound minecraft:item.elytra.flying ambient @s ~ ~ ~ 0.3 0.6`);
+        if (!collapseHasMask(player)) {
+            if (exposed && collapseTicks % 60 == 0) collapseCommand(server, `effect give ${name} minecraft:slowness 5 0 true`);
+            if (exposed && collapseTicks % 160 == 0) collapseCommand(server, `execute as ${name} at @s run playsound minecraft:item.elytra.flying ambient @s ~ ~ ~ 0.3 0.6`);
+        }
     }
     if (kind == 'storm') {
         if (!COLLAPSE.worldDamage || !collapseChance(0.08)) return;
