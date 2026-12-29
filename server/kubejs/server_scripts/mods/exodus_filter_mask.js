@@ -112,8 +112,18 @@ EntityEvents.beforeHurt('minecraft:player', (event) => {
 
     let src = event.source;
     if (!src) return;
-    let msgId = String(src.getMsgId() || '').toLowerCase();
+    let msgId = '';
     let typeKey = '';
+    try {
+        if (src.type && src.type()) {
+            msgId = String(src.type().msgId() || '').toLowerCase();
+        }
+    } catch (e) {}
+    if (!msgId) {
+        try {
+            msgId = String(src).toLowerCase();
+        } catch (e) {}
+    }
     try {
         let holder = src.typeHolder();
         if (holder && holder.unwrapKey().isPresent()) {

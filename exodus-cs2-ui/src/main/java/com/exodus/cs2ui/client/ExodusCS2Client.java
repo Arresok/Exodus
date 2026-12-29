@@ -40,8 +40,11 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.minechestplate.mcpskins.client.gui.SkinArmoryScreen;
 import org.minechestplate.mcpskins.skin.TACZSkinHelper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class ExodusCS2Client {
+    private static final Logger LOGGER = LoggerFactory.getLogger("exodus_cs2_ui");
     public static boolean bypassIntercept = false;
 
     public static final KeyMapping KEY_DRAW_PRIMARY = new KeyMapping(
@@ -75,7 +78,9 @@ public final class ExodusCS2Client {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ClientCS2Cache.voidPortalUnlocked = false);
         try {
             VoidSidebarIntegration.init();
-        } catch (Throwable ignored) {
+            LOGGER.info("[ExodusCS2] VoidSidebarIntegration registered.");
+        } catch (Throwable t) {
+            LOGGER.error("[ExodusCS2] Failed to init VoidSidebarIntegration", t);
         }
     }
 

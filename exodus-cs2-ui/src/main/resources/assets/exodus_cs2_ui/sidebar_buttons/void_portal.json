@@ -1,5 +1,5 @@
 {
-  "icon": "exodus_cs2_ui:icons/void_portal",
+  "icon": "exodus_cs2_ui:textures/icons/void_portal.png",
   "sort_index": 650,
   "click": [
     "exodus_cs2_ui:void_portal"

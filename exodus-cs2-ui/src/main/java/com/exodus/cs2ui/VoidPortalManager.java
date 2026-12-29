@@ -61,7 +61,45 @@ public final class VoidPortalManager {
         return false;
     }
 
+    private static CompoundTag readKubeJSPersistentData(ServerPlayer player) {
+        try {
+            Object raw = player.getClass().getMethod("kjs$getRawPersistentData").invoke(player);
+            if (raw instanceof CompoundTag ct) {
+                return ct;
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static boolean migrateLegacyKubeJSData(ServerPlayer player) {
+        CompoundTag kjs = readKubeJSPersistentData(player);
+        if (kjs == null || !kjs.getBoolean("pvp_void_set")) {
+            return false;
+        }
+        CompoundTag target = player.getPersistentData();
+        if (!target.getBoolean("pvp_void_set")) {
+            target.putBoolean("pvp_void_set", true);
+            target.putDouble("pvp_void_x", kjs.getDouble("pvp_void_x"));
+            target.putDouble("pvp_void_y", kjs.getDouble("pvp_void_y"));
+            target.putDouble("pvp_void_z", kjs.getDouble("pvp_void_z"));
+            target.putFloat("pvp_void_yaw", kjs.getFloat("pvp_void_yaw"));
+            target.putFloat("pvp_void_pitch", kjs.getFloat("pvp_void_pitch"));
+        }
+        if (kjs.getBoolean("pvp_ret_set") && !target.getBoolean("pvp_ret_set")) {
+            target.putBoolean("pvp_ret_set", true);
+            target.putString("pvp_ret_dim", kjs.getString("pvp_ret_dim"));
+            target.putDouble("pvp_ret_x", kjs.getDouble("pvp_ret_x"));
+            target.putDouble("pvp_ret_y", kjs.getDouble("pvp_ret_y"));
+            target.putDouble("pvp_ret_z", kjs.getDouble("pvp_ret_z"));
+            target.putFloat("pvp_ret_yaw", kjs.getFloat("pvp_ret_yaw"));
+            target.putFloat("pvp_ret_pitch", kjs.getFloat("pvp_ret_pitch"));
+        }
+        return true;
+    }
+
     public static boolean checkAndSyncUnlock(ServerPlayer player, boolean announce) {
+        boolean migratedLegacy = migrateLegacyKubeJSData(player);
         if (isUnlocked(player)) return false;
 
         boolean unlockedNow = hasItemInInventory(player, PORTABLE_VOID_ITEM_ID);
@@ -71,7 +109,10 @@ public final class VoidPortalManager {
                 unlockedNow = true;
             }
         }
-        if (!unlockedNow && player.getPersistentData().getBoolean("pvp_void_set")) {
+        if (!unlockedNow && (migratedLegacy || player.getPersistentData().getBoolean("pvp_void_set"))) {
+            unlockedNow = true;
+        }
+        if (!unlockedNow && player.serverLevel().dimension().equals(JAVD_VOID_KEY)) {
             unlockedNow = true;
         }
 
