@@ -9,7 +9,9 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,8 +38,15 @@ public abstract class AE2EmiCraftingMixin {
         if (!self.supportsRecipe(recipe)) return;
 
         String recipeIdStr = "";
-        if (recipe.getId() != null && menu.getPlayer().level().getRecipeManager().byKey(recipe.getId()).isPresent()) {
-            recipeIdStr = recipe.getId().toString();
+        ResourceLocation candidateId = null;
+        RecipeHolder<?> backing = recipe.getBackingRecipe();
+        if (backing != null) {
+            candidateId = backing.id();
+        } else if (recipe.getId() != null) {
+            candidateId = recipe.getId();
+        }
+        if (candidateId != null && menu.getPlayer().level().getRecipeManager().byKey(candidateId).isPresent()) {
+            recipeIdStr = candidateId.toString();
         }
 
         List<ItemStack> templates = new ArrayList<>(9);

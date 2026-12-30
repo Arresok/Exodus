@@ -28,6 +28,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,6 +41,7 @@ import java.util.Optional;
 import java.util.WeakHashMap;
 
 public final class AE2EmiFillHandler {
+    private static final Logger LOGGER = LoggerFactory.getLogger("exodus_cs2_ui");
     private record CraftCap(int remaining, ItemStack expectedOutput) {}
 
     private static final Map<ICraftingGridMenu, CraftCap> ACTIVE_CAPS =
@@ -86,6 +89,21 @@ public final class AE2EmiFillHandler {
             boolean craftMissing
     ) {
         if (!(player.containerMenu instanceof CraftingTermMenu menu)) return;
+        try {
+            handleFillInternal(player, menu, recipeIdStr, templates, requestedAmount, craftMissing);
+        } catch (Throwable t) {
+            LOGGER.error("[ExodusCS2] AE2EmiFillHandler.handleFill failed", t);
+        }
+    }
+
+    private static void handleFillInternal(
+            ServerPlayer player,
+            CraftingTermMenu menu,
+            String recipeIdStr,
+            List<ItemStack> templates,
+            int requestedAmount,
+            boolean craftMissing
+    ) {
         clearCap(menu);
 
         NonNullList<Ingredient> ingredients = resolveIngredients(player, recipeIdStr, templates);
@@ -282,7 +300,7 @@ public final class AE2EmiFillHandler {
         long bestCount = 0L;
         for (Object2LongMap.Entry<AEKey> entry : available) {
             if (!(entry.getKey() instanceof AEItemKey itemKey)) continue;
-            if (!filter.isEmpty() && !filter.isListed(itemKey)) continue;
+            if (filter != null && !filter.isEmpty() && !filter.isListed(itemKey)) continue;
             if (!itemKey.matches(ing)) continue;
             long remaining = entry.getLongValue() - simMeUsed.getOrDefault(itemKey, 0L);
             if (remaining > bestCount) {
@@ -327,7 +345,7 @@ public final class AE2EmiFillHandler {
         for (Object2LongMap.Entry<AEKey> entry : available) {
             if (!(entry.getKey() instanceof AEItemKey itemKey)) continue;
             if (entry.getLongValue() <= 0L) continue;
-            if (!filter.isEmpty() && !filter.isListed(itemKey)) continue;
+            if (filter != null && !filter.isEmpty() && !filter.isListed(itemKey)) continue;
             if (itemKey.matches(ing)) {
                 candidates.add(itemKey);
             }
