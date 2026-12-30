@@ -10001,10 +10001,6 @@ file = "kubejs/client_scripts/exodus_filter_mask_tooltip.js"
 hash = "11de7d858c9119a8504f29171b609dbfafc024bf622b00975228e67b4e8a93b5"
 
 [[files]]
-file = "kubejs/client_scripts/fix_sable_options_ui.js"
-hash = "99923fcf8d72d2b8659caa7985af917f10a6442258496994f65fd529adc7fbca"
-
-[[files]]
 file = "kubejs/client_scripts/lang.js"
 hash = "80dc8d4f67c7069b329f4db192a476a4be3d880e71b8fdf395dbd0906edcf4ec"
 
@@ -14822,7 +14818,7 @@ hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
 
 [[files]]
 file = "mods/exodus_cs2_ui-1.0.0.jar"
-hash = "1562f218c533abbef7f65bb882718e97253ed1e6ec780365e7de3687b14bab03"
+hash = "dd32df365d16b623c21dfa31381c087e52fbf560648e74920b17abf448d1ece7"
 
 [[files]]
 file = "mods/exposure-neoforge-1.21.1-1.9.19.jar"

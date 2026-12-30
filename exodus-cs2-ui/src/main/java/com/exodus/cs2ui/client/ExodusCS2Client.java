@@ -18,7 +18,10 @@ import com.tacz.guns.util.AttachmentDataUtils;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -27,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -70,6 +74,8 @@ public final class ExodusCS2Client {
         modBus.addListener(ExodusCS2Client::onRegisterKeys);
         modBus.addListener(ExodusCS2Client::onRegisterScreens);
         NeoForge.EVENT_BUS.addListener(ExodusCS2Client::onScreenOpening);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ExodusCS2Client::onScreenInitPost);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ExodusCS2Client::onScreenRenderPre);
         NeoForge.EVENT_BUS.addListener(ExodusCS2Client::onItemTooltip);
         NeoForge.EVENT_BUS.addListener(ExodusCS2Client::onClientTickPre);
         NeoForge.EVENT_BUS.addListener(ExodusCS2Client::onClientTick);
@@ -206,6 +212,68 @@ public final class ExodusCS2Client {
                 PacketDistributor.sendToServer(new ModNetworking.C2SRequestSyncPayload(false, ""));
             }
         }
+    }
+
+    private static boolean rectsOverlap(int ax, int ay, int aw, int ah, int bx, int by, int bw, int bh, int pad) {
+        return ax < bx + bw + pad && ax + aw + pad > bx && ay < by + bh + pad && ay + ah + pad > by;
+    }
+
+    private static void fixSableSubLevelButton(Screen screen) {
+        if (!(screen instanceof OptionsScreen)) return;
+        AbstractWidget subBtn = null;
+        List<AbstractWidget> widgets = new ArrayList<>();
+        for (GuiEventListener child : screen.children()) {
+            if (child instanceof AbstractWidget w) {
+                widgets.add(w);
+                if (subBtn == null) {
+                    String msg = w.getMessage().getString();
+                    if (msg != null && msg.contains("Sub-Level")) {
+                        subBtn = w;
+                    }
+                }
+            }
+        }
+        if (subBtn == null) return;
+
+        int bw = subBtn.getWidth();
+        int bh = subBtn.getHeight();
+        int[][] candidates = {
+                {screen.width - bw - 6, 6},
+                {screen.width - bw - 6, screen.height - bh - 6},
+                {6, 6}
+        };
+
+        int targetX = candidates[0][0];
+        int targetY = candidates[0][1];
+        for (int[] cand : candidates) {
+            int cx = cand[0];
+            int cy = cand[1];
+            boolean hit = false;
+            for (AbstractWidget w : widgets) {
+                if (w == subBtn || !w.visible) continue;
+                if (rectsOverlap(cx, cy, bw, bh, w.getX(), w.getY(), w.getWidth(), w.getHeight(), 2)) {
+                    hit = true;
+                    break;
+                }
+            }
+            if (!hit) {
+                targetX = cx;
+                targetY = cy;
+                break;
+            }
+        }
+
+        if (subBtn.getX() != targetX || subBtn.getY() != targetY) {
+            subBtn.setPosition(targetX, targetY);
+        }
+    }
+
+    private static void onScreenInitPost(ScreenEvent.Init.Post event) {
+        fixSableSubLevelButton(event.getScreen());
+    }
+
+    private static void onScreenRenderPre(ScreenEvent.Render.Pre event) {
+        fixSableSubLevelButton(event.getScreen());
     }
 
     private static void onItemTooltip(ItemTooltipEvent event) {
