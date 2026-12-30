@@ -13373,6 +13373,10 @@ file = "kubejs/data/thaumadditions/recipe/infusion/mithrillium_ingot.json"
 hash = "92ac4ec443672f26d74a63431eb5cb2e7969d66f016e0ae0087c6f5496503284"
 
 [[files]]
+file = "kubejs/server_scripts/allow_flight.js"
+hash = "6a853909c27b7c168e77b73bf8730221d1352da3afbad5f054c6296d0e2da08a"
+
+[[files]]
 file = "kubejs/server_scripts/claim_interact_whitelist.js"
 hash = "244d01b3523b21e37d82aea1c14ee8e7e6f78a013e46d4f6bd3e47d4c36abe1a"
 
