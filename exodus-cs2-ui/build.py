@@ -33,8 +33,22 @@ def build_classpath():
         SRV_MODS / "travelanchors-1.1.1.jar",
         SRV_MODS / "ftb-library-neoforge-2101.1.37.jar",
         SRV_MODS / "architectury-13.0.11-neoforge.jar",
+        SRV_MODS / "Modern-Industrialization-2.5.11.jar",
+        SRV_MODS / "extended-industrialization-1.16.4-1.21.1.jar",
+        SRV_MODS / "industrialization_overdrive-1.14.0+1.21.1.jar",
+        SRV_MODS / "tesseract-api-neoforge-1.12.18-1.21.1.jar",
     ]
     cp = [str(p) for p in exact_jars if p.exists()]
+
+    # Extract GrandPower Jar-in-Jar from Modern Industrialization (needed to compile against ElectricToolItem)
+    mi_jar = SRV_MODS / "Modern-Industrialization-2.5.11.jar"
+    if mi_jar.exists():
+        jij_dir = BUILD_DIR / "jij"
+        jij_dir.mkdir(parents=True, exist_ok=True)
+        gp_jar = jij_dir / "GrandPower-3.0.0.jar"
+        with zipfile.ZipFile(mi_jar, "r") as z:
+            gp_jar.write_bytes(z.read("META-INF/jarjar/GrandPower-3.0.0.jar"))
+        cp.append(str(gp_jar))
 
     # Add remaining required runtime libraries from PrismLauncher/libraries (latest version per artifact)
     wanted_groups = [

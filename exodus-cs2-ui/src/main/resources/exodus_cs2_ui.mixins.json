@@ -14,7 +14,12 @@
     "TaCZInstallVirtualAttachmentPacketMixin",
     "TaCZAbstractGunItemMixin",
     "TaCZGunScriptAPIMixin",
-    "TaCZLivingEntityShootMixin"
+    "TaCZLivingEntityShootMixin",
+    "ElectricDrillEnchantMixin",
+    "SteamDrillEnchantMixin",
+    "DieselDrillEnchantMixin",
+    "SteamChainsawEnchantMixin",
+    "VajraEnchantMixin"
   ],
   "client": [
     "client.TaCZClientAmmoCountMixin",

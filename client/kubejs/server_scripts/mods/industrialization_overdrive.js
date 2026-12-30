@@ -106,3 +106,12 @@ ServerEvents.recipes((event) => {
         [{ amount: 1, item: io('multi_processing_array') }]
     );
 });
+
+ServerEvents.tags('item', (event) => {
+    const VAJRA = io('vajra');
+    event.add(mc('enchantable/durability'), VAJRA);
+    event.add(mc('enchantable/mining'), VAJRA);
+    event.add(mc('enchantable/mining_loot'), VAJRA);
+    event.add(mc('enchantable/vanishing'), VAJRA);
+    event.add(mc('enchantable/sharp_weapon'), VAJRA);
+});

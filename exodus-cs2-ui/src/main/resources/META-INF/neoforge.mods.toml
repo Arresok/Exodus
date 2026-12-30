@@ -35,3 +35,24 @@ type = "required"
 versionRange = "[1.0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.exodus_cs2_ui]]
+modId = "modern_industrialization"
+type = "required"
+versionRange = "[2.5,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.exodus_cs2_ui]]
+modId = "extended_industrialization"
+type = "required"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.exodus_cs2_ui]]
+modId = "industrialization_overdrive"
+type = "required"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"
