@@ -61,6 +61,7 @@ public final class BountyManager {
     public static final String TAG_PROJ = "exodus_bounty_proj";
 
     private static final long BOUNTY_TIMEOUT_MS = 8L * 60L * 1000L; // 8 minutes
+    private static final ThreadLocal<Boolean> APPLYING_CHIP_DAMAGE = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     public enum Mutator {
         BERSERK("Берсерк", "§c", "Скорость II и Сила I ниже 50% HP"),
@@ -433,6 +434,7 @@ public final class BountyManager {
     }
 
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+        if (Boolean.TRUE.equals(APPLYING_CHIP_DAMAGE.get())) return;
         LivingEntity victim = event.getEntity();
         if (victim == null || victim.level().isClientSide()) return;
         DamageSource source = event.getSource();
@@ -479,10 +481,18 @@ public final class BountyManager {
                     targetPlayer.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0, false, true));
                 }
                 if (direct instanceof AbstractArrow && targetPlayer.level() instanceof ServerLevel sl) {
-                    TierSpec ts = getSpec(projTier);
-                    float chip = ts != null ? ts.chipDamage() : (projTier == 3 ? 5.0f : (projTier == 2 ? 3.5f : 2.0f));
-                    if (chip > 0.0f) {
-                        targetPlayer.hurt(sl.damageSources().indirectMagic(direct, source.getEntity()), chip);
+                    String dmgId = source.type() != null ? source.type().msgId() : "";
+                    if (!"magic".equals(dmgId) && !"indirectMagic".equals(dmgId)) {
+                        TierSpec ts = getSpec(projTier);
+                        float chip = ts != null ? ts.chipDamage() : (projTier == 3 ? 5.0f : (projTier == 2 ? 3.5f : 2.0f));
+                        if (chip > 0.0f) {
+                            APPLYING_CHIP_DAMAGE.set(Boolean.TRUE);
+                            try {
+                                targetPlayer.hurt(sl.damageSources().magic(), chip);
+                            } finally {
+                                APPLYING_CHIP_DAMAGE.set(Boolean.FALSE);
+                            }
+                        }
                     }
                 }
             }
