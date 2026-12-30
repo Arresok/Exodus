@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -279,6 +280,21 @@ public final class ModNetworking {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record C2SAE2EmiFillPayload(String recipeId, List<ItemStack> templates, int amount, boolean craftMissing) implements CustomPacketPayload {
+        public static final Type<C2SAE2EmiFillPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "ae2_emi_fill"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SAE2EmiFillPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.stringUtf8(256), C2SAE2EmiFillPayload::recipeId,
+                        ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list(9)), C2SAE2EmiFillPayload::templates,
+                        ByteBufCodecs.VAR_INT, C2SAE2EmiFillPayload::amount,
+                        ByteBufCodecs.BOOL, C2SAE2EmiFillPayload::craftMissing,
+                        C2SAE2EmiFillPayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar reg = event.registrar("1");
         reg.playToServer(C2SRequestSyncPayload.TYPE, C2SRequestSyncPayload.CODEC, ModNetworking::handleRequestSync);
@@ -305,6 +321,7 @@ public final class ModNetworking {
         reg.playToServer(C2SToggleLoadoutHudPayload.TYPE, C2SToggleLoadoutHudPayload.CODEC, ModNetworking::handleToggleLoadoutHud);
         reg.playToClient(S2CActionFeedbackPayload.TYPE, S2CActionFeedbackPayload.CODEC, ModNetworking::handleActionFeedbackClient);
         reg.playToServer(C2SVoidPortalActionPayload.TYPE, C2SVoidPortalActionPayload.CODEC, ModNetworking::handleVoidPortalAction);
+        reg.playToServer(C2SAE2EmiFillPayload.TYPE, C2SAE2EmiFillPayload.CODEC, ModNetworking::handleAE2EmiFill);
     }
 
     public static void sendSync(ServerPlayer player, boolean openScreen, String openTab) {
@@ -640,6 +657,14 @@ public final class ModNetworking {
         ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) {
                 VoidPortalManager.handlePortalAction(sp, payload.bindAnchor());
+            }
+        });
+    }
+
+    private static void handleAE2EmiFill(C2SAE2EmiFillPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) {
+                AE2EmiFillHandler.handleFill(sp, payload.recipeId(), payload.templates(), payload.amount(), payload.craftMissing());
             }
         });
     }

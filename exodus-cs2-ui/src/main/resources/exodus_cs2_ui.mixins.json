@@ -19,13 +19,17 @@
     "SteamDrillEnchantMixin",
     "DieselDrillEnchantMixin",
     "SteamChainsawEnchantMixin",
-    "VajraEnchantMixin"
+    "VajraEnchantMixin",
+    "AE2CraftingTermSlotMixin",
+    "AE2FillGridResetMixin",
+    "AE2CraftingTermMenuMixin"
   ],
   "client": [
     "client.TaCZClientAmmoCountMixin",
     "client.TaCZInventoryEventMixin",
     "client.TaCZGunAttachmentSlotMixin",
-    "client.TaCZHSVSliderGroupMixin"
+    "client.TaCZHSVSliderGroupMixin",
+    "client.AE2EmiCraftingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

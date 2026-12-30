@@ -37,6 +37,8 @@ def build_classpath():
         SRV_MODS / "extended-industrialization-1.16.4-1.21.1.jar",
         SRV_MODS / "industrialization_overdrive-1.14.0+1.21.1.jar",
         SRV_MODS / "tesseract-api-neoforge-1.12.18-1.21.1.jar",
+        SRV_MODS / "appliedenergistics2-19.2.18.jar",
+        SRV_MODS / "emi-1.1.24+1.21.1+neoforge.jar",
     ]
     cp = [str(p) for p in exact_jars if p.exists()]
 
