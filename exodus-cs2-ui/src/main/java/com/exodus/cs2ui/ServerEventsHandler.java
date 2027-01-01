@@ -145,6 +145,9 @@ public final class ServerEventsHandler {
             if (event.isHeadShot()) {
                 event.setHeadshotMultiplier(event.getHeadshotMultiplier() * cfg.bounty().headshotBonusMultiplier());
             }
+            if (!event.isCanceled() && AirdropManager.isAirdropGuard(event.getHurtEntity())) {
+                AirdropManager.onGuardEngaged(sp, event.getHurtEntity());
+            }
         }
         if (mult != 1.0f) {
             event.setBaseAmount(event.getBaseAmount() * mult);

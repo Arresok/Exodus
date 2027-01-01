@@ -39,6 +39,8 @@ def build_classpath():
         SRV_MODS / "tesseract-api-neoforge-1.12.18-1.21.1.jar",
         SRV_MODS / "appliedenergistics2-19.2.18.jar",
         SRV_MODS / "emi-1.1.24+1.21.1+neoforge.jar",
+        SRV_MODS / "enhancedai-4.3.7.0.jar",
+        SRV_MODS / "insanelib-2.5.3.1.jar",
     ]
     cp = [str(p) for p in exact_jars if p.exists()]
 

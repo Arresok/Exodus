@@ -28,6 +28,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -98,6 +99,7 @@ public final class AirdropManager {
         int wave = 1;
         int waveTotal = 6;
         boolean unlocked = false;
+        boolean clearingStarted = false;
         long expiresAtMs;
         int tickCounter = 0;
         int bossVolleyCount = 0;
@@ -124,6 +126,43 @@ public final class AirdropManager {
 
     public static boolean isAirdropGuard(Entity entity) {
         return entity != null && entity.getPersistentData().getBoolean(TAG_AIRDROP_GUARD);
+    }
+
+    private static ServerPlayer resolvePlayerAttacker(DamageSource src, LivingEntity victim, boolean allowKillCredit) {
+        if (src != null) {
+            Entity direct = src.getEntity();
+            if (direct instanceof ServerPlayer sp && !sp.isSpectator()) {
+                return sp;
+            }
+            if (direct instanceof OwnableEntity own && own.getOwner() instanceof ServerPlayer owner && !owner.isSpectator()) {
+                return owner;
+            }
+        }
+        if (allowKillCredit && victim != null && victim.getKillCredit() instanceof ServerPlayer credit && !credit.isSpectator()) {
+            return credit;
+        }
+        return null;
+    }
+
+    private static void markClearingStarted(ActiveAirdrop drop, MinecraftServer server) {
+        if (drop == null || drop.unlocked || drop.clearingStarted) return;
+        drop.clearingStarted = true;
+        if (server != null) {
+            server.getPlayerList().broadcastSystemMessage(Component.literal(
+                    "§6☢ [СБРОС ГРУЗА] §fНачата зачистка груза — таймер эвакуации отключён!"
+            ), false);
+            for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
+                ModNetworking.sendSync(sp, false, "");
+            }
+        }
+    }
+
+    public static void onGuardEngaged(ServerPlayer player, Entity target) {
+        if (player == null || player.isSpectator() || target == null || !isAirdropGuard(target)) return;
+        ActiveAirdrop drop = active;
+        if (drop == null || drop.unlocked || !drop.guardIds.contains(target.getUUID())) return;
+        drop.participants.add(player.getUUID());
+        markClearingStarted(drop, player.getServer());
     }
 
     public static String callFromShop(ServerPlayer player) {
@@ -246,6 +285,9 @@ public final class AirdropManager {
 
     private static void spawnWave(ServerLevel level, ActiveAirdrop drop, int wave) {
         drop.wave = wave;
+        if (wave > 1) {
+            markClearingStarted(drop, level.getServer());
+        }
         drop.guardIds.clear();
         drop.missingGuardTicks.clear();
 
@@ -464,7 +506,8 @@ public final class AirdropManager {
         }
 
         long now = System.currentTimeMillis();
-        if (now >= drop.expiresAtMs) {
+        boolean canExpire = drop.unlocked || !drop.clearingStarted;
+        if (canExpire && now >= drop.expiresAtMs) {
             cleanupActive(server, "Время события «Сброс груза» истекло — контейнер эвакуирован.");
             return;
         }
@@ -595,10 +638,16 @@ public final class AirdropManager {
             return;
         }
 
-        int secLeft = (int) Math.max(0L, (drop.expiresAtMs - now) / 1000L);
-        drop.bossBar.setName(Component.literal(
-                "§c☢ Сброс груза • Волна " + drop.wave + "/3 • Охрана: " + alive + " §7(" + formatMmSs(secLeft) + ")"
-        ));
+        if (drop.clearingStarted) {
+            drop.bossBar.setName(Component.literal(
+                    "§c☢ Сброс груза • Волна " + drop.wave + "/3 • Охрана: " + alive + " §a(Идёт зачистка)"
+            ));
+        } else {
+            int secLeft = (int) Math.max(0L, (drop.expiresAtMs - now) / 1000L);
+            drop.bossBar.setName(Component.literal(
+                    "§c☢ Сброс груза • Волна " + drop.wave + "/3 • Охрана: " + alive + " §7(" + formatMmSs(secLeft) + ")"
+            ));
+        }
         drop.bossBar.setProgress(Math.max(0.0f, Math.min(1.0f, alive / (float) Math.max(1, drop.waveTotal))));
     }
 
@@ -620,8 +669,17 @@ public final class AirdropManager {
         ActiveAirdrop drop = active;
         if (drop == null) return;
         UUID uid = entity.getUUID();
-        drop.guardIds.remove(uid);
+        boolean wasGuard = drop.guardIds.remove(uid);
         drop.missingGuardTicks.remove(uid);
+        if (wasGuard && !drop.unlocked) {
+            ServerPlayer killer = resolvePlayerAttacker(event.getSource(), entity, true);
+            if (killer != null) {
+                drop.participants.add(killer.getUUID());
+                markClearingStarted(drop, killer.getServer());
+            } else if (entity.level() instanceof ServerLevel sl && hasNearbyPlayer(sl, drop.cratePos, 96.0)) {
+                markClearingStarted(drop, sl.getServer());
+            }
+        }
     }
 
     public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
@@ -800,11 +858,17 @@ public final class AirdropManager {
     public static String statusText() {
         ActiveAirdrop drop = active;
         if (drop == null) return "§7[Сброс груза] Не активен.";
-        int sec = (int) Math.max(0L, (drop.expiresAtMs - System.currentTimeMillis()) / 1000L);
+        String suffix;
+        if (!drop.unlocked && drop.clearingStarted) {
+            suffix = " §a(идёт зачистка — без таймера)";
+        } else {
+            int sec = (int) Math.max(0L, (drop.expiresAtMs - System.currentTimeMillis()) / 1000L);
+            suffix = " §7(" + formatMmSs(sec) + ")";
+        }
         return "§6[Сброс груза] §f[" + drop.cratePos.getX() + ", " + drop.cratePos.getY() + ", " + drop.cratePos.getZ()
                 + "] • Волна " + drop.wave + "/3 • "
                 + (drop.unlocked ? "§aРАЗБЛОКИРОВАН" : "§cОхрана: " + drop.guardIds.size())
-                + " §7(" + formatMmSs(sec) + ")";
+                + suffix;
     }
 
     public static void onServerStopping(MinecraftServer server) {
@@ -868,6 +932,15 @@ public final class AirdropManager {
                 || src.is(DamageTypes.CRAMMING)) {
             event.setCanceled(true);
             return;
+        }
+
+        ServerPlayer attacker = resolvePlayerAttacker(src, victim, false);
+        if (attacker != null) {
+            ActiveAirdrop drop = active;
+            if (drop != null && !drop.unlocked && drop.guardIds.contains(victim.getUUID())) {
+                drop.participants.add(attacker.getUUID());
+                markClearingStarted(drop, attacker.getServer());
+            }
         }
 
         if (src.getEntity() instanceof ServerPlayer sp) {
@@ -935,13 +1008,16 @@ public final class AirdropManager {
         JsonObject o = new JsonObject();
         ActiveAirdrop drop = active;
         if (drop != null) {
-            int secLeft = (int) Math.max(0L, (drop.expiresAtMs - System.currentTimeMillis()) / 1000L);
+            int secLeft = (!drop.unlocked && drop.clearingStarted)
+                    ? -1
+                    : (int) Math.max(0L, (drop.expiresAtMs - System.currentTimeMillis()) / 1000L);
             o.addProperty("active", true);
             o.addProperty("x", drop.cratePos.getX());
             o.addProperty("y", drop.cratePos.getY());
             o.addProperty("z", drop.cratePos.getZ());
             o.addProperty("wave", drop.wave);
             o.addProperty("unlocked", drop.unlocked);
+            o.addProperty("clearing", drop.clearingStarted);
             o.addProperty("guardsLeft", drop.guardIds.size());
             o.addProperty("secLeft", secLeft);
         } else {

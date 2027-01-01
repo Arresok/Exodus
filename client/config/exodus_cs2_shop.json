@@ -65,6 +65,14 @@
                        "cost":  3
                    },
                    {
+                       "id":  "custom_mermaids_gem",
+                       "item":  "spectrum:mermaids_gem",
+                       "count":  4,
+                       "name":  "Русалочий гребешок",
+                       "coin":  "common",
+                       "cost":  4
+                   },
+                   {
                        "id":  "st_zinc_ore",
                        "item":  "create:zinc_ore",
                        "count":  8,

@@ -43,6 +43,7 @@ public class MultitoolItem extends TieredItem {
             ItemAbilities.PICKAXE_DIG,
             ItemAbilities.AXE_DIG,
             ItemAbilities.SHOVEL_DIG,
+            ItemAbilities.HOE_DIG,
             ItemAbilities.AXE_STRIP,
             ItemAbilities.AXE_SCRAPE,
             ItemAbilities.AXE_WAX_OFF,
@@ -76,7 +77,10 @@ public class MultitoolItem extends TieredItem {
                         Tool.Rule.deniesDrops(tier.getIncorrectBlocksForDrops()),
                         Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, tier.getSpeed()),
                         Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_AXE, tier.getSpeed()),
-                        Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, tier.getSpeed())
+                        Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, tier.getSpeed()),
+                        Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_HOE, tier.getSpeed()),
+                        Tool.Rule.minesAndDrops(BlockTags.WOOL, tier.getSpeed()),
+                        Tool.Rule.minesAndDrops(BlockTags.SWORD_EFFICIENT, tier.getSpeed())
                 ),
                 1.0f,
                 1

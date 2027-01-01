@@ -35,6 +35,7 @@ public final class RybnadzorHandler {
     public static final ResourceLocation RYBNADZOR_ID =
             ResourceLocation.fromNamespaceAndPath("exodus", "rybnadzor");
     private static final String TAG_RESPAWN = "rybnadzor_respawn";
+    private static final String TAG_LEGIT_TOSS = "rybnadzor_legit_toss";
     private static final EquipmentSlot[] ARMOR_SLOTS = {
             EquipmentSlot.CHEST, EquipmentSlot.HEAD, EquipmentSlot.LEGS, EquipmentSlot.FEET
     };
@@ -100,20 +101,41 @@ public final class RybnadzorHandler {
 
     private RybnadzorHandler() {}
 
+    private static boolean containsRybnadzor(ItemEnchantments enchs) {
+        if (enchs == null || enchs.isEmpty()) return false;
+        for (Holder<Enchantment> holder : enchs.keySet()) {
+            Optional<net.minecraft.resources.ResourceKey<Enchantment>> keyOpt = holder.unwrapKey();
+            if (keyOpt.isPresent() && RYBNADZOR_ID.equals(keyOpt.get().location())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean hasRybnadzor(ServerPlayer player) {
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             ItemStack armor = player.getItemBySlot(slot);
             if (armor.isEmpty()) continue;
-            ItemEnchantments enchs = armor.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-            if (enchs.isEmpty()) continue;
-            for (Holder<Enchantment> holder : enchs.keySet()) {
-                Optional<net.minecraft.resources.ResourceKey<Enchantment>> keyOpt = holder.unwrapKey();
-                if (keyOpt.isPresent() && RYBNADZOR_ID.equals(keyOpt.get().location())) {
-                    return true;
-                }
+            if (containsRybnadzor(armor.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY))) {
+                return true;
+            }
+            if (containsRybnadzor(armor.getTagEnchantments())) {
+                return true;
             }
         }
         return false;
+    }
+
+    public static void notifyProtected(ServerPlayer sp) {
+        long tick = sp.server.getTickCount();
+        UUID uuid = sp.getUUID();
+        long last = LAST_NOTIFY_TICK.getOrDefault(uuid, -100L);
+        if (tick - last >= 20L) {
+            LAST_NOTIFY_TICK.put(uuid, tick);
+            sp.displayClientMessage(Component.literal("§b✦ Рыбнадзор защитил предмет в руках!"), true);
+            sp.serverLevel().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
+                    SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.8f, 1.25f);
+        }
     }
 
     private static boolean hasHostileMobNear(ServerLevel level, ServerPlayer sp, double radius) {
@@ -167,6 +189,7 @@ public final class RybnadzorHandler {
 
     public static void onItemToss(ItemTossEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer sp)) return;
+        event.getEntity().getPersistentData().putBoolean(TAG_LEGIT_TOSS, true);
         PlayerGuard guard = GUARDS.get(sp.getUUID());
         if (guard != null) {
             guard.lastLegitTossTick = sp.server.getTickCount();
@@ -181,14 +204,16 @@ public final class RybnadzorHandler {
 
         ItemStack dropped = ie.getItem();
         if (dropped.isEmpty()) return;
-        if (ie.getOwner() != null) return;
         if (ie.getPersistentData().getBoolean(TAG_RESPAWN)) return;
+        if (ie.getPersistentData().getBoolean(TAG_LEGIT_TOSS)) return;
 
+        Entity owner = ie.getOwner();
         long tick = sl.getServer().getTickCount();
         for (PlayerGuard guard : GUARDS.values()) {
             ServerPlayer sp = guard.player;
-            if (sp == null || !sp.isAlive() || sp.isRemoved()) continue;
+            if (sp == null || !sp.isAlive() || sp.isDeadOrDying() || sp.isRemoved()) continue;
             if (sp.serverLevel() != sl) continue;
+            if (owner != null && owner != sp) continue;
             if (guard.lastLegitTossTick == tick) continue;
 
             double dx = ie.getX() - sp.getX();
@@ -197,9 +222,9 @@ public final class RybnadzorHandler {
             double dy = Math.abs(ie.getY() - sp.getY());
             if (dy > 3.0) continue;
 
-            boolean hurtRecent = (tick - guard.lastHurtTick <= 1L) && (xzDistSq <= 20.25);
-            boolean spawnedOnPlayerWithMob = (xzDistSq <= 0.45) && hasHostileMobNear(sl, sp, 7.0);
-            if (!hurtRecent && !spawnedOnPlayerWithMob) continue;
+            boolean hurtRecent = (tick - guard.lastHurtTick <= 2L) && (xzDistSq <= 25.0);
+            boolean spawnedAtPlayer = (xzDistSq <= 1.0) && (dy <= 2.6);
+            if (!hurtRecent && !spawnedAtPlayer) continue;
 
             // Priority 1: offhand (matches Koboleton steal priority)
             if (matchesSnapshot(dropped, guard.snapOff, hurtRecent, xzDistSq)) {
@@ -417,13 +442,7 @@ public final class RybnadzorHandler {
                     LoadoutManager.syncToClient(sp);
                 }
                 guard.snapshot(sp);
-                long last = LAST_NOTIFY_TICK.getOrDefault(uuid, -100L);
-                if (tick - last >= 20L) {
-                    LAST_NOTIFY_TICK.put(uuid, tick);
-                    sp.displayClientMessage(Component.literal("§b✦ Рыбнадзор защитил предмет в руках!"), true);
-                    sl.playSound(null, sp.getX(), sp.getY(), sp.getZ(),
-                            SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.8f, 1.25f);
-                }
+                notifyProtected(sp);
             }
         }
     }

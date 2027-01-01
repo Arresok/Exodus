@@ -33,8 +33,12 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class ShopManager {
@@ -42,6 +46,18 @@ public final class ShopManager {
     public static final int BM_REROLL_COST_COMMON = 3;
 
     private ShopManager() {}
+
+    public static int downgradeRareToCommon(ExodusBalanceConfig.EconomyConfig econ) {
+        return Math.max(1, econ.upgradeCommonToRare() - 1);
+    }
+
+    public static int downgradeLegToRare(ExodusBalanceConfig.EconomyConfig econ) {
+        return Math.max(1, econ.upgradeRareToLegendary() - 1);
+    }
+
+    public static int downgradeMythicToLeg(ExodusBalanceConfig.EconomyConfig econ) {
+        return Math.max(1, econ.upgradeLegendaryToMythic() - 1);
+    }
 
     private static CompoundTag getBmRoot(ServerPlayer player) {
         CompoundTag data = PlayerCS2Data.getOrCreate(player);
@@ -194,6 +210,12 @@ public final class ShopManager {
             return sellBuybackItem(player, itemId.substring(5), quantity);
         }
         ExodusBalanceConfig.EconomyConfig econ = ExodusBalanceConfig.current().economy();
+        int upCR = econ.upgradeCommonToRare();
+        int upRL = econ.upgradeRareToLegendary();
+        int upLM = econ.upgradeLegendaryToMythic();
+        int dnCR = downgradeRareToCommon(econ);
+        int dnRL = downgradeLegToRare(econ);
+        int dnLM = downgradeMythicToLeg(econ);
         return switch (itemId) {
             case "boost_stim" -> buyBoost(player, "stim", econ.boostStim().durationSec(), econ.boostStim().coinKey(), econ.boostStim().cost(), "Боевой стимулятор (" + (econ.boostStim().durationSec() / 60) + "м)");
             case "boost_ammo" -> buyBoost(player, "ammo_saver", econ.boostAmmo().durationSec(), econ.boostAmmo().coinKey(), econ.boostAmmo().cost(), "Экономизатор патронов (" + (econ.boostAmmo().durationSec() / 60) + "м)");
@@ -202,9 +224,25 @@ public final class ShopManager {
             case "service_ammo" -> buyAmmoPack(player);
             case "service_kills" -> buyKillBoost(player);
             case "service_airdrop" -> AirdropManager.callFromShop(player);
-            case "upgrade_common" -> upgradeCoin(player, PlayerCS2Data.VCOIN_COMMON, econ.upgradeCommonToRare(), PlayerCS2Data.VCOIN_RARE, econ.upgradeCommonToRare() + " Обычных → 1 Редкая");
-            case "upgrade_rare" -> upgradeCoin(player, PlayerCS2Data.VCOIN_RARE, econ.upgradeRareToLegendary(), PlayerCS2Data.VCOIN_LEGENDARY, econ.upgradeRareToLegendary() + " Редких → 1 Легендарная");
-            case "upgrade_leg" -> upgradeCoin(player, PlayerCS2Data.VCOIN_LEGENDARY, econ.upgradeLegendaryToMythic(), PlayerCS2Data.VCOIN_MYTHIC, econ.upgradeLegendaryToMythic() + " Легендарных → 1 Мифическая");
+            // Upward conversions (adjacent + direct cross-tier)
+            case "upgrade_common" -> exchangeCoin(player, PlayerCS2Data.VCOIN_COMMON, upCR, PlayerCS2Data.VCOIN_RARE, 1, quantity);
+            case "upgrade_rare" -> exchangeCoin(player, PlayerCS2Data.VCOIN_RARE, upRL, PlayerCS2Data.VCOIN_LEGENDARY, 1, quantity);
+            case "upgrade_leg" -> exchangeCoin(player, PlayerCS2Data.VCOIN_LEGENDARY, upLM, PlayerCS2Data.VCOIN_MYTHIC, 1, quantity);
+            case "upgrade_common_leg" -> exchangeCoin(player, PlayerCS2Data.VCOIN_COMMON, upCR * upRL, PlayerCS2Data.VCOIN_LEGENDARY, 1, quantity);
+            case "upgrade_rare_mythic" -> exchangeCoin(player, PlayerCS2Data.VCOIN_RARE, upRL * upLM, PlayerCS2Data.VCOIN_MYTHIC, 1, quantity);
+            case "upgrade_common_mythic" -> exchangeCoin(player, PlayerCS2Data.VCOIN_COMMON, upCR * upRL * upLM, PlayerCS2Data.VCOIN_MYTHIC, 1, quantity);
+            // Reverse downgrade conversions (non-arbitrage: upgradeRate - 1 per step)
+            case "downgrade_rare" -> exchangeCoin(player, PlayerCS2Data.VCOIN_RARE, 1, PlayerCS2Data.VCOIN_COMMON, dnCR, quantity);
+            case "downgrade_leg" -> exchangeCoin(player, PlayerCS2Data.VCOIN_LEGENDARY, 1, PlayerCS2Data.VCOIN_RARE, dnRL, quantity);
+            case "downgrade_mythic" -> exchangeCoin(player, PlayerCS2Data.VCOIN_MYTHIC, 1, PlayerCS2Data.VCOIN_LEGENDARY, dnLM, quantity);
+            case "downgrade_leg_common" -> exchangeCoin(player, PlayerCS2Data.VCOIN_LEGENDARY, 1, PlayerCS2Data.VCOIN_COMMON, dnRL * dnCR, quantity);
+            case "downgrade_mythic_rare" -> exchangeCoin(player, PlayerCS2Data.VCOIN_MYTHIC, 1, PlayerCS2Data.VCOIN_RARE, dnLM * dnRL, quantity);
+            case "downgrade_mythic_common" -> exchangeCoin(player, PlayerCS2Data.VCOIN_MYTHIC, 1, PlayerCS2Data.VCOIN_COMMON, dnLM * dnRL * dnCR, quantity);
+            // Virtual -> physical coin item withdrawals (1:1)
+            case "withdraw_common" -> withdrawCoin(player, PlayerCS2Data.VCOIN_COMMON, quantity);
+            case "withdraw_rare" -> withdrawCoin(player, PlayerCS2Data.VCOIN_RARE, quantity);
+            case "withdraw_leg" -> withdrawCoin(player, PlayerCS2Data.VCOIN_LEGENDARY, quantity);
+            case "withdraw_mythic" -> withdrawCoin(player, PlayerCS2Data.VCOIN_MYTHIC, quantity);
             default -> "ERROR:Неизвестный товар";
         };
     }
@@ -396,14 +434,99 @@ public final class ShopManager {
         return "+" + addKills + " киллов добавлено (всего: " + kills + ")";
     }
 
-    private static String upgradeCoin(ServerPlayer player, String fromKey, int cost, String toKey, String label) {
-        if (!PlayerCS2Data.consumeVirtualCoin(player, fromKey, cost)) {
-            return "ERROR:Нужно " + PlayerCS2Data.formatCoinsRu(fromKey, cost);
+    public static String sellAllBuyback(ServerPlayer player, List<String> offerIds) {
+        if (offerIds == null || offerIds.isEmpty()) {
+            return "ERROR:Не выбрано ни одной позиции для продажи";
         }
-        PlayerCS2Data.addVirtualCoin(player, toKey, 1);
+        Set<String> uniqueIds = new LinkedHashSet<>();
+        for (String id : offerIds) {
+            if (id != null && !id.isBlank()) {
+                uniqueIds.add(id.trim());
+                if (uniqueIds.size() >= 256) break;
+            }
+        }
+        if (uniqueIds.isEmpty()) {
+            return "ERROR:Не выбрано ни одной позиции для продажи";
+        }
+
+        Map<String, Integer> earnedByCoin = new LinkedHashMap<>();
+        earnedByCoin.put(PlayerCS2Data.VCOIN_COMMON, 0);
+        earnedByCoin.put(PlayerCS2Data.VCOIN_RARE, 0);
+        earnedByCoin.put(PlayerCS2Data.VCOIN_LEGENDARY, 0);
+        earnedByCoin.put(PlayerCS2Data.VCOIN_MYTHIC, 0);
+
+        int soldOffers = 0;
+        int totalItemsSold = 0;
+        for (String offerId : uniqueIds) {
+            BuybackCatalog.BuybackOffer offer = BuybackCatalog.byId(offerId);
+            if (offer == null || offer.count() <= 0 || offer.reward() <= 0) continue;
+            int have = PlayerCS2Data.countItem(player, offer.itemId());
+            int batches = Math.min(1000, have / offer.count());
+            if (batches <= 0) continue;
+            int needItems = batches * offer.count();
+            if (!PlayerCS2Data.consumeItem(player, offer.itemId(), needItems)) continue;
+            int rewardTotal = batches * offer.reward();
+            PlayerCS2Data.addVirtualCoin(player, offer.coinKey(), rewardTotal);
+            earnedByCoin.merge(offer.coinKey(), rewardTotal, Integer::sum);
+            soldOffers++;
+            totalItemsSold += needItems;
+        }
+
+        if (soldOffers == 0) {
+            return "ERROR:В инвентаре нет выбранных предметов для скупки";
+        }
+
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.25f);
+
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : earnedByCoin.entrySet()) {
+            if (e.getValue() > 0) {
+                parts.add(PlayerCS2Data.formatCoinsRu(e.getKey(), e.getValue()));
+            }
+        }
+        return "Продано позиций: " + soldOffers + " (предм.: " + totalItemsSold + ") → +" + String.join(", +", parts);
+    }
+
+    private static String exchangeCoin(ServerPlayer player, String fromKey, int costPerUnit,
+                                       String toKey, int gainPerUnit, int rawQty) {
+        int qty = Math.max(1, Math.min(1000, rawQty));
+        long totalCostLong = (long) costPerUnit * qty;
+        long totalGainLong = (long) gainPerUnit * qty;
+        if (costPerUnit <= 0 || gainPerUnit <= 0 || totalCostLong > Integer.MAX_VALUE || totalGainLong > Integer.MAX_VALUE) {
+            return "ERROR:Слишком большое количество";
+        }
+        int totalCost = (int) totalCostLong;
+        int totalGain = (int) totalGainLong;
+        if (!PlayerCS2Data.consumeVirtualCoin(player, fromKey, totalCost)) {
+            return "ERROR:Нужно " + PlayerCS2Data.formatCoinsRu(fromKey, totalCost);
+        }
+        PlayerCS2Data.addVirtualCoin(player, toKey, totalGain);
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.4f);
-        return "Обмен выполнен: " + label;
+        return "Обмен: " + PlayerCS2Data.formatCoinsRu(fromKey, totalCost) + " → " + PlayerCS2Data.formatCoinsRu(toKey, totalGain);
+    }
+
+    private static String withdrawCoin(ServerPlayer player, String vKey, int rawQty) {
+        int qty = Math.max(1, Math.min(64, rawQty));
+        String itemId = PlayerCS2Data.coinItemId(vKey);
+        ResourceLocation rl = ResourceLocation.tryParse(itemId);
+        if (rl == null) return "ERROR:Некорректный ID монеты";
+        Item item = BuiltInRegistries.ITEM.getOptional(rl).orElse(Items.AIR);
+        if (item == Items.AIR) return "ERROR:Предмет монеты не найден: " + itemId;
+        if (!PlayerCS2Data.consumeVirtualCoin(player, vKey, qty)) {
+            return "ERROR:Нужно " + PlayerCS2Data.formatCoinsRu(vKey, qty);
+        }
+        int maxStack = Math.max(1, new ItemStack(item, 1).getMaxStackSize());
+        int left = qty;
+        while (left > 0) {
+            int take = Math.min(maxStack, left);
+            PlayerCS2Data.giveOrDrop(player, new ItemStack(item, take));
+            left -= take;
+        }
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.9f, 1.2f);
+        return "Выдано в инвентарь: " + PlayerCS2Data.formatCoinsRu(vKey, qty);
     }
 
     public static JsonObject blackMarketToJson(ServerPlayer player) {

@@ -1034,7 +1034,7 @@ hash = "e979b9d7ba313673c849173c5f63ecfcec21ce0e6f8f2e85b5dfe51c074946ff"
 
 [[files]]
 file = "config/exodus_cs2_shop.json"
-hash = "5f51b991e9d4769df78a7fbf38bd954e07b8702ccaf7795604385dea1b822989"
+hash = "21dd40ffcf65e812fddcdf608f9e72a1c4adbc1d7f73df65e5097b2c784390d1"
 
 [[files]]
 file = "config/exodus_sigame/rewards.json"
@@ -14834,7 +14834,7 @@ hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
 
 [[files]]
 file = "mods/exodus_cs2_ui-1.0.0.jar"
-hash = "67756affbfc7a6fb7d070b88190081f95409c630863b2d4af13efae1e8552be3"
+hash = "20010f2c8129dcb19c4b93944f1cb4afcaa509ef1273751b61e4b4b97bb536ed"
 
 [[files]]
 file = "mods/exodus_sigame-1.0.0.jar"

@@ -200,6 +200,18 @@ public final class ModNetworking {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record C2SSellAllBuybackPayload(List<String> offerIds) implements CustomPacketPayload {
+        public static final Type<C2SSellAllBuybackPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "sell_all_buyback"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SSellAllBuybackPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.stringUtf8(64).apply(ByteBufCodecs.list(256)), C2SSellAllBuybackPayload::offerIds,
+                        C2SSellAllBuybackPayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public record C2SToggleKillFxPayload() implements CustomPacketPayload {
         public static final Type<C2SToggleKillFxPayload> TYPE =
                 new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "toggle_kill_fx"));
@@ -327,6 +339,7 @@ public final class ModNetworking {
         reg.playToServer(C2SBuyBlackMarketPayload.TYPE, C2SBuyBlackMarketPayload.CODEC, ModNetworking::handleBuyBlackMarket);
         reg.playToServer(C2SRerollBlackMarketPayload.TYPE, C2SRerollBlackMarketPayload.CODEC, ModNetworking::handleRerollBlackMarket);
         reg.playToServer(C2SBuyShopItemPayload.TYPE, C2SBuyShopItemPayload.CODEC, ModNetworking::handleBuyShopItem);
+        reg.playToServer(C2SSellAllBuybackPayload.TYPE, C2SSellAllBuybackPayload.CODEC, ModNetworking::handleSellAllBuyback);
         reg.playToServer(C2SToggleKillFxPayload.TYPE, C2SToggleKillFxPayload.CODEC, ModNetworking::handleToggleKillFx);
         reg.playToServer(C2SToggleHeadshotSoundPayload.TYPE, C2SToggleHeadshotSoundPayload.CODEC, ModNetworking::handleToggleHeadshotSound);
         reg.playToServer(C2SLoadoutActionPayload.TYPE, C2SLoadoutActionPayload.CODEC, ModNetworking::handleLoadoutAction);
@@ -450,6 +463,15 @@ public final class ModNetworking {
         ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp)) return;
             String res = ShopManager.buyShopItem(sp, payload.itemId(), payload.quantity());
+            sendFeedback(sp, res);
+            sendSync(sp, false, "");
+        });
+    }
+
+    private static void handleSellAllBuyback(C2SSellAllBuybackPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            String res = ShopManager.sellAllBuyback(sp, payload.offerIds());
             sendFeedback(sp, res);
             sendSync(sp, false, "");
         });

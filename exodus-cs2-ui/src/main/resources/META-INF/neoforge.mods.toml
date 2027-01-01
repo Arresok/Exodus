@@ -56,3 +56,10 @@ type = "required"
 versionRange = "[1.0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.exodus_cs2_ui]]
+modId = "enhancedai"
+type = "required"
+versionRange = "[4.3,)"
+ordering = "AFTER"
+side = "BOTH"

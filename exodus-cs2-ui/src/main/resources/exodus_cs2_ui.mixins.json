@@ -22,7 +22,9 @@
     "VajraEnchantMixin",
     "AE2CraftingTermSlotMixin",
     "AE2FillGridResetMixin",
-    "AE2CraftingTermMenuMixin"
+    "AE2CraftingTermMenuMixin",
+    "EAIFishingHookRybnadzorMixin",
+    "EAIItemDisruptionRybnadzorMixin"
   ],
   "client": [
     "client.TaCZClientAmmoCountMixin",

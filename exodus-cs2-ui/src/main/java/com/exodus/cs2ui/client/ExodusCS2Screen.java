@@ -9,6 +9,7 @@ import com.exodus.cs2ui.GunShopCatalog;
 import com.exodus.cs2ui.KillFxHandler;
 import com.exodus.cs2ui.ModNetworking;
 import com.exodus.cs2ui.PlayerCS2Data;
+import com.exodus.cs2ui.ShopManager;
 import com.exodus.cs2ui.SkinCatalog;
 import com.exodus.cs2ui.StatMilestones;
 import com.exodus.cs2ui.WeaponClasses;
@@ -84,6 +85,12 @@ public final class ExodusCS2Screen extends Screen {
     private double buybackScroll = 0;
     private final Map<String, ItemStack> buybackIconCache = new HashMap<>();
 
+    // Coin conversion state (Shop -> Services)
+    private int coinConvMode = 0; // 0=Повышение, 1=Размен, 2=В предметы
+    private double coinConvScroll = 0;
+
+    private record CoinConvOption(String id, String fromKey, int fromCost, String toKey, int toGain, boolean withdraw) {}
+
     // Buy / Sell quantity modal state
     private boolean buyModalOpen = false;
     private boolean buyModalSellMode = false;
@@ -96,6 +103,36 @@ public final class ExodusCS2Screen extends Screen {
     private String buyModalCoinKey = PlayerCS2Data.VCOIN_COMMON;
     private int buyModalUnitCost = 1;
     private int buyModalQty = 1;
+
+    // Sell-All buyback confirmation modal state
+    private static final class SellAllPreviewEntry {
+        final String offerId;
+        final String itemId;
+        final String nameRu;
+        final ItemStack icon;
+        final int sellItems;
+        final int batches;
+        final String coinKey;
+        final int rewardTotal;
+        boolean selected = true;
+
+        SellAllPreviewEntry(String offerId, String itemId, String nameRu, ItemStack icon,
+                            int sellItems, int batches, String coinKey, int rewardTotal) {
+            this.offerId = offerId;
+            this.itemId = itemId;
+            this.nameRu = nameRu;
+            this.icon = icon;
+            this.sellItems = sellItems;
+            this.batches = batches;
+            this.coinKey = coinKey;
+            this.rewardTotal = rewardTotal;
+        }
+    }
+
+    private boolean sellAllModalOpen = false;
+    private final List<SellAllPreviewEntry> sellAllEntries = new ArrayList<>();
+    private double sellAllModalScroll = 0;
+
     private final List<HitRect> modalHits = new ArrayList<>();
     private ItemStack pendingItemTooltip = null;
 
@@ -315,9 +352,13 @@ public final class ExodusCS2Screen extends Screen {
         return mc.player != null && SkinAttachment.hasSkin(mc.player, skinId);
     }
 
+    private boolean isAnyModalOpen() {
+        return this.buyModalOpen || this.sellAllModalOpen;
+    }
+
     private void updateSearchVisibility() {
         if (this.searchBox != null) {
-            this.searchBox.visible = !this.buyModalOpen && (this.activeTab == 0 || this.activeTab == 1
+            this.searchBox.visible = !isAnyModalOpen() && (this.activeTab == 0 || this.activeTab == 1
                     || (this.activeTab == 4 && this.shopSubTab >= 1 && this.shopSubTab <= 4));
             this.searchBox.active = this.searchBox.visible;
             if (!this.searchBox.visible) {
@@ -327,6 +368,8 @@ public final class ExodusCS2Screen extends Screen {
     }
 
     private void openBuyModal(String payloadId, String name, ItemStack icon, int perBuyCount, String coinKey, int unitCost) {
+        this.sellAllModalOpen = false;
+        this.sellAllEntries.clear();
         this.buyModalOpen = true;
         this.buyModalSellMode = false;
         this.buyModalSellItemId = "";
@@ -343,6 +386,8 @@ public final class ExodusCS2Screen extends Screen {
     }
 
     private void openSellModal(String payloadId, String itemId, String name, ItemStack icon, int perSellCount, String coinKey, int unitReward) {
+        this.sellAllModalOpen = false;
+        this.sellAllEntries.clear();
         this.buyModalOpen = true;
         this.buyModalSellMode = true;
         this.buyModalSellItemId = itemId;
@@ -360,6 +405,48 @@ public final class ExodusCS2Screen extends Screen {
 
     private void closeBuyModal() {
         this.buyModalOpen = false;
+        this.modalHits.clear();
+        updateSearchVisibility();
+    }
+
+    private List<SellAllPreviewEntry> buildSellAllPreview(List<BuybackCatalog.BuybackOffer> offers) {
+        List<SellAllPreviewEntry> out = new ArrayList<>();
+        Map<String, Integer> remainingByItem = new HashMap<>();
+        for (BuybackCatalog.BuybackOffer offer : offers) {
+            if (offer.count() <= 0 || offer.reward() <= 0) continue;
+            int avail = remainingByItem.computeIfAbsent(offer.itemId(), this::countLocalItem);
+            int batches = Math.min(1000, avail / offer.count());
+            if (batches <= 0) continue;
+            int sellItems = batches * offer.count();
+            remainingByItem.put(offer.itemId(), avail - sellItems);
+            out.add(new SellAllPreviewEntry(
+                    offer.id(),
+                    offer.itemId(),
+                    offer.nameRu(),
+                    getBuybackIcon(offer).copy(),
+                    sellItems,
+                    batches,
+                    offer.coinKey(),
+                    batches * offer.reward()
+            ));
+        }
+        return out;
+    }
+
+    private void openSellAllModal(List<SellAllPreviewEntry> entries) {
+        if (entries == null || entries.isEmpty()) return;
+        this.buyModalOpen = false;
+        this.sellAllModalOpen = true;
+        this.sellAllEntries.clear();
+        this.sellAllEntries.addAll(entries);
+        this.sellAllModalScroll = 0;
+        updateSearchVisibility();
+        playClick();
+    }
+
+    private void closeSellAllModal() {
+        this.sellAllModalOpen = false;
+        this.sellAllEntries.clear();
         this.modalHits.clear();
         updateSearchVisibility();
     }
@@ -630,6 +717,14 @@ public final class ExodusCS2Screen extends Screen {
         return m + ":" + (s < 10 ? "0" + s : String.valueOf(s));
     }
 
+    private static String shortCoinRu(String vKey) {
+        if (PlayerCS2Data.VCOIN_COMMON.equals(vKey)) return "Обычн.";
+        if (PlayerCS2Data.VCOIN_RARE.equals(vKey)) return "Редк.";
+        if (PlayerCS2Data.VCOIN_LEGENDARY.equals(vKey)) return "Легенд.";
+        if (PlayerCS2Data.VCOIN_MYTHIC.equals(vKey)) return "Мифич.";
+        return "";
+    }
+
     private static int coinColor(String vKey) {
         if (PlayerCS2Data.VCOIN_COMMON.equals(vKey)) return 0xFFD4D8DF;
         if (PlayerCS2Data.VCOIN_RARE.equals(vKey)) return C_ACCENT_BRIGHT;
@@ -675,6 +770,12 @@ public final class ExodusCS2Screen extends Screen {
             g.pose().translate(0.0f, 0.0f, 400.0f);
             renderBuyModal(g, mx, my);
             g.pose().popPose();
+        } else if (this.sellAllModalOpen) {
+            g.flush();
+            g.pose().pushPose();
+            g.pose().translate(0.0f, 0.0f, 400.0f);
+            renderSellAllModal(g, mx, my);
+            g.pose().popPose();
         }
 
         if (!this.statusToast.isEmpty() && System.currentTimeMillis() < this.statusToastUntil) {
@@ -690,7 +791,7 @@ public final class ExodusCS2Screen extends Screen {
             g.pose().popPose();
         }
 
-        if (!this.buyModalOpen) {
+        if (!isAnyModalOpen()) {
             if (this.pendingItemTooltip != null && !this.pendingItemTooltip.isEmpty()) {
                 g.renderTooltip(this.font, this.pendingItemTooltip, mx, my);
             } else if (this.pendingTooltip != null && !this.pendingTooltip.isEmpty()) {
@@ -1644,6 +1745,7 @@ public final class ExodusCS2Screen extends Screen {
                 this.gunShopScroll = 0;
                 this.attScroll = 0;
                 this.buybackScroll = 0;
+                this.coinConvScroll = 0;
                 updateSearchVisibility();
             }
         });
@@ -1895,7 +1997,7 @@ public final class ExodusCS2Screen extends Screen {
             int bh = 18;
             int clipTop = Math.max(by, gy);
             int clipBot = Math.min(by + bh, gy + gh);
-            boolean hov = !this.buyModalOpen && mx >= bx && mx < bx + bw && my >= clipTop && my < clipBot;
+            boolean hov = !isAnyModalOpen() && mx >= bx && mx < bx + bw && my >= clipTop && my < clipBot;
             g.fill(bx, by, bx + bw, by + bh, canBuy ? (hov ? C_ACCENT_HOV : C_ACCENT_DARK) : C_BG_PANEL);
             drawBorder(g, bx, by, bw, bh, canBuy ? (hov ? C_ACCENT_BRIGHT : C_ACCENT) : C_BORDER);
             String lbl = "Купить";
@@ -1903,7 +2005,7 @@ public final class ExodusCS2Screen extends Screen {
 
             int cardClipTop = Math.max(py, gy);
             int cardClipBot = Math.min(py + cardH, gy + gh);
-            if (!this.buyModalOpen && cardClipBot > cardClipTop && mx >= px && mx < px + cardW && my >= cardClipTop && my < cardClipBot) {
+            if (!isAnyModalOpen() && cardClipBot > cardClipTop && mx >= px && mx < px + cardW && my >= cardClipTop && my < cardClipBot) {
                 this.pendingItemTooltip = st;
             }
 
@@ -2006,7 +2108,7 @@ public final class ExodusCS2Screen extends Screen {
             int bh = 18;
             int clipTop = Math.max(by, gy);
             int clipBot = Math.min(by + bh, gy + gh);
-            boolean hov = !this.buyModalOpen && mx >= bx && mx < bx + bw && my >= clipTop && my < clipBot;
+            boolean hov = !isAnyModalOpen() && mx >= bx && mx < bx + bw && my >= clipTop && my < clipBot;
             g.fill(bx, by, bx + bw, by + bh, canBuy ? (hov ? C_ACCENT_HOV : C_ACCENT_DARK) : C_BG_PANEL);
             drawBorder(g, bx, by, bw, bh, canBuy ? (hov ? C_ACCENT_BRIGHT : C_ACCENT) : C_BORDER);
             String lbl = "Купить";
@@ -2014,7 +2116,7 @@ public final class ExodusCS2Screen extends Screen {
 
             int cardClipTop = Math.max(py, gy);
             int cardClipBot = Math.min(py + cardH, gy + gh);
-            if (!this.buyModalOpen && cardClipBot > cardClipTop && mx >= px && mx < px + cardW && my >= cardClipTop && my < cardClipBot) {
+            if (!isAnyModalOpen() && cardClipBot > cardClipTop && mx >= px && mx < px + cardW && my >= cardClipTop && my < cardClipBot) {
                 this.pendingItemTooltip = st;
             }
 
@@ -2055,12 +2157,6 @@ public final class ExodusCS2Screen extends Screen {
                     });
             fx += fw + 5;
         }
-        int searchW = Math.max(96, Math.min(180, (x + w - 10) - (fx + 4)));
-        this.searchBox.setX(x + w - 10 - searchW);
-        this.searchBox.setY(fy);
-        this.searchBox.setWidth(searchW);
-        this.searchBox.setHeight(17);
-
         String q = this.searchBox.getValue().trim().toLowerCase(Locale.ROOT);
         List<BuybackCatalog.BuybackOffer> list = new ArrayList<>();
         for (BuybackCatalog.BuybackOffer o : ClientCS2Cache.getBuybackOffers()) {
@@ -2073,6 +2169,35 @@ public final class ExodusCS2Screen extends Screen {
             }
             list.add(o);
         }
+        List<SellAllPreviewEntry> sellAllList = buildSellAllPreview(list);
+
+        boolean canSellAll = !sellAllList.isEmpty();
+        String sellAllLbl = canSellAll ? "Продать всё (" + sellAllList.size() + ")" : "Продать всё";
+        int sellAllW = this.font.width(sellAllLbl) + 14;
+        int searchW = Math.max(84, Math.min(156, (x + w - 10) - (fx + sellAllW + 10)));
+        int searchX = x + w - 10 - searchW;
+        int sellAllX = searchX - sellAllW - 6;
+
+        drawButton(g, sellAllX, fy, sellAllW, 17, sellAllLbl, mx, my,
+                canSellAll ? C_ACCENT_DARK : C_BG_CARD,
+                canSellAll ? C_ACCENT_HOV : C_BG_CARD,
+                canSellAll ? C_ACCENT : C_BORDER,
+                canSellAll ? C_ACCENT_BRIGHT : C_DIM,
+                canSellAll ? () -> openSellAllModal(sellAllList) : null);
+        if (!isAnyModalOpen() && mx >= sellAllX && mx < sellAllX + sellAllW && my >= fy && my < fy + 17) {
+            this.pendingTooltip = canSellAll
+                    ? List.of(
+                            Component.literal("§aПродать всё из текущего списка"),
+                            Component.literal("§7Доступно позиций: §e" + sellAllList.size()),
+                            Component.literal("§8Откроется окно подтверждения со списком")
+                    )
+                    : List.of(Component.literal("§7Нет предметов из списка в инвентаре"));
+        }
+
+        this.searchBox.setX(searchX);
+        this.searchBox.setY(fy);
+        this.searchBox.setWidth(searchW);
+        this.searchBox.setHeight(17);
 
         int gx = x + 10;
         int gy = y + 32;
@@ -2118,7 +2243,7 @@ public final class ExodusCS2Screen extends Screen {
             int bh = 18;
             int clipTop = Math.max(by, gy);
             int clipBot = Math.min(by + bh, gy + gh);
-            boolean hov = !this.buyModalOpen && mx >= bx && mx < bx + bw && my >= clipTop && my < clipBot;
+            boolean hov = !isAnyModalOpen() && mx >= bx && mx < bx + bw && my >= clipTop && my < clipBot;
             g.fill(bx, by, bx + bw, by + bh, canSell ? (hov ? C_ACCENT_HOV : C_ACCENT_DARK) : C_BG_PANEL);
             drawBorder(g, bx, by, bw, bh, canSell ? (hov ? C_ACCENT_BRIGHT : C_ACCENT) : C_BORDER);
             String lbl = "Продать";
@@ -2126,7 +2251,7 @@ public final class ExodusCS2Screen extends Screen {
 
             int cardClipTop = Math.max(py, gy);
             int cardClipBot = Math.min(py + cardH, gy + gh);
-            if (!this.buyModalOpen && cardClipBot > cardClipTop && mx >= px && mx < px + cardW && my >= cardClipTop && my < cardClipBot) {
+            if (!isAnyModalOpen() && cardClipBot > cardClipTop && mx >= px && mx < px + cardW && my >= cardClipTop && my < cardClipBot) {
                 this.pendingTooltip = List.of(
                         Component.literal("§f" + offer.nameRu() + " §7×" + offer.count()),
                         Component.literal("§7В инвентаре: " + (canSell ? "§a" : "§c") + have),
@@ -2265,6 +2390,183 @@ public final class ExodusCS2Screen extends Screen {
                 });
 
         // Clicking outside modal closes it (store backdrop hit first by NOT adding over modal)
+    }
+
+    private void renderSellAllModal(GuiGraphics g, int mx, int my) {
+        g.fill(0, 0, this.width, this.height, 0xBC05070B);
+
+        int mw = Math.min(this.width - 24, 348);
+        int mh = Math.min(this.height - 24, 248);
+        int mx0 = (this.width - mw) / 2;
+        int my0 = (this.height - mh) / 2;
+
+        g.fill(mx0, my0, mx0 + mw, my0 + mh, C_BG_WINDOW);
+        g.fill(mx0, my0, mx0 + mw, my0 + 2, C_ACCENT);
+        drawBorder(g, mx0, my0, mw, mh, C_ACCENT);
+
+        drawModalButton(g, mx0 + mw - 24, my0 + 8, 16, 16, "×", mx, my,
+                C_BG_CARD, C_RED_DARK, C_BORDER, C_MUTED, this::closeSellAllModal);
+
+        g.drawString(this.font, "Подтверждение продажи", mx0 + 12, my0 + 10, C_TEXT, false);
+        g.drawString(this.font, trimToWidth("Будут проданы отмеченные предметы (клик — снять/выбрать):", mw - 44),
+                mx0 + 12, my0 + 22, C_MUTED, false);
+
+        int listX = mx0 + 12;
+        int listY = my0 + 38;
+        int listW = mw - 24;
+        int listH = Math.max(40, mh - 114);
+        g.fill(listX, listY, listX + listW, listY + listH, C_BG_PANEL);
+        drawBorder(g, listX, listY, listW, listH, C_BORDER);
+
+        int rowH = 22;
+        int rowGap = 2;
+        int stepH = rowH + rowGap;
+        int innerY = listY + 2;
+        int innerH = listH - 4;
+        int totalH = this.sellAllEntries.size() * stepH - (this.sellAllEntries.isEmpty() ? 0 : rowGap);
+        int maxScroll = Math.max(0, totalH - innerH);
+        this.sellAllModalScroll = Math.max(0.0, Math.min(maxScroll, this.sellAllModalScroll));
+
+        int scLeft = listX + 1;
+        int scTop = listY + 1;
+        int scRight = listX + listW - 1;
+        int scBot = listY + listH - 1;
+        int rowW = listW - (maxScroll > 0 ? 10 : 4);
+
+        g.enableScissor(scLeft, scTop, scRight, scBot);
+        for (int i = 0; i < this.sellAllEntries.size(); i++) {
+            SellAllPreviewEntry e = this.sellAllEntries.get(i);
+            int ry = innerY + i * stepH - (int) this.sellAllModalScroll;
+            if (ry + rowH < scTop || ry > scBot) continue;
+
+            int rx = listX + 2;
+            int clipTop = Math.max(ry, scTop);
+            int clipBot = Math.min(ry + rowH, scBot);
+            boolean hov = clipBot > clipTop && mx >= rx && mx < rx + rowW && my >= clipTop && my < clipBot;
+
+            g.fill(rx, ry, rx + rowW, ry + rowH, hov ? C_BG_CARD_HOV : (e.selected ? C_BG_CARD : C_BG_WINDOW));
+            g.fill(rx, ry, rx + 2, ry + rowH, e.selected ? C_ACCENT : C_BORDER);
+            drawBorder(g, rx, ry, rowW, rowH, hov ? C_ACCENT_BRIGHT : (e.selected ? C_BORDER_STRONG : C_BORDER));
+
+            // 11x11 checkbox
+            int cbX = rx + 6;
+            int cbY = ry + 5;
+            g.fill(cbX, cbY, cbX + 11, cbY + 11, e.selected ? C_ACCENT_DARK : C_BG_PANEL);
+            drawBorder(g, cbX, cbY, 11, 11, e.selected ? C_ACCENT : C_BORDER_STRONG);
+            if (e.selected) {
+                g.drawString(this.font, "✓", cbX + 2, cbY + 2, C_ACCENT_BRIGHT, false);
+            }
+
+            // Item icon
+            drawScaledItem(g, e.icon, rx + 21.0f, ry + 4.5f, 0.82f);
+
+            // Right-aligned reward
+            String rewTxt = "+" + e.rewardTotal;
+            int rewW = this.font.width(rewTxt);
+            int rewX = rx + rowW - 6 - rewW;
+            drawCoinIcon(g, e.coinKey, rewX - 13.0f, ry + 5.0f, 0.72f);
+            g.drawString(this.font, rewTxt, rewX, ry + 7, e.selected ? coinColor(e.coinKey) : C_DIM, false);
+
+            // Name & exact quantity
+            String leftTxt = e.nameRu + " §e×" + e.sellItems;
+            int maxNameW = Math.max(20, (rewX - 18) - (rx + 38));
+            g.drawString(this.font, trimToWidth(leftTxt, maxNameW), rx + 38, ry + 7, e.selected ? C_TEXT : C_DIM, false);
+
+            if (clipBot > clipTop) {
+                this.modalHits.add(new HitRect(rx, clipTop, rowW, clipBot - clipTop, () -> {
+                    e.selected = !e.selected;
+                    playClick();
+                }));
+            }
+        }
+        g.disableScissor();
+
+        // Thin scrollbar thumb
+        if (maxScroll > 0) {
+            int barX = listX + listW - 6;
+            int trackH = listH - 4;
+            g.fill(barX, listY + 2, barX + 3, listY + listH - 2, C_BG_WINDOW);
+            int thumbH = Math.max(16, (int) Math.round(trackH * (innerH / (double) Math.max(1, totalH))));
+            int thumbY = listY + 2 + (int) Math.round((trackH - thumbH) * (this.sellAllModalScroll / maxScroll));
+            g.fill(barX, thumbY, barX + 3, thumbY + thumbH, C_ACCENT);
+        }
+
+        // Totals over selected entries
+        int selOffers = 0;
+        int selItems = 0;
+        int cCommon = 0, cRare = 0, cLeg = 0, cMythic = 0;
+        for (SellAllPreviewEntry e : this.sellAllEntries) {
+            if (!e.selected) continue;
+            selOffers++;
+            selItems += e.sellItems;
+            if (PlayerCS2Data.VCOIN_COMMON.equals(e.coinKey)) cCommon += e.rewardTotal;
+            else if (PlayerCS2Data.VCOIN_RARE.equals(e.coinKey)) cRare += e.rewardTotal;
+            else if (PlayerCS2Data.VCOIN_LEGENDARY.equals(e.coinKey)) cLeg += e.rewardTotal;
+            else if (PlayerCS2Data.VCOIN_MYTHIC.equals(e.coinKey)) cMythic += e.rewardTotal;
+        }
+        boolean allSelected = !this.sellAllEntries.isEmpty() && selOffers == this.sellAllEntries.size();
+
+        int sumY = listY + listH + 6;
+        int sumH = 34;
+        g.fill(mx0 + 12, sumY, mx0 + mw - 12, sumY + sumH, C_BG_PANEL);
+        drawBorder(g, mx0 + 12, sumY, mw - 24, sumH, C_BORDER);
+
+        g.drawString(this.font, "Позиций: §a" + selOffers + " §7(предм.: §e" + selItems + "§7)", mx0 + 20, sumY + 5, C_TEXT, false);
+        String toggleLbl = allSelected ? "Снять все" : "Выбрать все";
+        int toggleW = this.font.width(toggleLbl) + 12;
+        drawModalButton(g, mx0 + mw - 18 - toggleW, sumY + 3, toggleW, 13, toggleLbl, mx, my,
+                C_BG_CARD, C_BG_CARD_HOV, C_BORDER, C_MUTED, () -> {
+                    boolean next = !allSelected;
+                    for (SellAllPreviewEntry e : this.sellAllEntries) {
+                        e.selected = next;
+                    }
+                    playClick();
+                });
+
+        int tx = mx0 + 20;
+        g.drawString(this.font, "Итого:", tx, sumY + 20, C_MUTED, false);
+        tx += this.font.width("Итого: ");
+        String[] rKeys = {PlayerCS2Data.VCOIN_COMMON, PlayerCS2Data.VCOIN_RARE, PlayerCS2Data.VCOIN_LEGENDARY, PlayerCS2Data.VCOIN_MYTHIC};
+        int[] rVals = {cCommon, cRare, cLeg, cMythic};
+        boolean anyReward = false;
+        for (int i = 0; i < rKeys.length; i++) {
+            if (rVals[i] <= 0) continue;
+            anyReward = true;
+            drawCoinIcon(g, rKeys[i], tx, sumY + 18.0f, 0.72f);
+            String rt = "+" + rVals[i];
+            g.drawString(this.font, rt, tx + 13, sumY + 20, coinColor(rKeys[i]), false);
+            tx += 13 + this.font.width(rt) + 10;
+        }
+        if (!anyReward) {
+            g.drawString(this.font, "§8Ничего не выбрано", tx, sumY + 20, C_DIM, false);
+        }
+
+        int actY = my0 + mh - 28;
+        int confirmW = 168;
+        int cancelX = mx0 + 12 + confirmW + 8;
+        int cancelW = (mx0 + mw - 12) - cancelX;
+        boolean canConfirm = selOffers > 0;
+        drawModalButton(g, mx0 + 12, actY, confirmW, 20, "Подтвердить продажу", mx, my,
+                canConfirm ? C_ACCENT_DARK : C_BG_CARD,
+                canConfirm ? C_ACCENT_HOV : C_BG_CARD,
+                canConfirm ? C_ACCENT : C_BORDER,
+                canConfirm ? C_ACCENT_BRIGHT : C_DIM,
+                canConfirm ? () -> {
+                    List<String> ids = new ArrayList<>();
+                    for (SellAllPreviewEntry e : this.sellAllEntries) {
+                        if (e.selected) ids.add(e.offerId);
+                    }
+                    if (!ids.isEmpty()) {
+                        PacketDistributor.sendToServer(new ModNetworking.C2SSellAllBuybackPayload(ids));
+                    }
+                    playClick();
+                    closeSellAllModal();
+                } : null);
+        drawModalButton(g, cancelX, actY, cancelW, 20, "Отмена", mx, my,
+                C_BG_CARD, C_BG_CARD_HOV, C_BORDER, C_MUTED, () -> {
+                    playClick();
+                    closeSellAllModal();
+                });
     }
 
     private void drawModalButton(GuiGraphics g, int x, int y, int w, int h, String label, int mx, int my,
@@ -2444,7 +2746,13 @@ public final class ExodusCS2Screen extends Screen {
                 && ClientCS2Cache.getVirtualCoin(econ.serviceAirdrop().coinKey()) >= econ.serviceAirdrop().amount();
         String adSub;
         if (ClientCS2Cache.airdropActive) {
-            adSub = "Активен: [" + ClientCS2Cache.airdropX + ", " + ClientCS2Cache.airdropZ + "] • Волна " + ClientCS2Cache.airdropWave + "/3";
+            if (ClientCS2Cache.airdropUnlocked) {
+                adSub = "Разблокирован: [" + ClientCS2Cache.airdropX + ", " + ClientCS2Cache.airdropZ + "]";
+            } else if (ClientCS2Cache.airdropClearing) {
+                adSub = "Зачистка: [" + ClientCS2Cache.airdropX + ", " + ClientCS2Cache.airdropZ + "] • Волна " + ClientCS2Cache.airdropWave + "/3";
+            } else {
+                adSub = "Активен: [" + ClientCS2Cache.airdropX + ", " + ClientCS2Cache.airdropZ + "] • Волна " + ClientCS2Cache.airdropWave + "/3";
+            }
         } else if (adCd > 0) {
             adSub = "Перезарядка: " + formatMmSs(adCd);
         } else {
@@ -2456,16 +2764,16 @@ public final class ExodusCS2Screen extends Screen {
                     playClick();
                 });
 
-        // Right: Coin Conversion
+        // Right: Coin Conversion (Upgrades / Downgrades / Withdraw to items)
         int rx = x + leftW + gap;
         int rw = w - leftW - gap;
         g.fill(rx, y, rx + rw, y + h, C_BG_PANEL);
         drawBorder(g, rx, y, rw, h, C_BORDER);
-        g.drawString(this.font, "Конвертация монет", rx + 14, y + 14, C_TEXT, false);
+        g.drawString(this.font, "Конвертация монет", rx + 14, y + 12, C_TEXT, false);
         int invCoins = ClientCS2Cache.totalInventoryCoins();
         String depLbl = invCoins > 0 ? "+ Внести из инв. (" + invCoins + ")" : "В инв: 0";
         int depW = this.font.width(depLbl) + 12;
-        drawButton(g, rx + rw - depW - 14, y + 10, depW, 16, depLbl, mx, my,
+        drawButton(g, rx + rw - depW - 14, y + 9, depW, 16, depLbl, mx, my,
                 invCoins > 0 ? C_ACCENT_DARK : C_BG_CARD,
                 invCoins > 0 ? C_ACCENT_HOV : C_BG_CARD,
                 invCoins > 0 ? C_ACCENT : C_BORDER,
@@ -2475,34 +2783,168 @@ public final class ExodusCS2Screen extends Screen {
                     playClick();
                 } : null);
 
-        String[] upIds = {"upgrade_common", "upgrade_rare", "upgrade_leg"};
-        String[] fromKeys = {PlayerCS2Data.VCOIN_COMMON, PlayerCS2Data.VCOIN_RARE, PlayerCS2Data.VCOIN_LEGENDARY};
-        String[] toKeys = {PlayerCS2Data.VCOIN_RARE, PlayerCS2Data.VCOIN_LEGENDARY, PlayerCS2Data.VCOIN_MYTHIC};
-        int[] fromCosts = {econ.upgradeCommonToRare(), econ.upgradeRareToLegendary(), econ.upgradeLegendaryToMythic()};
-        boolean[] upCan = {
-                ClientCS2Cache.vCoinCommon >= fromCosts[0],
-                ClientCS2Cache.vCoinRare >= fromCosts[1],
-                ClientCS2Cache.vCoinLegendary >= fromCosts[2]
-        };
-
-        int uy = y + 36;
-        for (int i = 0; i < 3; i++) {
-            g.fill(rx + 14, uy, rx + rw - 14, uy + 52, C_BG_CARD);
-            drawBorder(g, rx + 14, uy, rw - 28, 52, C_BORDER);
-            drawCoinIcon(g, fromKeys[i], rx + 22, uy + 18.0f, 1.0f);
-            String txt = PlayerCS2Data.formatCoinsRu(fromKeys[i], fromCosts[i]) + "  §7→  " + PlayerCS2Data.formatCoinsRu(toKeys[i], 1);
-            g.drawString(this.font, trimToWidth(txt, rw - 140), rx + 44, uy + 22, coinColor(toKeys[i]), false);
-            String id = upIds[i];
-            drawButton(g, rx + rw - 88, uy + 16, 64, 20, "Обменять", mx, my,
-                    upCan[i] ? C_ACCENT_DARK : C_BG_PANEL,
-                    upCan[i] ? C_ACCENT_HOV : C_BG_PANEL,
-                    upCan[i] ? C_ACCENT : C_BORDER,
-                    upCan[i] ? C_ACCENT_BRIGHT : C_DIM,
-                    upCan[i] ? () -> {
-                        PacketDistributor.sendToServer(new ModNetworking.C2SBuyShopItemPayload(id, 1));
+        String[] modes = {"Повышение ↑", "Размен ↓", "В предметы"};
+        int mxChip = rx + 14;
+        int myChip = y + 31;
+        for (int i = 0; i < modes.length; i++) {
+            int mi = i;
+            int mwChip = this.font.width(modes[i]) + 14;
+            boolean act = this.coinConvMode == i;
+            drawButton(g, mxChip, myChip, mwChip, 16, modes[i], mx, my,
+                    act ? C_BG_SELECTED : C_BG_CARD, C_BG_CARD_HOV,
+                    act ? C_ACCENT : C_BORDER, act ? C_ACCENT_BRIGHT : C_MUTED, () -> {
+                        if (this.coinConvMode != mi) {
+                            this.coinConvMode = mi;
+                            this.coinConvScroll = 0;
+                        }
                         playClick();
-                    } : null);
-            uy += 62;
+                    });
+            mxChip += mwChip + 5;
+        }
+
+        int upCR = econ.upgradeCommonToRare();
+        int upRL = econ.upgradeRareToLegendary();
+        int upLM = econ.upgradeLegendaryToMythic();
+        int dnCR = ShopManager.downgradeRareToCommon(econ);
+        int dnRL = ShopManager.downgradeLegToRare(econ);
+        int dnLM = ShopManager.downgradeMythicToLeg(econ);
+
+        List<CoinConvOption> opts = new ArrayList<>();
+        if (this.coinConvMode == 0) {
+            opts.add(new CoinConvOption("upgrade_common", PlayerCS2Data.VCOIN_COMMON, upCR, PlayerCS2Data.VCOIN_RARE, 1, false));
+            opts.add(new CoinConvOption("upgrade_rare", PlayerCS2Data.VCOIN_RARE, upRL, PlayerCS2Data.VCOIN_LEGENDARY, 1, false));
+            opts.add(new CoinConvOption("upgrade_leg", PlayerCS2Data.VCOIN_LEGENDARY, upLM, PlayerCS2Data.VCOIN_MYTHIC, 1, false));
+            opts.add(new CoinConvOption("upgrade_common_leg", PlayerCS2Data.VCOIN_COMMON, upCR * upRL, PlayerCS2Data.VCOIN_LEGENDARY, 1, false));
+            opts.add(new CoinConvOption("upgrade_rare_mythic", PlayerCS2Data.VCOIN_RARE, upRL * upLM, PlayerCS2Data.VCOIN_MYTHIC, 1, false));
+            opts.add(new CoinConvOption("upgrade_common_mythic", PlayerCS2Data.VCOIN_COMMON, upCR * upRL * upLM, PlayerCS2Data.VCOIN_MYTHIC, 1, false));
+        } else if (this.coinConvMode == 1) {
+            opts.add(new CoinConvOption("downgrade_rare", PlayerCS2Data.VCOIN_RARE, 1, PlayerCS2Data.VCOIN_COMMON, dnCR, false));
+            opts.add(new CoinConvOption("downgrade_leg", PlayerCS2Data.VCOIN_LEGENDARY, 1, PlayerCS2Data.VCOIN_RARE, dnRL, false));
+            opts.add(new CoinConvOption("downgrade_mythic", PlayerCS2Data.VCOIN_MYTHIC, 1, PlayerCS2Data.VCOIN_LEGENDARY, dnLM, false));
+            opts.add(new CoinConvOption("downgrade_leg_common", PlayerCS2Data.VCOIN_LEGENDARY, 1, PlayerCS2Data.VCOIN_COMMON, dnRL * dnCR, false));
+            opts.add(new CoinConvOption("downgrade_mythic_rare", PlayerCS2Data.VCOIN_MYTHIC, 1, PlayerCS2Data.VCOIN_RARE, dnLM * dnRL, false));
+            opts.add(new CoinConvOption("downgrade_mythic_common", PlayerCS2Data.VCOIN_MYTHIC, 1, PlayerCS2Data.VCOIN_COMMON, dnLM * dnRL * dnCR, false));
+        } else {
+            opts.add(new CoinConvOption("withdraw_common", PlayerCS2Data.VCOIN_COMMON, 1, PlayerCS2Data.VCOIN_COMMON, 1, true));
+            opts.add(new CoinConvOption("withdraw_rare", PlayerCS2Data.VCOIN_RARE, 1, PlayerCS2Data.VCOIN_RARE, 1, true));
+            opts.add(new CoinConvOption("withdraw_leg", PlayerCS2Data.VCOIN_LEGENDARY, 1, PlayerCS2Data.VCOIN_LEGENDARY, 1, true));
+            opts.add(new CoinConvOption("withdraw_mythic", PlayerCS2Data.VCOIN_MYTHIC, 1, PlayerCS2Data.VCOIN_MYTHIC, 1, true));
+        }
+
+        int listX = rx + 14;
+        int listY = y + 52;
+        int listW = rw - 28;
+        int listH = Math.max(40, h - 60);
+        int cardH = 38;
+        int cGap = 5;
+        int totalListH = opts.size() * (cardH + cGap) - (opts.isEmpty() ? 0 : cGap);
+        int maxScroll = Math.max(0, totalListH - listH);
+        this.coinConvScroll = Math.max(0.0, Math.min(maxScroll, this.coinConvScroll));
+        int cardW = listW - (maxScroll > 0 ? 6 : 0);
+
+        g.enableScissor(listX, listY, listX + listW, listY + listH);
+        for (int i = 0; i < opts.size(); i++) {
+            CoinConvOption opt = opts.get(i);
+            int cy = listY + i * (cardH + cGap) - (int) this.coinConvScroll;
+            if (cy + cardH < listY || cy > listY + listH) continue;
+
+            int have = ClientCS2Cache.getVirtualCoin(opt.fromKey());
+            int maxTrades = opt.withdraw()
+                    ? Math.min(64, have)
+                    : Math.min(1000, have / Math.max(1, opt.fromCost()));
+
+            g.fill(listX, cy, listX + cardW, cy + cardH, C_BG_CARD);
+            g.fill(listX, cy, listX + 2, cy + cardH, maxTrades > 0 ? C_ACCENT : coinColor(opt.toKey()));
+            drawBorder(g, listX, cy, cardW, cardH, C_BORDER);
+
+            // Top line: rate expression with coin icons
+            int tx = listX + 8;
+            drawCoinIcon(g, opt.fromKey(), tx, cy + 5.5f, 0.72f);
+            tx += 14;
+            if (opt.withdraw()) {
+                String head = opt.fromCost() + " " + shortCoinRu(opt.fromKey()) + " §7→ §fв инвентарь";
+                g.drawString(this.font, trimToWidth(head, cardW - 118), tx, cy + 7, coinColor(opt.fromKey()), false);
+            } else {
+                String fromTxt = opt.fromCost() + " " + shortCoinRu(opt.fromKey()) + " §7→ ";
+                g.drawString(this.font, fromTxt, tx, cy + 7, coinColor(opt.fromKey()), false);
+                tx += this.font.width(fromTxt);
+                drawCoinIcon(g, opt.toKey(), tx, cy + 5.5f, 0.72f);
+                tx += 14;
+                String toTxt = opt.toGain() + " " + shortCoinRu(opt.toKey());
+                g.drawString(this.font, trimToWidth(toTxt, Math.max(12, (listX + cardW - 98) - tx)), tx, cy + 7, coinColor(opt.toKey()), false);
+            }
+
+            // Bottom line: availability / balance
+            String subTxt;
+            if (opt.withdraw()) {
+                subTxt = have > 0 ? "§aНа балансе: " + have : "§8На балансе: 0";
+            } else {
+                subTxt = maxTrades > 0 ? "§aДоступно: ×" + maxTrades : "§8Недостаточно монет";
+            }
+            g.drawString(this.font, trimToWidth(subTxt, cardW - 108), listX + 8, cy + 22, C_MUTED, false);
+
+            // Right compact batch buttons: ×1, ×5, Все (clipped!)
+            int by = cy + (cardH - 18) / 2;
+            int bh = 18;
+            int clipTop = Math.max(by, listY);
+            int clipBot = Math.min(by + bh, listY + listH);
+            int allX = listX + cardW - 38;
+            int x5X = allX - 27;
+            int x1X = x5X - 27;
+            String[] bLabels = {"×1", "×5", "Все"};
+            int[] bXs = {x1X, x5X, allX};
+            int[] bWs = {24, 24, 32};
+            int[] bQtys = {1, 5, Math.max(1, maxTrades)};
+            boolean[] bCan = {maxTrades >= 1, maxTrades >= 5, maxTrades >= 1};
+
+            for (int b = 0; b < 3; b++) {
+                int bx = bXs[b];
+                int bw = bWs[b];
+                boolean can = bCan[b];
+                int sendQty = bQtys[b];
+                boolean hov = !isAnyModalOpen() && clipBot > clipTop && mx >= bx && mx < bx + bw && my >= clipTop && my < clipBot;
+                g.fill(bx, by, bx + bw, by + bh, can ? (hov ? C_ACCENT_HOV : C_ACCENT_DARK) : C_BG_PANEL);
+                drawBorder(g, bx, by, bw, bh, can ? (hov ? C_ACCENT_BRIGHT : C_ACCENT) : C_BORDER);
+                g.drawString(this.font, bLabels[b], bx + (bw - this.font.width(bLabels[b])) / 2, by + 5,
+                        can ? C_ACCENT_BRIGHT : C_DIM, false);
+                if (can && clipBot > clipTop) {
+                    String id = opt.id();
+                    this.clippedHits.add(new HitRect(bx, clipTop, bw, clipBot - clipTop, () -> {
+                        PacketDistributor.sendToServer(new ModNetworking.C2SBuyShopItemPayload(id, sendQty));
+                        playClick();
+                    }));
+                }
+            }
+
+            // Card hover tooltip
+            int cardClipTop = Math.max(cy, listY);
+            int cardClipBot = Math.min(cy + cardH, listY + listH);
+            if (!isAnyModalOpen() && cardClipBot > cardClipTop && mx >= listX && mx < listX + cardW && my >= cardClipTop && my < cardClipBot) {
+                if (opt.withdraw()) {
+                    this.pendingTooltip = List.of(
+                            Component.literal("§fВывод монет в инвентарь"),
+                            Component.literal("§7Монета: §e" + PlayerCS2Data.coinNameFull(opt.fromKey())),
+                            Component.literal("§7На балансе: §a" + have),
+                            Component.literal("§8До 64 шт. за один клик (1:1)")
+                    );
+                } else {
+                    this.pendingTooltip = List.of(
+                            Component.literal("§fКурс: §e" + PlayerCS2Data.formatCoinsRu(opt.fromKey(), opt.fromCost())
+                                    + " §7→ §a" + PlayerCS2Data.formatCoinsRu(opt.toKey(), opt.toGain())),
+                            Component.literal("§7На балансе: §e" + PlayerCS2Data.formatCoinsRu(opt.fromKey(), have)),
+                            Component.literal("§7Доступно обменов: " + (maxTrades > 0 ? "§a×" + maxTrades : "§c0"))
+                    );
+                }
+            }
+        }
+        g.disableScissor();
+
+        if (maxScroll > 0) {
+            int barX = listX + listW - 3;
+            g.fill(barX, listY, barX + 3, listY + listH, C_BG_WINDOW);
+            int thumbH = Math.max(16, (int) Math.round(listH * (listH / (double) Math.max(1, totalListH))));
+            int thumbY = listY + (int) Math.round((listH - thumbH) * (this.coinConvScroll / maxScroll));
+            g.fill(barX, thumbY, barX + 3, thumbY + thumbH, C_ACCENT);
         }
     }
 
@@ -2738,6 +3180,24 @@ public final class ExodusCS2Screen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (this.sellAllModalOpen) {
+            if (button != 0) return true;
+            for (int i = this.modalHits.size() - 1; i >= 0; i--) {
+                HitRect h = this.modalHits.get(i);
+                if (h.contains(mx, my)) {
+                    h.action().run();
+                    return true;
+                }
+            }
+            int mw = Math.min(this.width - 24, 348);
+            int mh = Math.min(this.height - 24, 248);
+            int mx0 = (this.width - mw) / 2;
+            int my0 = (this.height - mh) / 2;
+            if (mx < mx0 || mx >= mx0 + mw || my < my0 || my >= my0 + mh) {
+                closeSellAllModal();
+            }
+            return true;
+        }
         if (this.buyModalOpen) {
             if (button != 0) return true;
             for (int i = this.modalHits.size() - 1; i >= 0; i--) {
@@ -2794,12 +3254,20 @@ public final class ExodusCS2Screen extends Screen {
             closeBuyModal();
             return true;
         }
+        if (this.sellAllModalOpen && keyCode == 256) {
+            closeSellAllModal();
+            return true;
+        }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
         if (this.buyModalOpen) return true;
+        if (this.sellAllModalOpen) {
+            this.sellAllModalScroll -= scrollY * 24.0;
+            return true;
+        }
         if (this.activeTab == 0) {
             if (this.podium.isInBounds(mx, my)) {
                 this.podium.onMouseScrolled(scrollY);
@@ -2830,6 +3298,12 @@ public final class ExodusCS2Screen extends Screen {
         } else if (this.activeTab == 4 && this.shopSubTab == 4) {
             this.buybackScroll -= scrollY * 32.0;
             return true;
+        } else if (this.activeTab == 4 && this.shopSubTab == 6) {
+            int rightStart = this.bodyX + (this.bodyW - 10) / 2 + 10;
+            if (mx >= rightStart) {
+                this.coinConvScroll -= scrollY * 26.0;
+                return true;
+            }
         } else if (this.activeTab == 5 && this.statsSubTab == 0) {
             this.statsScroll -= scrollY * 26.0;
             return true;

@@ -103,6 +103,7 @@ public final class ClientCS2Cache {
     public static int airdropZ = 0;
     public static int airdropWave = 0;
     public static boolean airdropUnlocked = false;
+    public static boolean airdropClearing = false;
     public static int airdropGuardsLeft = 0;
     public static int airdropSecLeftSynced = 0;
     public static int airdropCallCdSynced = 0;
@@ -429,6 +430,7 @@ public final class ClientCS2Cache {
             airdropZ = 0;
             airdropWave = 0;
             airdropUnlocked = false;
+            airdropClearing = false;
             airdropGuardsLeft = 0;
             airdropSecLeftSynced = 0;
             airdropCallCdSynced = 0;
@@ -440,6 +442,7 @@ public final class ClientCS2Cache {
                 airdropZ = getInt(ad, "z");
                 airdropWave = getInt(ad, "wave");
                 airdropUnlocked = ad.has("unlocked") && ad.get("unlocked").getAsBoolean();
+                airdropClearing = ad.has("clearing") && ad.get("clearing").getAsBoolean();
                 airdropGuardsLeft = getInt(ad, "guardsLeft");
                 airdropSecLeftSynced = getInt(ad, "secLeft");
                 airdropCallCdSynced = getInt(ad, "callCooldownSec");
