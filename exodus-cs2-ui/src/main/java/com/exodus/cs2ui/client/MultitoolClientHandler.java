@@ -3,6 +3,7 @@ package com.exodus.cs2ui.client;
 import com.exodus.cs2ui.multitool.MultitoolAreaCalculator;
 import com.exodus.cs2ui.multitool.MultitoolConfig;
 import com.exodus.cs2ui.multitool.MultitoolItem;
+import com.exodus.cs2ui.multitool.MultitoolTier;
 import com.exodus.cs2ui.multitool.TreecapitatorEngine;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -210,12 +211,26 @@ public final class MultitoolClientHandler {
         int treeColor = treeOn ? 0xFF4ADE80 : 0xFF64748B;
 
         String line1Left = areaText + "  ";
+        StringBuilder badges = new StringBuilder();
+        if (cfg.silkTouchEnabled()) {
+            badges.append(" ").append(Component.translatable("hud.exodus_cs2_ui.multitool.silk").getString());
+        } else if (tool.getMultitoolTier() == MultitoolTier.NETHERITE && cfg.autoSmeltEnabled()) {
+            badges.append(" ").append(Component.translatable("hud.exodus_cs2_ui.multitool.smelt").getString());
+        }
+        if (cfg.directPickupEnabled()) {
+            badges.append(" ").append(Component.translatable("hud.exodus_cs2_ui.multitool.pickup").getString());
+        }
+        if (cfg.trashFilterEnabled() && cfg.trashMask() != 0) {
+            badges.append(" ").append(Component.translatable("hud.exodus_cs2_ui.multitool.trash").getString());
+        }
+        String badgeStr = badges.toString();
+
         String line2 = "[" + ExodusCS2Client.shortKey(KEY_MULTITOOL_RADIAL) + "] "
                 + Component.translatable("hud.exodus_cs2_ui.multitool.menu").getString()
                 + "  [" + ExodusCS2Client.shortKey(KEY_MULTITOOL_SETTINGS) + "] "
                 + Component.translatable("hud.exodus_cs2_ui.multitool.settings").getString();
 
-        int w1 = mc.font.width(line1Left) + mc.font.width(treeText);
+        int w1 = mc.font.width(line1Left) + mc.font.width(treeText) + mc.font.width(badgeStr);
         int w2 = mc.font.width(line2);
         int boxW = Math.max(w1, w2) + 12;
         int boxH = 26;
@@ -230,8 +245,29 @@ public final class MultitoolClientHandler {
 
         g.fill(x - 1, y - 1, x + boxW + 1, y + boxH + 1, 0x99334155);
         g.fill(x, y, x + boxW, y + boxH, 0xBB0D1219);
-        g.drawString(mc.font, line1Left, x + 6, y + 4, areaColor, true);
-        g.drawString(mc.font, treeText, x + 6 + mc.font.width(line1Left), y + 4, treeColor, true);
+        int cx = x + 6;
+        g.drawString(mc.font, line1Left, cx, y + 4, areaColor, true);
+        cx += mc.font.width(line1Left);
+        g.drawString(mc.font, treeText, cx, y + 4, treeColor, true);
+        cx += mc.font.width(treeText);
+        if (cfg.silkTouchEnabled()) {
+            String b = " " + Component.translatable("hud.exodus_cs2_ui.multitool.silk").getString();
+            g.drawString(mc.font, b, cx, y + 4, 0xFFC084FC, true);
+            cx += mc.font.width(b);
+        } else if (tool.getMultitoolTier() == MultitoolTier.NETHERITE && cfg.autoSmeltEnabled()) {
+            String b = " " + Component.translatable("hud.exodus_cs2_ui.multitool.smelt").getString();
+            g.drawString(mc.font, b, cx, y + 4, 0xFFFB923C, true);
+            cx += mc.font.width(b);
+        }
+        if (cfg.directPickupEnabled()) {
+            String b = " " + Component.translatable("hud.exodus_cs2_ui.multitool.pickup").getString();
+            g.drawString(mc.font, b, cx, y + 4, 0xFF38BDF8, true);
+            cx += mc.font.width(b);
+        }
+        if (cfg.trashFilterEnabled() && cfg.trashMask() != 0) {
+            String b = " " + Component.translatable("hud.exodus_cs2_ui.multitool.trash").getString();
+            g.drawString(mc.font, b, cx, y + 4, 0xFFF87171, true);
+        }
         g.drawString(mc.font, line2, x + 6, y + 14, 0xFF94A3B8, false);
     }
 }

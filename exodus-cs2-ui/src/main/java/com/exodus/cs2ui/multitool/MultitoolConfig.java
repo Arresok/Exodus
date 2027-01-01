@@ -15,7 +15,12 @@ public record MultitoolConfig(
         boolean breakLeaves,
         boolean chopWholeTree,
         int maxLogs,
-        boolean autoReplant
+        boolean autoReplant,
+        boolean silkTouchEnabled,
+        boolean directPickupEnabled,
+        boolean autoSmeltEnabled,
+        boolean trashFilterEnabled,
+        int trashMask
 ) {
     public enum AreaPreset {
         ONE_BY_ONE(1, 1, 1, "1×1"),
@@ -58,7 +63,12 @@ public record MultitoolConfig(
             Codec.BOOL.optionalFieldOf("break_leaves", true).forGetter(MultitoolConfig::breakLeaves),
             Codec.BOOL.optionalFieldOf("chop_whole_tree", true).forGetter(MultitoolConfig::chopWholeTree),
             Codec.INT.optionalFieldOf("max_logs", 64).forGetter(MultitoolConfig::maxLogs),
-            Codec.BOOL.optionalFieldOf("auto_replant", true).forGetter(MultitoolConfig::autoReplant)
+            Codec.BOOL.optionalFieldOf("auto_replant", true).forGetter(MultitoolConfig::autoReplant),
+            Codec.BOOL.optionalFieldOf("silk_touch", false).forGetter(MultitoolConfig::silkTouchEnabled),
+            Codec.BOOL.optionalFieldOf("direct_pickup", false).forGetter(MultitoolConfig::directPickupEnabled),
+            Codec.BOOL.optionalFieldOf("auto_smelt", false).forGetter(MultitoolConfig::autoSmeltEnabled),
+            Codec.BOOL.optionalFieldOf("trash_filter_enabled", false).forGetter(MultitoolConfig::trashFilterEnabled),
+            Codec.INT.optionalFieldOf("trash_mask", 0).forGetter(MultitoolConfig::trashMask)
     ).apply(instance, MultitoolConfig::new));
 
     public static final StreamCodec<ByteBuf, MultitoolConfig> STREAM_CODEC = StreamCodec.of(
@@ -67,20 +77,26 @@ public record MultitoolConfig(
                 VarInt.write(buf, cfg.height);
                 VarInt.write(buf, cfg.depth);
                 VarInt.write(buf, cfg.maxLogs);
+                VarInt.write(buf, cfg.trashMask);
                 int flags = 0;
                 if (cfg.bottomAligned) flags |= 1;
                 if (cfg.treecapitatorEnabled) flags |= 1 << 1;
                 if (cfg.breakLeaves) flags |= 1 << 2;
                 if (cfg.chopWholeTree) flags |= 1 << 3;
                 if (cfg.autoReplant) flags |= 1 << 4;
-                buf.writeByte(flags);
+                if (cfg.silkTouchEnabled) flags |= 1 << 5;
+                if (cfg.directPickupEnabled) flags |= 1 << 6;
+                if (cfg.autoSmeltEnabled) flags |= 1 << 7;
+                if (cfg.trashFilterEnabled) flags |= 1 << 8;
+                buf.writeShort(flags);
             },
             buf -> {
                 int width = VarInt.read(buf);
                 int height = VarInt.read(buf);
                 int depth = VarInt.read(buf);
                 int maxLogs = VarInt.read(buf);
-                int flags = buf.readUnsignedByte();
+                int trashMask = VarInt.read(buf);
+                int flags = buf.readUnsignedShort();
                 return new MultitoolConfig(
                         width,
                         height,
@@ -90,7 +106,12 @@ public record MultitoolConfig(
                         (flags & (1 << 2)) != 0,
                         (flags & (1 << 3)) != 0,
                         maxLogs,
-                        (flags & (1 << 4)) != 0
+                        (flags & (1 << 4)) != 0,
+                        (flags & (1 << 5)) != 0,
+                        (flags & (1 << 6)) != 0,
+                        (flags & (1 << 7)) != 0,
+                        (flags & (1 << 8)) != 0,
+                        trashMask
                 );
             }
     );
@@ -103,7 +124,12 @@ public record MultitoolConfig(
                 true,
                 true,
                 tier.getMaxTreeLogs(),
-                true
+                true,
+                false,
+                false,
+                false,
+                false,
+                0
         );
     }
 
@@ -112,6 +138,8 @@ public record MultitoolConfig(
         int h = clamp(height, 1, tier.getMaxHeight());
         int d = clamp(depth, 1, tier.getMaxDepth());
         int logs = clamp(maxLogs, 16, Math.max(16, tier.getMaxTreeLogs()));
+        boolean safeAutoSmelt = autoSmeltEnabled && tier == MultitoolTier.NETHERITE && !silkTouchEnabled;
+        int safeTrashMask = trashMask & 0xFF;
         return new MultitoolConfig(
                 w, h, d,
                 bottomAligned,
@@ -119,7 +147,12 @@ public record MultitoolConfig(
                 breakLeaves,
                 chopWholeTree,
                 logs,
-                autoReplant
+                autoReplant,
+                silkTouchEnabled,
+                directPickupEnabled,
+                safeAutoSmelt,
+                trashFilterEnabled,
+                safeTrashMask
         );
     }
 
@@ -135,7 +168,8 @@ public record MultitoolConfig(
     }
 
     public MultitoolConfig withArea(int w, int h, int d) {
-        return new MultitoolConfig(w, h, d, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant);
+        return new MultitoolConfig(w, h, d, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, trashMask);
     }
 
     public MultitoolConfig withPreset(AreaPreset preset) {
@@ -143,27 +177,64 @@ public record MultitoolConfig(
     }
 
     public MultitoolConfig withBottomAligned(boolean value) {
-        return new MultitoolConfig(width, height, depth, value, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant);
+        return new MultitoolConfig(width, height, depth, value, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, trashMask);
     }
 
     public MultitoolConfig withTreecapitatorEnabled(boolean value) {
-        return new MultitoolConfig(width, height, depth, bottomAligned, value, breakLeaves, chopWholeTree, maxLogs, autoReplant);
+        return new MultitoolConfig(width, height, depth, bottomAligned, value, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, trashMask);
     }
 
     public MultitoolConfig withBreakLeaves(boolean value) {
-        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, value, chopWholeTree, maxLogs, autoReplant);
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, value, chopWholeTree, maxLogs, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, trashMask);
     }
 
     public MultitoolConfig withChopWholeTree(boolean value) {
-        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, value, maxLogs, autoReplant);
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, value, maxLogs, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, trashMask);
     }
 
     public MultitoolConfig withMaxLogs(int value) {
-        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, value, autoReplant);
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, value, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, trashMask);
     }
 
     public MultitoolConfig withAutoReplant(boolean value) {
-        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, value);
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, value,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, trashMask);
+    }
+
+    public MultitoolConfig withSilkTouchEnabled(boolean value) {
+        boolean nextSmelt = value ? false : autoSmeltEnabled;
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                value, directPickupEnabled, nextSmelt, trashFilterEnabled, trashMask);
+    }
+
+    public MultitoolConfig withDirectPickupEnabled(boolean value) {
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                silkTouchEnabled, value, autoSmeltEnabled, trashFilterEnabled, trashMask);
+    }
+
+    public MultitoolConfig withAutoSmeltEnabled(boolean value) {
+        boolean nextSilk = value ? false : silkTouchEnabled;
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                nextSilk, directPickupEnabled, value, trashFilterEnabled, trashMask);
+    }
+
+    public MultitoolConfig withTrashFilterEnabled(boolean value) {
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, value, trashMask);
+    }
+
+    public MultitoolConfig withTrashMask(int mask) {
+        return new MultitoolConfig(width, height, depth, bottomAligned, treecapitatorEnabled, breakLeaves, chopWholeTree, maxLogs, autoReplant,
+                silkTouchEnabled, directPickupEnabled, autoSmeltEnabled, trashFilterEnabled, mask & 0xFF);
+    }
+
+    public MultitoolConfig toggleTrashBit(int bit) {
+        return withTrashMask(trashMask ^ (1 << bit));
     }
 
     private static int clamp(int value, int min, int max) {

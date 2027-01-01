@@ -33,6 +33,7 @@ public final class MultitoolRadialScreen extends Screen {
     private enum SliceKind {
         PRESET,
         TOGGLE_TREE,
+        TOGGLE_SILK,
         OPEN_SETTINGS
     }
 
@@ -87,6 +88,17 @@ public final class MultitoolRadialScreen extends Screen {
                         : "tooltip.exodus_cs2_ui.multitool.off").getString(),
                 treeOn ? 0xFF4ADE80 : 0xFFF87171,
                 treeOn
+        ));
+        boolean silkOn = currentConfig.silkTouchEnabled();
+        slices.add(new RadialSlice(
+                SliceKind.TOGGLE_SILK,
+                null,
+                Component.translatable("screen.exodus_cs2_ui.multitool.radial_silk").getString(),
+                Component.translatable(silkOn
+                        ? "tooltip.exodus_cs2_ui.multitool.on"
+                        : "tooltip.exodus_cs2_ui.multitool.off").getString(),
+                silkOn ? 0xFFC084FC : 0xFF64748B,
+                silkOn
         ));
         slices.add(new RadialSlice(
                 SliceKind.OPEN_SETTINGS,
@@ -227,6 +239,11 @@ public final class MultitoolRadialScreen extends Screen {
                 sendConfigUpdate(updated);
                 this.onClose();
             }
+            case TOGGLE_SILK -> {
+                MultitoolConfig updated = currentConfig.withSilkTouchEnabled(!currentConfig.silkTouchEnabled()).clampedFor(tier);
+                sendConfigUpdate(updated);
+                this.onClose();
+            }
             case OPEN_SETTINGS -> openConfigScreen();
         }
     }
@@ -305,7 +322,7 @@ public final class MultitoolRadialScreen extends Screen {
             int textColor = hovered ? 0xFFFFFFFF : (slice.active ? (0xFF000000 | (slice.accentColor & 0x00FFFFFF)) : 0xFFD1D5DB);
             if (slice.subLabel != null && !slice.subLabel.isEmpty()) {
                 guiGraphics.drawCenteredString(this.font, slice.label, lx, ly - 8, textColor);
-                int subColor = slice.kind == SliceKind.TOGGLE_TREE
+                int subColor = (slice.kind == SliceKind.TOGGLE_TREE || slice.kind == SliceKind.TOGGLE_SILK)
                         ? (0xFF000000 | (slice.accentColor & 0x00FFFFFF))
                         : 0xFF9CA3AF;
                 guiGraphics.drawCenteredString(this.font, slice.subLabel, lx, ly + 2, subColor);

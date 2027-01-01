@@ -4,6 +4,8 @@ import com.exodus.cs2ui.ModDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -21,6 +23,9 @@ import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -104,6 +109,36 @@ public class MultitoolItem extends TieredItem {
     @Override
     public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
         return SUPPORTED_ABILITIES.contains(ability);
+    }
+
+    @Override
+    public int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment) {
+        MultitoolConfig cfg = getConfig(stack);
+        if (enchantment.is(Enchantments.SILK_TOUCH)) {
+            return cfg.silkTouchEnabled() ? Math.max(1, super.getEnchantmentLevel(stack, enchantment)) : 0;
+        }
+        if (cfg.silkTouchEnabled() && enchantment.is(Enchantments.FORTUNE)) {
+            return 0;
+        }
+        return super.getEnchantmentLevel(stack, enchantment);
+    }
+
+    @Override
+    public ItemEnchantments getAllEnchantments(ItemStack stack, HolderLookup.RegistryLookup<Enchantment> lookup) {
+        ItemEnchantments base = super.getAllEnchantments(stack, lookup);
+        MultitoolConfig cfg = getConfig(stack);
+        ItemEnchantments.Mutable mut = new ItemEnchantments.Mutable(base);
+        if (cfg.silkTouchEnabled()) {
+            lookup.get(Enchantments.SILK_TOUCH).ifPresent(h -> {
+                if (mut.getLevel(h) < 1) {
+                    mut.set(h, 1);
+                }
+            });
+            lookup.get(Enchantments.FORTUNE).ifPresent(h -> mut.set(h, 0));
+        } else {
+            lookup.get(Enchantments.SILK_TOUCH).ifPresent(h -> mut.set(h, 0));
+        }
+        return mut.toImmutable();
     }
 
     @Override
@@ -250,6 +285,29 @@ public class MultitoolItem extends TieredItem {
         ).withStyle(cfg.treecapitatorEnabled() ? ChatFormatting.GREEN : ChatFormatting.RED);
         tooltip.add(Component.translatable("tooltip.exodus_cs2_ui.multitool.treecapitator", treeState)
                 .withStyle(ChatFormatting.GRAY));
+
+        Component silkState = Component.translatable(
+                cfg.silkTouchEnabled()
+                        ? "tooltip.exodus_cs2_ui.multitool.on"
+                        : "tooltip.exodus_cs2_ui.multitool.off"
+        ).withStyle(cfg.silkTouchEnabled() ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_GRAY);
+        tooltip.add(Component.translatable("tooltip.exodus_cs2_ui.multitool.silk", silkState)
+                .withStyle(ChatFormatting.GRAY));
+
+        if (cfg.directPickupEnabled()) {
+            tooltip.add(Component.translatable("tooltip.exodus_cs2_ui.multitool.pickup_on")
+                    .withStyle(ChatFormatting.AQUA));
+        }
+        if (multitoolTier == MultitoolTier.NETHERITE && cfg.autoSmeltEnabled() && !cfg.silkTouchEnabled()) {
+            tooltip.add(Component.translatable("tooltip.exodus_cs2_ui.multitool.smelt_on")
+                    .withStyle(ChatFormatting.GOLD));
+        }
+        if (cfg.trashFilterEnabled() && cfg.trashMask() != 0) {
+            tooltip.add(Component.translatable(
+                    "tooltip.exodus_cs2_ui.multitool.trash_on",
+                    MultitoolTrashFilter.countEnabled(cfg.trashMask())
+            ).withStyle(ChatFormatting.RED));
+        }
 
         if (cfg.treecapitatorEnabled()) {
             Component mode = Component.translatable(
