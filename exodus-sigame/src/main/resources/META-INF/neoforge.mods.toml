@@ -1,0 +1,43 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "exodus_sigame"
+version = "1.0.0"
+displayName = "Exodus SIGame Studio"
+authors = "Exodus Studio"
+description = '''
+In-world 3D TV-studio SIGame (Svoya Igra) for Exodus:
+live Webcam wall strip, Simple Voice Chat speaking indicators & studio group,
+physical podium buttons, Host-only control panel & secret HUD,
+JSON and .siq pack import with images, Minecraft item icons, and audio cues.
+'''
+
+[[dependencies.exodus_sigame]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.exodus_sigame]]
+modId = "voicechat"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.exodus_sigame]]
+modId = "webcam"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.exodus_sigame]]
+modId = "exodus_cs2_ui"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

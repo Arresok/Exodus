@@ -1037,6 +1037,14 @@ file = "config/exodus_cs2_shop.json"
 hash = "5f51b991e9d4769df78a7fbf38bd954e07b8702ccaf7795604385dea1b822989"
 
 [[files]]
+file = "config/exodus_sigame/rewards.json"
+hash = "41cccdfbc182b274a3659dc94b567f4175a29312ca1ed313e105e3f0d50446c1"
+
+[[files]]
+file = "config/exodus_sigame/winter_exodus.json"
+hash = "b7c03c6ec3af2da6e5284f9bfd8ace5bfde4bb33ab3ee1315cea60343c285f19"
+
+[[files]]
 file = "config/explorerscompass-client.toml"
 hash = "7d005b7e0bbbff0724725b6d801d6d6155b6c76720d14a08ababf6244b9c5661"
 
@@ -13382,7 +13390,7 @@ hash = "244d01b3523b21e37d82aea1c14ee8e7e6f78a013e46d4f6bd3e47d4c36abe1a"
 
 [[files]]
 file = "kubejs/server_scripts/collapse.js"
-hash = "b8d4bfd269d0a349e223ae9a88a9e324813727d03cacbe58bb542310e9fd900e"
+hash = "681d493115cad343587f25f05c6f7792b60b5ef70dd255fb8855b0ef5b0f4495"
 
 [[files]]
 file = "kubejs/server_scripts/dev.js"
@@ -13527,6 +13535,10 @@ hash = "c4a7ea0e5e02a02c2dcccf73dd90cc33c94422c438b0bc5d49799df006eff37b"
 [[files]]
 file = "kubejs/server_scripts/mods/exodus_filter_mask.js"
 hash = "94ea91783657568b0634766e85a1a11b4a9924261c37b515fdaee069fd94ea66"
+
+[[files]]
+file = "kubejs/server_scripts/mods/exodus_multitools.js"
+hash = "a9f8cab7564bcca0ee0ad2bc9becaf5dcf5358d9e1cadc6c322fa7c27d723459"
 
 [[files]]
 file = "kubejs/server_scripts/mods/explorerscompass.js"
@@ -14822,7 +14834,11 @@ hash = "15e86f6b6757a7d74cfba1bb6bd462a6ea1d1b9d07121c15a312587fc99b1ccf"
 
 [[files]]
 file = "mods/exodus_cs2_ui-1.0.0.jar"
-hash = "93971fa3fb26226910d0cf805ff9d21e0d3e3c60107470cdbab1ea1a88cb6d0c"
+hash = "e1c324c5713c77e34e33fe70843ec2a6bc8a452f2f3b9a8858e90b4ba73cd4dc"
+
+[[files]]
+file = "mods/exodus_sigame-1.0.0.jar"
+hash = "b5c4a85acdfd448d97afb4fea80322f30c60f4c6194887aab621992be46d48ed"
 
 [[files]]
 file = "mods/exposure-neoforge-1.21.1-1.9.19.jar"

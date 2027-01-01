@@ -88,6 +88,7 @@ public final class ExodusCS2Client {
         } catch (Throwable t) {
             LOGGER.error("[ExodusCS2] Failed to init VoidSidebarIntegration", t);
         }
+        MultitoolClientHandler.init(modBus);
     }
 
     private static void onRegisterKeys(RegisterKeyMappingsEvent event) {

@@ -1,6 +1,7 @@
 package com.exodus.cs2ui;
 
 import com.exodus.cs2ui.client.ExodusCS2Client;
+import com.exodus.cs2ui.multitool.MultitoolEventHandler;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
@@ -16,10 +17,14 @@ public final class ExodusCS2Mod {
         ExodusBalanceConfig.ensureLoaded();
         CoinShopCatalog.ensureLoaded();
         BuybackCatalog.ensureLoaded();
+        ModDataComponents.DATA_COMPONENTS.register(modBus);
+        ModItems.ITEMS.register(modBus);
         ModSounds.SOUND_EVENTS.register(modBus);
         ModMenus.MENUS.register(modBus);
+        modBus.addListener(ModItems::onBuildCreativeTab);
         modBus.addListener(ModNetworking::register);
         ServerEventsHandler.register(NeoForge.EVENT_BUS);
+        MultitoolEventHandler.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("travelanchors")) {
             TravelStaffFix.register(NeoForge.EVENT_BUS);
         }

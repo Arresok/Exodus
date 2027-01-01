@@ -84,6 +84,17 @@ let collapseColumn = (level, x, z) => {
     return { x: x, y: y, z: z, chunk: chunk };
 };
 
+let collapseChunksLoaded = (level, x, z, radius) => {
+    let src = level.getChunkSource();
+    let cx = x >> 4, cz = z >> 4;
+    for (let dx = -radius; dx <= radius; dx++) {
+        for (let dz = -radius; dz <= radius; dz++) {
+            if (!src.getChunkNow(cx + dx, cz + dz)) return false;
+        }
+    }
+    return true;
+};
+
 let collapseClaimed = (level, x, z) => {
     try {
         let api = $CollapseChunks.api();
@@ -163,7 +174,11 @@ let collapseTremor = (server, level, player) => {
 // -- METEORS -- //
 
 let collapseLaunchMeteor = (server, level, player, small) => {
-    let target = collapseLandTarget(level, () => (small ? collapseRandomColumn(level, player, 20, 96) : collapseFrontColumn(level, player, 28, 60)));
+    let target = collapseLandTarget(level, () => {
+        let col = small ? collapseRandomColumn(level, player, 20, 64) : collapseFrontColumn(level, player, 24, 52);
+        if (!col || !collapseChunksLoaded(level, col.x, col.z, 2)) return null;
+        return col;
+    });
     if (!target) return false;
     let meteor = {
         x: target.x, y: target.y, z: target.z,
@@ -187,7 +202,7 @@ let collapseMeteorTick = (server) => {
     collapseMeteors = collapseMeteors.filter((meteor) => {
         meteor.t++;
         if (meteor.t < meteor.duration) return true;
-        if (!level.getChunkSource().getChunkNow(meteor.x >> 4, meteor.z >> 4)) return false;
+        if (!collapseChunksLoaded(level, meteor.x, meteor.z, 2)) return false;
         let power = meteor.small ? 2 + Math.random() * 0.8 : 4 + Math.random() * 1.5;
         let grief = !meteor.shielded && collapseGriefing(level);
         level.explode(null, null, null, meteor.x + 0.5, meteor.y + 0.5, meteor.z + 0.5, power, grief && !meteor.small, grief ? $CollapseExplosion.MOB : $CollapseExplosion.NONE,
@@ -208,6 +223,7 @@ let collapseMeteorTick = (server) => {
             if (!meteor.small) for (let i = 0; i < 14; i++) {
                 let a = Math.random() * Math.PI * 2, r = 2 + Math.random() * 3;
                 let sx = Math.floor(meteor.x + Math.cos(a) * r), sz = Math.floor(meteor.z + Math.sin(a) * r);
+                if (!collapseChunksLoaded(level, sx, sz, 1)) continue;
                 let col = collapseColumn(level, sx, sz);
                 if (!col || collapseWet(level, col)) continue;
                 let ground = level.getBlock(sx, col.y - 1, sz);
@@ -255,7 +271,7 @@ let collapseSealedRoom = (level, sx, sy, sz) => {
             let key = collapseKey(nx, ny, nz);
             if (cells[key]) continue;
             let pos = new $CollapseBlockPos(nx, ny, nz);
-            if (!level.getChunkSource().getChunkNow(nx >> 4, nz >> 4)) return null;
+            if (!collapseChunksLoaded(level, nx, nz, 1)) return null;
             let state = level.getBlockState(pos);
             if (!state.isAir() && !state.getCollisionShape(level, pos).isEmpty()) continue;
             cells[key] = true;
@@ -282,7 +298,7 @@ let collapseBlight = (level, player, samples) => {
     for (let i = 0; i < samples; i++) {
         let x = px + Math.floor(Math.random() * 49) - 24;
         let z = pz + Math.floor(Math.random() * 49) - 24;
-        if (!level.getChunkSource().getChunkNow(x >> 4, z >> 4)) continue;
+        if (!collapseChunksLoaded(level, x, z, 1)) continue;
         for (let y = py + 6; y >= py - 6; y--) {
             let pos = new $CollapseBlockPos(x, y, z);
             let state = level.getBlockState(pos);
@@ -356,7 +372,7 @@ let collapseEventEffects = (server, level, player, kind) => {
     if (kind == 'storm') {
         if (!COLLAPSE.worldDamage || !collapseChance(0.08)) return;
         let spot = collapseRandomColumn(level, player, 16, 48);
-        if (spot && !collapseClaimed(level, spot.x, spot.z)) collapseStrike(server, level, spot.x, spot.y, spot.z);
+        if (spot && collapseChunksLoaded(level, spot.x, spot.z, 1) && !collapseClaimed(level, spot.x, spot.z)) collapseStrike(server, level, spot.x, spot.y, spot.z);
     }
     if (kind == 'shower') {
         if (Math.random() < 0.7) collapseLaunchMeteor(server, level, player, true);

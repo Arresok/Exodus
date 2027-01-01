@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "minQuestionsPlayed": 3,
+  "playerCooldownMinutes": 60,
+  "requireNonNegativeScore": false,
+  "places": [
+    {
+      "cases": 3,
+      "coinKey": "vCoinLegendary",
+      "coins": 2,
+      "coinLabel": "Легендарные монеты"
+    },
+    {
+      "cases": 2,
+      "coinKey": "vCoinRare",
+      "coins": 3,
+      "coinLabel": "Редкие монеты"
+    },
+    {
+      "cases": 1,
+      "coinKey": "vCoinCommon",
+      "coins": 5,
+      "coinLabel": "Обычные монеты"
+    }
+  ],
+  "participation": {
+    "cases": 1,
+    "coinKey": "vCoinCommon",
+    "coins": 3,
+    "coinLabel": "Обычные монеты"
+  }
+}

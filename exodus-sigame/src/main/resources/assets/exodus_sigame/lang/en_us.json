@@ -1,0 +1,10 @@
+{
+  "key.categories.exodus_sigame": "Exodus SIGame Studio",
+  "key.exodus_sigame.host_panel": "Open SIGame Host Panel",
+  "key.exodus_sigame.player_panel": "Open SIGame Player Panel",
+  "key.exodus_sigame.quick_unlock": "SIGame: Toggle Buzzers",
+  "key.exodus_sigame.quick_correct": "SIGame: Judge Correct (✓)",
+  "key.exodus_sigame.quick_wrong": "SIGame: Judge Wrong (✗)",
+  "key.exodus_sigame.quick_next": "SIGame: Reveal Answer / Back to Board",
+  "key.exodus_sigame.buzz": "SIGame: Buzz (Fallback Key)"
+}

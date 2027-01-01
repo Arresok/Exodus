@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exodus_cs2_ui:iron_multitool",
+    "exodus_cs2_ui:bronze_multitool",
+    "exodus_cs2_ui:steel_multitool",
+    "exodus_cs2_ui:diamond_multitool",
+    "exodus_cs2_ui:netherite_multitool"
+  ]
+}

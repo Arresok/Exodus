@@ -1,0 +1,10 @@
+{
+  "key.categories.exodus_sigame": "Exodus SIGame Студия",
+  "key.exodus_sigame.host_panel": "Открыть пульт ведущего SIGame",
+  "key.exodus_sigame.player_panel": "Открыть меню игрока SIGame",
+  "key.exodus_sigame.quick_unlock": "SIGame: Открыть/закрыть кнопки",
+  "key.exodus_sigame.quick_correct": "SIGame: Верный ответ (✓)",
+  "key.exodus_sigame.quick_wrong": "SIGame: Неверный ответ (✗)",
+  "key.exodus_sigame.quick_next": "SIGame: Показать ответ / К табло",
+  "key.exodus_sigame.buzz": "SIGame: Нажать кнопку (запасная клавиша)"
+}

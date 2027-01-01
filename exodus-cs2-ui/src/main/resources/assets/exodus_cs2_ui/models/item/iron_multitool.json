@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "exodus_cs2_ui:item/iron_multitool"
+  }
+}

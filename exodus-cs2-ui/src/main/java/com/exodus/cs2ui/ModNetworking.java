@@ -1,6 +1,8 @@
 package com.exodus.cs2ui;
 
 import com.exodus.cs2ui.client.ExodusCS2Client;
+import com.exodus.cs2ui.multitool.MultitoolConfig;
+import com.exodus.cs2ui.multitool.MultitoolItem;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -295,6 +297,18 @@ public final class ModNetworking {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record C2SUpdateMultitoolConfigPayload(MultitoolConfig config) implements CustomPacketPayload {
+        public static final Type<C2SUpdateMultitoolConfigPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(ExodusCS2Mod.MOD_ID, "update_multitool_config"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, C2SUpdateMultitoolConfigPayload> CODEC =
+                StreamCodec.composite(
+                        MultitoolConfig.STREAM_CODEC, C2SUpdateMultitoolConfigPayload::config,
+                        C2SUpdateMultitoolConfigPayload::new
+                );
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar reg = event.registrar("1");
         reg.playToServer(C2SRequestSyncPayload.TYPE, C2SRequestSyncPayload.CODEC, ModNetworking::handleRequestSync);
@@ -322,6 +336,7 @@ public final class ModNetworking {
         reg.playToClient(S2CActionFeedbackPayload.TYPE, S2CActionFeedbackPayload.CODEC, ModNetworking::handleActionFeedbackClient);
         reg.playToServer(C2SVoidPortalActionPayload.TYPE, C2SVoidPortalActionPayload.CODEC, ModNetworking::handleVoidPortalAction);
         reg.playToServer(C2SAE2EmiFillPayload.TYPE, C2SAE2EmiFillPayload.CODEC, ModNetworking::handleAE2EmiFill);
+        reg.playToServer(C2SUpdateMultitoolConfigPayload.TYPE, C2SUpdateMultitoolConfigPayload.CODEC, ModNetworking::handleUpdateMultitoolConfig);
     }
 
     public static void sendSync(ServerPlayer player, boolean openScreen, String openTab) {
@@ -666,6 +681,21 @@ public final class ModNetworking {
             if (ctx.player() instanceof ServerPlayer sp) {
                 AE2EmiFillHandler.handleFill(sp, payload.recipeId(), payload.templates(), payload.amount(), payload.craftMissing());
             }
+        });
+    }
+
+    private static void handleUpdateMultitoolConfig(C2SUpdateMultitoolConfigPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            ItemStack target = sp.getMainHandItem();
+            if (!(target.getItem() instanceof MultitoolItem)) {
+                target = sp.getOffhandItem();
+            }
+            if (!(target.getItem() instanceof MultitoolItem tool)) return;
+            MultitoolConfig sanitized = payload.config().clampedFor(tool.getMultitoolTier());
+            target.set(ModDataComponents.MULTITOOL_CONFIG.get(), sanitized);
+            sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
+                    SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.35f, 1.25f);
         });
     }
 }
