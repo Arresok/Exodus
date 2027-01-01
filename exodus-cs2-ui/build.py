@@ -103,13 +103,14 @@ def main():
         f.write("--release\n21\n")
         f.write("-encoding\nUTF-8\n")
         f.write("-proc:none\n")
+        f.write("-implicit:none\n")
         f.write("-Xlint:-options\n")
         f.write("-d\n" + str(CLASSES_DIR).replace("\\", "/") + "\n")
         f.write("-cp\n" + ";".join(p.replace("\\", "/") for p in cp) + "\n")
         for jf in java_files:
             f.write(jf.replace("\\", "/") + "\n")
 
-    proc = subprocess.run([JAVAC, f"@{argfile}"], capture_output=True, text=True)
+    proc = subprocess.run([JAVAC, f"@{argfile}"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if proc.stdout:
         print(proc.stdout)
     if proc.stderr:
@@ -128,6 +129,8 @@ def main():
                 z.write(res, arc)
         for cls in sorted(CLASSES_DIR.rglob("*.class")):
             arc = cls.relative_to(CLASSES_DIR).as_posix()
+            if not arc.startswith("com/exodus/cs2ui/"):
+                continue
             z.write(cls, arc)
 
     # Verify zip & dedicated server safety
@@ -138,6 +141,9 @@ def main():
         assert "META-INF/neoforge.mods.toml" in names
         assert "META-INF/MANIFEST.MF" in names
         assert "exodus_cs2_ui.mixins.json" in names
+
+        foreign_classes = [n for n in names if n.endswith(".class") and not n.startswith("com/exodus/cs2ui/")]
+        assert not foreign_classes, f"Foreign dependency classes leaked into jar (JPMS split-package risk): {foreign_classes}"
 
         server_classes = [n for n in names if n.startswith("com/exodus/cs2ui/") and "/client/" not in n and n.endswith(".class")]
         print(f"Checking {len(server_classes)} common/server classes for client leaks...")
