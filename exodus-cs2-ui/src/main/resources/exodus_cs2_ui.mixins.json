@@ -24,14 +24,18 @@
     "AE2FillGridResetMixin",
     "AE2CraftingTermMenuMixin",
     "EAIFishingHookRybnadzorMixin",
-    "EAIItemDisruptionRybnadzorMixin"
+    "EAIItemDisruptionRybnadzorMixin",
+    "BeaconBlockEntityMixin"
   ],
   "client": [
     "client.TaCZClientAmmoCountMixin",
     "client.TaCZInventoryEventMixin",
     "client.TaCZGunAttachmentSlotMixin",
     "client.TaCZHSVSliderGroupMixin",
-    "client.AE2EmiCraftingMixin"
+    "client.AE2EmiCraftingMixin",
+    "client.EmiBeaconClickFixMixin",
+    "client.BeaconScreenMixin",
+    "client.BeaconPowerButtonMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -8,6 +8,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 @Mod(ExodusCS2Mod.MOD_ID)
 public final class ExodusCS2Mod {
@@ -25,6 +26,7 @@ public final class ExodusCS2Mod {
         modBus.addListener(ModNetworking::register);
         ServerEventsHandler.register(NeoForge.EVENT_BUS);
         MultitoolEventHandler.register(NeoForge.EVENT_BUS);
+        NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> BeaconShieldManager.clearAll());
         if (ModList.get().isLoaded("travelanchors")) {
             TravelStaffFix.register(NeoForge.EVENT_BUS);
         }

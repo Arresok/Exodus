@@ -28,6 +28,17 @@ let $CollapseRL = Java.loadClass('net.minecraft.resources.ResourceLocation');
 let $CollapseSounds = Java.loadClass('net.minecraft.sounds.SoundEvents');
 let $CollapseString = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType');
 let $CollapseCuriosApi = Java.loadClass('top.theillusivec4.curios.api.CuriosApi');
+let $CollapseBeaconShield = null;
+try {
+    $CollapseBeaconShield = Java.loadClass('com.exodus.cs2ui.BeaconShieldManager');
+} catch (e) { }
+let collapseBeaconProtected = (level, x, z) => {
+    try {
+        return $CollapseBeaconShield != null && $CollapseBeaconShield.isProtected(level, x, z);
+    } catch (e) {
+        return false;
+    }
+};
 let collapseMaskItem = null;
 let collapseHasMask = (player) => {
     try {
@@ -150,6 +161,7 @@ let collapseLooseRock = (level, x, y, z) => {
 };
 
 let collapseTremor = (server, level, player) => {
+    if (collapseBeaconProtected(level, player.x, player.z)) return;
     let name = player.username;
     let power = 0.5 + Math.random() * 1.3;
     collapseCommand(server, `execute as ${name} at @s run playsound minecraft:entity.warden.dig master @s ~ ~-2 ~ 1 0.5`);
@@ -203,6 +215,14 @@ let collapseMeteorTick = (server) => {
         meteor.t++;
         if (meteor.t < meteor.duration) return true;
         if (!collapseChunksLoaded(level, meteor.x, meteor.z, 2)) return false;
+        if (collapseBeaconProtected(level, meteor.x + 0.5, meteor.z + 0.5)) {
+            let sx = meteor.x + 0.5, sy = meteor.y + 1.5, sz = meteor.z + 0.5;
+            collapseCommand(server, `execute in minecraft:overworld run particle minecraft:electric_spark ${sx} ${sy} ${sz} 2.0 1.0 2.0 0.2 35 force`);
+            collapseCommand(server, `execute in minecraft:overworld run particle minecraft:end_rod ${sx} ${sy} ${sz} 1.5 1.5 1.5 0.08 16 force`);
+            collapseCommand(server, `execute in minecraft:overworld run playsound minecraft:block.beacon.power_select master @a ${sx} ${sy} ${sz} 2.0 1.3`);
+            collapseCommand(server, `execute in minecraft:overworld run playsound minecraft:item.shield.block master @a ${sx} ${sy} ${sz} 1.6 0.8`);
+            return false;
+        }
         let power = meteor.small ? 2 + Math.random() * 0.8 : 4 + Math.random() * 1.5;
         let grief = !meteor.shielded && collapseGriefing(level);
         level.explode(null, null, null, meteor.x + 0.5, meteor.y + 0.5, meteor.z + 0.5, power, grief && !meteor.small, grief ? $CollapseExplosion.MOB : $CollapseExplosion.NONE,
@@ -299,6 +319,7 @@ let collapseBlight = (level, player, samples) => {
         let x = px + Math.floor(Math.random() * 49) - 24;
         let z = pz + Math.floor(Math.random() * 49) - 24;
         if (!collapseChunksLoaded(level, x, z, 1)) continue;
+        if (collapseBeaconProtected(level, x, z)) continue;
         for (let y = py + 6; y >= py - 6; y--) {
             let pos = new $CollapseBlockPos(x, y, z);
             let state = level.getBlockState(pos);
@@ -364,7 +385,7 @@ let collapseEventEffects = (server, level, player, kind) => {
     let name = player.username;
     let exposed = collapseExposed(level, player);
     if (kind == 'sand') {
-        if (!collapseHasMask(player)) {
+        if (!collapseHasMask(player) && !collapseBeaconProtected(level, player.x, player.z)) {
             if (exposed && collapseTicks % 60 == 0) collapseCommand(server, `effect give ${name} minecraft:slowness 5 0 true`);
             if (exposed && collapseTicks % 160 == 0) collapseCommand(server, `execute as ${name} at @s run playsound minecraft:item.elytra.flying ambient @s ~ ~ ~ 0.3 0.6`);
         }
@@ -372,7 +393,7 @@ let collapseEventEffects = (server, level, player, kind) => {
     if (kind == 'storm') {
         if (!COLLAPSE.worldDamage || !collapseChance(0.08)) return;
         let spot = collapseRandomColumn(level, player, 16, 48);
-        if (spot && collapseChunksLoaded(level, spot.x, spot.z, 1) && !collapseClaimed(level, spot.x, spot.z)) collapseStrike(server, level, spot.x, spot.y, spot.z);
+        if (spot && collapseChunksLoaded(level, spot.x, spot.z, 1) && !collapseClaimed(level, spot.x, spot.z) && !collapseBeaconProtected(level, spot.x, spot.z)) collapseStrike(server, level, spot.x, spot.y, spot.z);
     }
     if (kind == 'shower') {
         if (Math.random() < 0.7) collapseLaunchMeteor(server, level, player, true);
